@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rakesh Tiwari — Plant Ecophysiologist</title>
+<meta name="description" content="Rakesh Tiwari — Plant ecophysiologist studying high-temperature responses of photosynthesis in tropical forests.">
+<meta property="og:title" content="Rakesh Tiwari — Plant Ecophysiologist">
+<meta property="og:description" content="Studying how climate change threatens photosynthesis in tropical forests.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@300..700&display=swap" rel="stylesheet">
+<style>
+:root,[data-theme="light"]{
+  --color-bg:#f5f3ee;--color-surface:#f9f8f4;--color-surface-2:#fdfcfa;
+  --color-surface-offset:#edeae3;--color-surface-dynamic:#e4e1d8;
+  --color-divider:#d8d5cc;--color-border:#ccc9bf;
+  --color-text:#211f18;--color-text-muted:#6b6960;--color-text-faint:#a8a69f;
+  --color-text-inverse:#f9f8f4;
+  --color-primary:#2a6b5e;--color-primary-hover:#1e5249;--color-primary-active:#163d37;
+  --color-primary-highlight:#ccddd9;
+  --color-accent:#c47d2a;--color-accent-hover:#a66120;--color-accent-highlight:#f0e0c8;
+  --radius-sm:.375rem;--radius-md:.5rem;--radius-lg:.75rem;--radius-xl:1rem;--radius-full:9999px;
+  --shadow-sm:0 1px 3px oklch(0.15 0.02 80 / .07);
+  --shadow-md:0 4px 16px oklch(0.15 0.02 80 / .09);
+  --shadow-lg:0 12px 40px oklch(0.15 0.02 80 / .13);
+  --transition:180ms cubic-bezier(0.16,1,0.3,1);
+  --font-display:"Instrument Serif",Georgia,serif;
+  --font-body:"Work Sans","Helvetica Neue",sans-serif;
+  --sp1:.25rem;--sp2:.5rem;--sp3:.75rem;--sp4:1rem;--sp5:1.25rem;--sp6:1.5rem;
+  --sp8:2rem;--sp10:2.5rem;--sp12:3rem;--sp16:4rem;--sp20:5rem;--sp24:6rem;
+  --tx-xs:clamp(.75rem,.7rem + .25vw,.875rem);
+  --tx-sm:clamp(.875rem,.8rem + .35vw,1rem);
+  --tx-base:clamp(1rem,.95rem + .25vw,1.125rem);
+  --tx-lg:clamp(1.125rem,1rem + .75vw,1.5rem);
+  --tx-xl:clamp(1.5rem,1.2rem + 1.25vw,2.25rem);
+  --tx-2xl:clamp(2rem,1.2rem + 2.5vw,3.5rem);
+  --tx-hero:clamp(3rem,.5rem + 7vw,7rem);
+  --w-narrow:640px;--w-default:960px;--w-wide:1200px;
+}
+[data-theme="dark"]{
+  --color-bg:#141310;--color-surface:#1a1916;--color-surface-2:#1f1e1b;
+  --color-surface-offset:#1c1b18;--color-surface-dynamic:#282622;
+  --color-divider:#252320;--color-border:#333027;
+  --color-text:#d4d2cc;--color-text-muted:#7a7870;--color-text-faint:#525047;
+  --color-text-inverse:#2b2920;
+  --color-primary:#5aab99;--color-primary-hover:#3d9282;--color-primary-active:#2a7268;
+  --color-primary-highlight:#2a3c38;
+  --color-accent:#e8a04a;--color-accent-hover:#d08530;--color-accent-highlight:#3d3020;
+  --shadow-sm:0 1px 3px oklch(0 0 0 / .25);
+  --shadow-md:0 4px 16px oklch(0 0 0 / .35);
+  --shadow-lg:0 12px 40px oklch(0 0 0 / .45);
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){
+  --color-bg:#141310;--color-surface:#1a1916;--color-surface-2:#1f1e1b;
+  --color-surface-offset:#1c1b18;--color-surface-dynamic:#282622;
+  --color-divider:#252320;--color-border:#333027;
+  --color-text:#d4d2cc;--color-text-muted:#7a7870;--color-text-faint:#525047;
+  --color-text-inverse:#2b2920;--color-primary:#5aab99;
+  --color-primary-hover:#3d9282;--color-primary-active:#2a7268;
+  --color-primary-highlight:#2a3c38;--color-accent:#e8a04a;
+}}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;scroll-behavior:smooth;scroll-padding-top:5rem}
+body{min-height:100dvh;line-height:1.65;font-family:var(--font-body);font-size:var(--tx-base);color:var(--color-text);background:var(--color-bg);transition:background .3s,color .3s}
+img,picture,svg{display:block;max-width:100%}img{height:auto}
+h1,h2,h3,h4{text-wrap:balance;line-height:1.15}
+p,li{text-wrap:pretty;max-width:72ch}
+a{color:var(--color-primary);text-decoration:none;transition:color var(--transition)}
+a:hover{color:var(--color-primary-hover)}
+button{cursor:pointer;background:none;border:none;font:inherit;color:inherit}
+ul{list-style:none;padding:0}
+::selection{background:oklch(from var(--color-primary) l c h / .2);color:var(--color-text)}
+:focus-visible{outline:2px solid var(--color-primary);outline-offset:3px;border-radius:var(--radius-sm)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}
+.container{max-width:var(--w-default);margin-inline:auto;padding-inline:var(--sp6)}
+.container--wide{max-width:var(--w-wide);margin-inline:auto;padding-inline:var(--sp6)}
+.container--narrow{max-width:var(--w-narrow);margin-inline:auto;padding-inline:var(--sp6)}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:var(--sp4) var(--sp8);background:oklch(from var(--color-bg) l c h / .88);backdrop-filter:blur(14px);border-bottom:1px solid oklch(from var(--color-text) l c h / .07);transition:background var(--transition)}
+.nav-logo{display:flex;align-items:center;gap:var(--sp3);font-family:var(--font-display);font-size:1.1rem;font-style:italic;color:var(--color-text);text-decoration:none}
+.nav-logo svg{color:var(--color-primary);flex-shrink:0}
+.nav-links{display:flex;align-items:center;gap:var(--sp8)}
+.nav-links a{font-size:var(--tx-sm);font-weight:500;color:var(--color-text-muted);letter-spacing:.02em;transition:color var(--transition)}
+.nav-links a:hover{color:var(--color-text)}
+.nav-actions{display:flex;align-items:center;gap:var(--sp3)}
+.btn-theme{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:var(--radius-full);color:var(--color-text-muted);transition:background var(--transition),color var(--transition)}
+.btn-theme:hover{background:var(--color-surface-offset);color:var(--color-text)}
+.btn-primary{display:inline-flex;align-items:center;gap:var(--sp2);padding:var(--sp2) var(--sp5);background:var(--color-primary);color:var(--color-text-inverse);border-radius:var(--radius-full);font-size:var(--tx-sm);font-weight:600;transition:background var(--transition),transform var(--transition),box-shadow var(--transition)}
+.btn-primary:hover{background:var(--color-primary-hover);color:var(--color-text-inverse);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.btn-primary:active{transform:translateY(0)}
+.btn-outline{display:inline-flex;align-items:center;gap:var(--sp2);padding:var(--sp2) var(--sp5);border:1px solid oklch(from var(--color-text) l c h / .18);border-radius:var(--radius-full);font-size:var(--tx-sm);font-weight:500;color:var(--color-text-muted);transition:all var(--transition)}
+.btn-outline:hover{border-color:var(--color-primary);color:var(--color-primary);background:var(--color-primary-highlight)}
+.hamburger{display:none;align-items:center;justify-content:center;width:40px;height:40px}
+
+/* HERO */
+.hero{position:relative;min-height:100dvh;display:grid;place-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background-image:url('./assets/IMG_1865.jpg');background-size:cover;background-position:center;filter:saturate(.7) brightness(.45)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(in oklch,oklch(.12 .02 155 / .65) 0%,oklch(.08 .01 80 / .88) 100%)}
+.hero-content{position:relative;z-index:1;text-align:center;padding:var(--sp16) var(--sp6);max-width:840px}
+.hero-tag{display:inline-flex;align-items:center;gap:var(--sp2);background:oklch(from var(--color-primary) l c h / .2);border:1px solid oklch(from var(--color-primary) l c h / .4);color:#a8d8cf;border-radius:var(--radius-full);padding:var(--sp1) var(--sp4);font-size:var(--tx-xs);font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:var(--sp6)}
+.hero h1{font-family:var(--font-display);font-size:clamp(2.2rem,1rem + 5vw,4.5rem);font-style:italic;color:#f0ede6;line-height:1.1;margin-bottom:var(--sp6)}
+.hero h1 em{color:#9ed3c9;font-style:normal}
+.hero-subtitle{font-size:var(--tx-lg);color:oklch(.85 .02 80);margin-bottom:var(--sp10);font-weight:300;line-height:1.5}
+.hero-ctas{display:flex;gap:var(--sp4);justify-content:center;flex-wrap:wrap}
+.hero-ctas .btn-primary{font-size:var(--tx-base);padding:var(--sp3) var(--sp8)}
+.hero-ctas .hero-outline{font-size:var(--tx-base);padding:var(--sp3) var(--sp8);display:inline-flex;align-items:center;gap:var(--sp2);border:1px solid oklch(1 0 0 / .25);border-radius:var(--radius-full);color:oklch(.9 0 0);font-weight:500;transition:all var(--transition)}
+.hero-ctas .hero-outline:hover{border-color:#9ed3c9;color:#9ed3c9}
+.hero-scroll{position:absolute;bottom:var(--sp8);left:50%;transform:translateX(-50%);color:oklch(.85 0 0 / .5);display:flex;flex-direction:column;align-items:center;gap:var(--sp2);font-size:var(--tx-xs);letter-spacing:.1em;text-transform:uppercase;animation:bounce 2.5s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+
+/* SECTIONS */
+section{padding-block:clamp(var(--sp16),8vw,var(--sp24))}
+.section-label{display:inline-flex;align-items:center;gap:var(--sp2);font-size:var(--tx-xs);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--color-primary);margin-bottom:var(--sp4)}
+.section-label::before{content:'';display:block;width:24px;height:2px;background:var(--color-primary);border-radius:1px}
+h2.section-title{font-family:var(--font-display);font-size:var(--tx-2xl);font-style:italic;color:var(--color-text);margin-bottom:var(--sp4);line-height:1.1}
+.section-intro{font-size:var(--tx-base);color:var(--color-text-muted);max-width:60ch;line-height:1.7}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp16);align-items:center;margin-top:var(--sp12)}
+.about-img-wrap{position:relative;border-radius:var(--radius-xl);overflow:hidden;aspect-ratio:4/5;box-shadow:var(--shadow-lg)}
+.about-img-wrap img{width:100%;height:100%;object-fit:cover}
+.about-img-badge{position:absolute;bottom:var(--sp4);left:var(--sp4);background:oklch(from var(--color-bg) l c h / .9);backdrop-filter:blur(10px);border:1px solid oklch(from var(--color-text) l c h / .08);border-radius:var(--radius-lg);padding:var(--sp3) var(--sp4);font-size:var(--tx-xs)}
+.about-img-badge strong{display:block;font-size:var(--tx-sm);margin-bottom:2px}
+.about-text p{font-size:var(--tx-base);line-height:1.75;color:var(--color-text-muted);margin-bottom:var(--sp4)}
+.about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp4);margin:var(--sp8) 0;padding:var(--sp6);background:var(--color-surface-offset);border-radius:var(--radius-lg)}
+.stat-num{display:block;font-family:var(--font-display);font-size:var(--tx-xl);color:var(--color-primary);font-weight:700;line-height:1;margin-bottom:var(--sp1)}
+.stat-label{font-size:var(--tx-xs);color:var(--color-text-muted);text-transform:uppercase;letter-spacing:.06em}
+.about-links{display:flex;flex-wrap:wrap;gap:var(--sp3);margin-top:var(--sp6)}
+.social-link{display:inline-flex;align-items:center;gap:var(--sp2);padding:var(--sp2) var(--sp4);border:1px solid oklch(from var(--color-text) l c h / .12);border-radius:var(--radius-full);font-size:var(--tx-xs);font-weight:600;color:var(--color-text-muted);transition:all var(--transition);text-decoration:none}
+.social-link:hover{border-color:var(--color-primary);color:var(--color-primary);background:var(--color-primary-highlight)}
+
+/* RESEARCH */
+.research-section{background:var(--color-surface)}
+.research-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:var(--sp6);margin-top:var(--sp12)}
+.research-card{background:var(--color-surface-2);border:1px solid oklch(from var(--color-text) l c h / .07);border-radius:var(--radius-xl);padding:var(--sp8);transition:box-shadow var(--transition),transform var(--transition)}
+.research-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.rc-icon{width:42px;height:42px;color:var(--color-primary);margin-bottom:var(--sp5)}
+.research-card h3{font-family:var(--font-display);font-size:var(--tx-lg);font-style:italic;margin-bottom:var(--sp3);color:var(--color-text)}
+.research-card p{font-size:var(--tx-sm);color:var(--color-text-muted);line-height:1.7}
+
+/* PUBLICATIONS */
+.pub-list{margin-top:var(--sp12);display:flex;flex-direction:column;gap:var(--sp4)}
+.pub-item{display:grid;grid-template-columns:auto 1fr auto;gap:var(--sp4) var(--sp6);align-items:start;padding:var(--sp6);background:var(--color-surface);border:1px solid oklch(from var(--color-text) l c h / .07);border-radius:var(--radius-lg);transition:box-shadow var(--transition),border-color var(--transition)}
+.pub-item:hover{box-shadow:var(--shadow-sm);border-color:oklch(from var(--color-primary) l c h / .25)}
+.pub-year{font-size:var(--tx-xs);font-weight:700;color:var(--color-primary);letter-spacing:.06em;padding-top:3px;min-width:36px}
+.pub-body h3{font-family:var(--font-display);font-style:italic;font-size:var(--tx-base);line-height:1.3;margin-bottom:var(--sp1);color:var(--color-text)}
+.pub-journal{font-size:var(--tx-xs);color:var(--color-text-muted)}
+.pub-cited{font-size:var(--tx-xs);color:var(--color-text-faint);text-align:right;white-space:nowrap;padding-top:3px}
+.pub-cited strong{color:var(--color-accent)}
+
+/* TIMELINE */
+.timeline-section{background:var(--color-surface-offset)}
+.timeline{margin-top:var(--sp12);position:relative;padding-left:var(--sp10)}
+.timeline::before{content:'';position:absolute;left:12px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--color-primary),oklch(from var(--color-primary) l c h / .1));border-radius:1px}
+.tl-item{position:relative;margin-bottom:var(--sp10)}
+.tl-item::before{content:'';position:absolute;left:calc(-1 * var(--sp10) + 8px);top:5px;width:10px;height:10px;border-radius:50%;background:var(--color-primary);border:2px solid var(--color-bg);box-shadow:0 0 0 2px var(--color-primary)}
+.tl-year{font-size:var(--tx-xs);font-weight:700;color:var(--color-primary);letter-spacing:.08em;margin-bottom:var(--sp1)}
+.tl-item h3{font-family:var(--font-display);font-style:italic;font-size:var(--tx-lg);margin-bottom:var(--sp1);color:var(--color-text)}
+.tl-item .org{font-size:var(--tx-sm);color:var(--color-text-muted);font-weight:500}
+.tl-item p{margin-top:var(--sp2);font-size:var(--tx-sm);color:var(--color-text-muted);line-height:1.65;max-width:60ch}
+
+/* FULL-BLEED */
+.fullbleed{height:360px;overflow:hidden;position:relative}
+.fullbleed img{width:100%;height:100%;object-fit:cover;filter:saturate(.6) brightness(.3)}
+.fullbleed-quote{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:var(--sp8)}
+.fullbleed-quote blockquote{font-family:var(--font-display);font-style:italic;font-size:clamp(1.4rem,2.5vw,2.2rem);color:#f0ede6;text-align:center;max-width:750px;line-height:1.35}
+.fullbleed-quote cite{display:block;margin-top:var(--sp4);font-size:var(--tx-sm);font-style:normal;color:oklch(.85 0 0 / .55);letter-spacing:.06em}
+
+/* CODE SECTION */
+.code-section{background:var(--color-surface)}
+.code-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp12);align-items:start;margin-top:var(--sp12)}
+.code-window{background:#1a1916;border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow-lg)}
+.code-titlebar{display:flex;align-items:center;gap:var(--sp2);padding:var(--sp3) var(--sp4);background:#252320;border-bottom:1px solid #333027}
+.code-dot{width:12px;height:12px;border-radius:50%}
+.code-dot.r{background:#ff5f57}.code-dot.y{background:#febc2e}.code-dot.g{background:#28c840}
+.code-filename{margin-left:var(--sp2);font-size:var(--tx-xs);color:#7a7870;font-family:"SF Mono","Fira Code",monospace}
+.code-body{padding:var(--sp5);font-family:"SF Mono","Fira Code","Cascadia Code",monospace;font-size:.77rem;line-height:1.65;overflow-x:auto;color:#d4d2cc}
+.code-body .c{color:#6a9955}.code-body .kw{color:#5aab99}.code-body .fn{color:#dcdcaa}
+.code-body .str{color:#ce9178}.code-body .num{color:#e8a04a}
+.code-text h3{font-family:var(--font-display);font-style:italic;font-size:var(--tx-xl);margin-bottom:var(--sp4);color:var(--color-text)}
+.code-text p{font-size:var(--tx-base);color:var(--color-text-muted);line-height:1.75;margin-bottom:var(--sp4)}
+.repo-link{display:inline-flex;align-items:center;gap:var(--sp2);padding:var(--sp3) var(--sp5);background:var(--color-surface-offset);border:1px solid oklch(from var(--color-text) l c h / .1);border-radius:var(--radius-lg);font-size:var(--tx-sm);font-weight:600;color:var(--color-text-muted);transition:all var(--transition);text-decoration:none}
+.repo-link:hover{border-color:var(--color-primary);color:var(--color-primary);background:var(--color-primary-highlight)}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp16);align-items:start;margin-top:var(--sp12)}
+.contact-info h3{font-family:var(--font-display);font-style:italic;font-size:var(--tx-xl);margin-bottom:var(--sp5);color:var(--color-text)}
+.contact-info p{font-size:var(--tx-base);color:var(--color-text-muted);line-height:1.75;margin-bottom:var(--sp5)}
+.clinks{display:flex;flex-direction:column;gap:var(--sp3)}
+.clink{display:flex;align-items:center;gap:var(--sp3);padding:var(--sp4) var(--sp5);background:var(--color-surface);border:1px solid oklch(from var(--color-text) l c h / .08);border-radius:var(--radius-lg);transition:all var(--transition);text-decoration:none;color:var(--color-text-muted)}
+.clink:hover{border-color:var(--color-primary);color:var(--color-primary);box-shadow:var(--shadow-sm);background:var(--color-primary-highlight)}
+.clink-icon{width:36px;height:36px;border-radius:var(--radius-md);background:var(--color-surface-offset);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.clink-text strong{display:block;font-size:var(--tx-sm);font-weight:600}
+.clink-text span{font-size:var(--tx-xs)}
+.form-side{display:flex;flex-direction:column;gap:var(--sp4)}
+.fg{display:flex;flex-direction:column;gap:var(--sp2)}
+.fg label{font-size:var(--tx-sm);font-weight:600;color:var(--color-text-muted)}
+.fg input,.fg textarea{padding:var(--sp3) var(--sp4);background:var(--color-surface);border:1px solid oklch(from var(--color-text) l c h / .12);border-radius:var(--radius-md);font-size:var(--tx-base);font-family:var(--font-body);color:var(--color-text);transition:border-color var(--transition),box-shadow var(--transition);outline:none}
+.fg input:focus,.fg textarea:focus{border-color:var(--color-primary);box-shadow:0 0 0 3px oklch(from var(--color-primary) l c h / .15)}
+.fg textarea{resize:vertical;min-height:120px}
+
+/* FOOTER */
+footer{background:var(--color-surface-offset);border-top:1px solid oklch(from var(--color-text) l c h / .07);padding-block:var(--sp10)}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:var(--sp6);flex-wrap:wrap}
+.footer-logo{font-family:var(--font-display);font-style:italic;font-size:1.1rem;color:var(--color-text-muted)}
+.footer-note{font-size:var(--tx-xs);color:var(--color-text-faint);text-align:center}
+.footer-soc{display:flex;gap:var(--sp3)}
+.footer-soc a{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-full);color:var(--color-text-faint);transition:all var(--transition)}
+.footer-soc a:hover{color:var(--color-primary);background:var(--color-primary-highlight)}
+
+/* SCROLL ANIMATIONS */
+.fade-in{opacity:1}
+@supports(animation-timeline:scroll()){
+  .fade-in{opacity:0;animation:reveal-fade linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+  @keyframes reveal-fade{to{opacity:1}}
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .nav{padding:var(--sp3) var(--sp4)}.nav-links{display:none}.hamburger{display:flex}
+  .about-grid,.code-grid,.contact-grid{grid-template-columns:1fr}
+  .about-img-wrap{aspect-ratio:3/2}
+  .pub-item{grid-template-columns:auto 1fr}.pub-cited{display:none}
+  .fullbleed{height:250px}
+  .footer-inner{flex-direction:column;text-align:center}
+  .mobile-menu{position:fixed;inset:0;top:60px;z-index:99;background:var(--color-bg);padding:var(--sp8);display:none;flex-direction:column;gap:var(--sp6)}
+  .mobile-menu.open{display:flex}
+  .mobile-menu a{font-size:var(--tx-lg);color:var(--color-text);font-weight:500}
+}
+@media(max-width:480px){.about-stats{gap:var(--sp2)}.stat-num{font-size:var(--tx-lg)}.timeline{padding-left:var(--sp8)}}
+</style>
+</head>
+<body>
+<a href="#main" class="sr-only">Skip to content</a>
+
+<!-- NAV -->
+<nav class="nav" aria-label="Main navigation">
+  <a href="#" class="nav-logo">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+    Rakesh Tiwari
+  </a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#research">Research</a>
+    <a href="#publications">Publications</a>
+    <a href="#career">Career</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-actions">
+    <button class="btn-theme" data-theme-toggle aria-label="Switch to dark mode">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <a href="https://orcid.org/0000-0002-2191-769X" target="_blank" rel="noopener noreferrer" class="btn-primary">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      ORCID
+    </a>
+    <button class="hamburger" aria-label="Open menu" onclick="document.querySelector('.mobile-menu').classList.toggle('open')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" role="dialog" aria-label="Mobile navigation">
+  <a href="#about" onclick="document.querySelector('.mobile-menu').classList.remove('open')">About</a>
+  <a href="#research" onclick="document.querySelector('.mobile-menu').classList.remove('open')">Research</a>
+  <a href="#publications" onclick="document.querySelector('.mobile-menu').classList.remove('open')">Publications</a>
+  <a href="#career" onclick="document.querySelector('.mobile-menu').classList.remove('open')">Career</a>
+  <a href="#contact" onclick="document.querySelector('.mobile-menu').classList.remove('open')">Contact</a>
+</div>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" aria-label="Introduction">
+  <div class="hero-bg" role="img" aria-label="Tropical forest landscape at dusk in Puerto Rico"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tag">
+      <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="5"/></svg>
+      Plant Ecophysiologist
+    </div>
+    <h1>Rakesh <em>Tiwari</em></h1>
+    <p class="hero-subtitle">Studying how <strong style="color:#9ed3c9;font-weight:500">rising temperatures</strong> threaten photosynthesis — from the Amazon to the Western Ghats.</p>
+    <div class="hero-ctas">
+      <a href="#research" class="btn-primary">Explore Research</a>
+      <a href="#publications" class="hero-outline">View Publications</a>
+    </div>
+  </div>
+  <div class="hero-scroll" aria-hidden="true">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    Scroll
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" aria-label="About">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap fade-in">
+        <img src="./assets/IMG_1600.jpg"
+             alt="Rakesh Tiwari conducting photorespiration measurements in the Western Ghats forest, Karnataka. Photo: Ramesh Babu"
+             width="500" height="625" loading="lazy">
+        <div class="about-img-badge">
+          <strong>Western Ghats, Karnataka</strong>
+          Photo: Ramesh Babu
+        </div>
+      </div>
+      <div class="about-text fade-in">
+        <span class="section-label">About</span>
+        <h2 class="section-title">A plant ecologist<br>studying the two most dominant life processes on Earth</h2>
+        <p>I am a plant ecophysiologist investigating how rising temperatures constrain photosynthesis in tropical and temperate forests. My field work spans south-eastern Amazonia, Puerto Rico, Sweden, and the Western Ghats of India, where I use portable gas analysers and chlorophyll fluorometry to measure plant responses in situ.</p>
+        <p>I completed my PhD at the <strong>University of Leeds</strong> on the high-temperature responses of photosynthesis in Amazonian trees, followed by postdoctoral research at the Universities of Leeds, Birmingham, and Uppsala. I am currently based at <strong>Kuvempu University</strong>, on the edge of the Central Western Ghats, a seasonally dry tropical forest that forms the backdrop for much of my ongoing field research.</p>
+        <p>Alongside photosynthesis and temperature responses, I study photorespiration and the regulation of photosynthetic electron transport in trees. My broader aim is to translate these ecophysiological insights into better-informed conservation and reforestation strategies, particularly as the window for action narrows with a warming climate.</p>
+        <div class="about-stats">
+          <div style="text-align:center">
+            <span class="stat-num">1,150</span>
+            <span class="stat-label">Citations</span>
+          </div>
+          <div style="text-align:center">
+            <span class="stat-num">h-10</span>
+            <span class="stat-label">h-index</span>
+          </div>
+          <div style="text-align:center">
+            <span class="stat-num">10</span>
+            <span class="stat-label">i10-index</span>
+          </div>
+        </div>
+        <div class="about-links">
+          
+          <a href="https://www.linkedin.com/in/shimogarakesh/" target="_blank" rel="noopener noreferrer" class="social-link">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.35-1.85 3.58 0 4.25 2.36 4.25 5.43v6.31zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM6.9 20.45H3.78V9H6.9v11.45z"/></svg>
+            LinkedIn
+          </a>
+          <a href="https://x.com/shimogarakesh" target="_blank" rel="noopener noreferrer" class="social-link">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 1.2h3.5L14.8 10l8.9 11.8H16l-5.4-7-6.2 7H1l8.1-9.3L.8 1.2h7l4.9 6.5 5.2-6.5zm-1.2 19.3h1.9L6.6 3.2H4.5l13.2 17.3z"/></svg>
+            Twitter/X
+          </a>
+          <a href="https://bsky.app/profile/shimogarakesh.bsky.social" target="_blank" rel="noopener noreferrer" class="social-link">
+            <svg width="13" height="13" viewBox="0 0 360 320" fill="currentColor" aria-hidden="true"><path d="M180 142c-16.3-31.7-60.7-90.8-102-120C38 1.8 0 23 0 63c0 13 .5 25.4 2 37.5C9.5 152 56.3 167.5 96 160c-36.3 6-68 20.5-68 62 0 33.3 24.3 63.3 61.3 63.3 38.6 0 61-37 90.7-87 29.6 50 52.1 87 90.6 87 37 0 61.3-30 61.3-63.3 0-41.5-31.7-56-68-62 39.7 7.5 86.5-8 94-62.5 1.5-12 2-24.5 2-37.5C360 23 322 1.8 282 22c-41.3 29.2-85.7 88.3-102 120z"/></svg>
+            Bluesky
+          </a>
+          <a href="https://orcid.org/0000-0002-2191-769X" target="_blank" rel="noopener noreferrer" class="social-link">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zM7.63 17.5H6.1V7.1h1.53v10.4zm-.77-11.7a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8zm9.64 11.7h-1.52v-5.4c0-3.12-3.7-2.88-3.7 0v5.4H9.76V7.1h1.52v.9c.7-1.3 5.22-1.4 5.22 1.25v8.25z"/></svg>
+            ORCID
+          </a>
+          <a href="https://scholar.google.com/citations?user=MTpM3HwAAAAJ" target="_blank" rel="noopener noreferrer" class="social-link">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.93 14a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.84 3h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Scholar
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research" class="research-section" aria-label="Research areas">
+  <div class="container">
+    <span class="section-label">Research</span>
+    <h2 class="section-title">Core research themes</h2>
+    <p class="section-intro">My work sits at the intersection of plant physiology, ecosystem ecology, and climate science — using field instruments and models to understand how trees will cope with a warming world.</p>
+    <div class="research-grid">
+      <div class="research-card fade-in">
+        <svg class="rc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a8 8 0 0 1 8 8c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 0 1 8-8z"/><circle cx="12" cy="10" r="3"/></svg>
+        <h3>Heat & Photosynthesis</h3>
+        <p>Investigating how high temperatures affect photosynthetic machinery — from electron transport dysfunction to stomatal responses — using portable gas analysers and chlorophyll fluorometry in tropical field conditions.</p>
+      </div>
+      <div class="research-card fade-in">
+        <svg class="rc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <h3>Tropical Forest Ecology</h3>
+        <p>Field research in Amazonian, Puerto Rican, and Indian tropical forests examining photosynthetic quantum efficiency and how tree species are approaching thermal thresholds under current and projected warming.</p>
+      </div>
+      <div class="research-card fade-in">
+        <svg class="rc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <h3>Photorespiration Mechanisms</h3>
+        <p>Studying how the enzyme rubisco's oxygen-binding side reactions differ across tropical species, and how photorespiration temperature sensitivity shapes species' vulnerability to climate warming.</p>
+      </div>
+      <div class="research-card fade-in">
+        <svg class="rc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <h3>Conservation & Reforestation</h3>
+        <p>Translating physiological findings into conservation policy — understanding how vegetation might function in warmer futures to inform species selection for reforestation and afforestation programmes.</p>
+      </div>
+      <div class="research-card fade-in">
+        <svg class="rc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        <h3>Leaf Spectroscopy</h3>
+        <p>Developing novel leaf spectroscopy approaches for measuring photosynthetic parameters — enabling faster and more scalable assessments of heat tolerance across diverse tropical tree species.</p>
+      </div>
+      <div class="research-card fade-in">
+        <svg class="rc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        <h3>Carbon & GHG Accounting</h3>
+        <p>Earlier work on carbon sequestration potential of agroforestry systems, greenhouse gas emissions from tropical rice and peanut cultivation, and climate change vulnerability assessments across India.</p>
+      </div>
+</div>
+</section>
+
+<!-- FULLBLEED QUOTE -->
+<div class="fullbleed" aria-hidden="true">
+  <img src="./assets/2021-02-20-8.jpg"
+       alt="Western Ghats landscape, Karnataka" width="1400" height="360" loading="lazy">
+  <div class="fullbleed-quote">
+    <blockquote>
+      "We cannot recreate the complexity of a mature forest. It does more than just capture carbon — it supports biodiversity, regulates water flows and provides habitats for countless species."
+      <cite>— Rakesh Tiwari, Uppsala University, 2024</cite>
+    </blockquote>
+  </div>
+</div>
+
+<!-- PUBLICATIONS -->
+<section id="publications" aria-label="Publications">
+  <div class="container">
+    <span class="section-label">Publications</span>
+    <h2 class="section-title">Selected works</h2>
+    <p class="section-intro">Over 1,100 citations spanning plant ecophysiology, tropical ecology, and climate science. Full list on <a href="https://scholar.google.com/citations?user=MTpM3HwAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a> and <a href="https://orcid.org/0000-0002-2191-769X" target="_blank" rel="noopener noreferrer">ORCID</a>.</p>
+    <div class="pub-list">
+      <div class="pub-item fade-in">
+        <span class="pub-year">2026</span>
+        <div class="pub-body">
+          <h3><a href="https://doi.org/10.1093/jxb/erag045" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;border-bottom:1px solid oklch(from var(--color-primary) l c h / .3);transition:border-color var(--transition)"onmouseover="this.style.borderColor='var(--color-primary)'" onmouseout="this.style.borderColor='oklch(from var(--color-primary) l c h / .3)'">Tropical forest trees with higher thermal optima of photosynthesis exhibit lower PSII heat stability</a></h3>
+          <span class="pub-journal">Journal of Experimental Botany, erag045 · R Tiwari, B Hegde, P Bandaru, S Hegde, M Ramesh Babu, KG Achar, R Muscarella, C Greiser, D Barua, D Galbraith, CH Foyer, E Gloor</span>
+        </div>
+        <span class="pub-cited" style="color:var(--color-primary);font-weight:700">New</span>
+      </div>
+      <div class="pub-item fade-in">
+        <span class="pub-year">2026</span>
+        <div class="pub-body">
+          <h3><a href="https://doi.org/10.1002/gcb4.70025" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;border-bottom:1px solid oklch(from var(--color-primary) l c h / .3);transition:border-color var(--transition)"onmouseover="this.style.borderColor='var(--color-primary)'" onmouseout="this.style.borderColor='oklch(from var(--color-primary) l c h / .3)'">Photorespiration as a thermal protection mechanism in trees: Measurements, assumptions, and persistent gaps</a></h3>
+          <span class="pub-journal">Global Change Biology Communications, 1(2) e70025 · R Tiwari, CH Foyer, R Muscarella</span>
+        </div>
+        <span class="pub-cited" style="color:var(--color-primary);font-weight:700">New</span>
+      </div>
+      <div class="pub-item fade-in">
+        <span class="pub-year">2025</span>
+        <div class="pub-body">
+          <h3><a href="https://doi.org/10.1111/ppl.70410" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;border-bottom:1px solid oklch(from var(--color-primary) l c h / .3);transition:border-color var(--transition)"onmouseover="this.style.borderColor='var(--color-primary)'" onmouseout="this.style.borderColor='oklch(from var(--color-primary) l c h / .3)'">Contrasting Seasonal Variation of Photosynthesis in Evergreen and Deciduous Tree Species From a Tropical Forest</a></h3>
+          <span class="pub-journal">Physiologia Plantarum · R Tiwari, B Hegde, S Hegde, P Bandaru, M Ramesh Babu et al.</span>
+        </div>
+        <span class="pub-cited"><strong>1</strong>&nbsp;cited</span>
+      </div>
+      <div class="pub-item fade-in">
+        <span class="pub-year">2025</span>
+        <div class="pub-body">
+          <h3><a href="https://doi.org/10.1111/gcb.70069" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;border-bottom:1px solid oklch(from var(--color-primary) l c h / .3);transition:border-color var(--transition)"onmouseover="this.style.borderColor='var(--color-primary)'" onmouseout="this.style.borderColor='oklch(from var(--color-primary) l c h / .3)'">Leaf temperatures in an Indian tropical forest exceed physiological limits but durations of exposures are not yet sufficient to cause lasting damage</a></h3>
+          <span class="pub-journal">Global Change Biology · A Javad, V Premugh, R Tiwari, P Bandaru, R Sunny, B Hegde, S Clerici et al.</span>
+        </div>
+        <span class="pub-cited"><strong>5</strong>&nbsp;cited</span>
+      </div>
+      <div class="pub-item fade-in">
+        <span class="pub-year">2021</span>
+        <div class="pub-body">
+          <h3><a href="https://doi.org/10.1111/pce.13770" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;border-bottom:1px solid oklch(from var(--color-primary) l c h / .3);transition:border-color var(--transition)"onmouseover="this.style.borderColor='var(--color-primary)'" onmouseout="this.style.borderColor='oklch(from var(--color-primary) l c h / .3)'">Photosynthetic quantum efficiency in south-eastern Amazonian trees may be already affected by climate change</a></h3>
+          <span class="pub-journal">Plant, Cell &amp; Environment, 44(7) · R Tiwari, E Gloor, WJA da Cruz, B Schwantes Marimon et al.</span>
+        </div>
+        <span class="pub-cited"><strong>87</strong>&nbsp;cited</span>
+      </div>
+      <div class="pub-item fade-in">
+        <span class="pub-year">2021</span>
+        <div class="pub-body">
+          <h3><a href="https://doi.org/10.1088/1748-9326/abe3b9" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;border-bottom:1px solid oklch(from var(--color-primary) l c h / .3);transition:border-color var(--transition)"onmouseover="this.style.borderColor='var(--color-primary)'" onmouseout="this.style.borderColor='oklch(from var(--color-primary) l c h / .3)'">Trees at the Amazonia–Cerrado transition are approaching high temperature thresholds</a></h3>
+          <span class="pub-journal">Environmental Research Letters, 16(3) · I Araújo, BS Marimon, MC Scalon, S Fauset, R Tiwari et al.</span>
+        </div>
+        <span class="pub-cited"><strong>51</strong>&nbsp;cited</span>
+      </div>
+      <div class="pub-item fade-in">
+        <span class="pub-year">2019</span>
+        <div class="pub-body">
+          <h3><a href="https://doi.org/10.1016/j.envexpbot.2018.10.030" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;border-bottom:1px solid oklch(from var(--color-primary) l c h / .3);transition:border-color var(--transition)"onmouseover="this.style.borderColor='var(--color-primary)'" onmouseout="this.style.borderColor='oklch(from var(--color-primary) l c h / .3)'">Contrasting responses of stomatal conductance and photosynthetic capacity to warming and elevated CO₂ in <em>Alchornea glandulosa</em> under heatwave conditions</a></h3>
+          <span class="pub-journal">Environmental and Experimental Botany, 158 · S Fauset, L Oliveira, MS Buckeridge, CH Foyer, D Galbraith, R Tiwari et al.</span>
+        </div>
+        <span class="pub-cited"><strong>80</strong>&nbsp;cited</span>
+      </div>
+      <div class="pub-item fade-in">
+        <span class="pub-year">2015</span>
+        <div class="pub-body">
+          <h3><a href="https://doi.org/10.1080/17583004.2015.1082233" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;border-bottom:1px solid oklch(from var(--color-primary) l c h / .3);transition:border-color var(--transition)" onmouseover="this.style.borderColor='var(--color-primary)'" onmouseout="this.style.borderColor='oklch(from var(--color-primary) l c h / .3)'">Sampling guidelines and analytical optimization for direct greenhouse gas emissions from tropical rice and upland cropping systems</a></h3>
+          <span class="pub-journal">Carbon Management, 6(3-4):169-184 · R Tiwari, K Kritee, TK Adhya, T Loecke, J Rudek, D Nair et al.</span>
+          <span style="display:inline-block;margin-top:6px;font-size:var(--tx-xs);color:var(--color-accent);font-weight:600;background:var(--color-accent-highlight);padding:2px 8px;border-radius:var(--radius-full)">&#10003; Recommended methodology by Verra VM0051 (Improved Management in Rice Production Systems, V1.0, Page 78)</span>
+        </div>
+        <span class="pub-cited"><strong>59</strong>&nbsp;cited</span>
+      </div>
+      <div class="pub-item fade-in">
+        <span class="pub-year">2013</span>
+        <div class="pub-body">
+          <h3><a href="https://scholar.google.com/citations?user=MTpM3HwAAAAJ" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;border-bottom:1px solid oklch(from var(--color-primary) l c h / .3);transition:border-color var(--transition)"onmouseover="this.style.borderColor='var(--color-primary)'" onmouseout="this.style.borderColor='oklch(from var(--color-primary) l c h / .3)'">Carbon sequestration potential of agroforestry systems in India</a></h3>
+          <span class="pub-journal">J Earth Sci Climate Change, 4(1) · IK Murthy, M Gupta, S Tomar, M Munsi, R Tiwari, GT Hegde et al.</span>
+        </div>
+        <span class="pub-cited"><strong>341</strong>&nbsp;cited</span>
+      </div>
+      <div class="pub-item fade-in">
+        <span class="pub-year">2011</span>
+        <div class="pub-body">
+          <h3><a href="https://doi.org/10.1007/s10668-011-9320-x" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;border-bottom:1px solid oklch(from var(--color-primary) l c h / .3);transition:border-color var(--transition)"onmouseover="this.style.borderColor='var(--color-primary)'" onmouseout="this.style.borderColor='oklch(from var(--color-primary) l c h / .3)'">Climate change vulnerability profiles for North East India</a></h3>
+          <span class="pub-journal">Current Science, 101(3) · NH Ravindranath, S Rao, N Sharma, M Nair, R Gopalakrishnan, AS Rao, R Tiwari et al.</span>
+        </div>
+        <span class="pub-cited"><strong>285</strong>&nbsp;cited</span>
+      </div>
+    </div>
+
+      <div style="margin-top:var(--sp10)">
+        <h3 style="font-family:var(--font-display);font-style:italic;font-size:var(--tx-lg);color:var(--color-text);margin-bottom:var(--sp5)">Preprints</h3>
+        <div style="display:flex;flex-direction:column;gap:var(--sp4)">
+          <div class="pub-item fade-in">
+            <span class="pub-year">2025</span>
+            <div class="pub-body">
+              <h3><a href="https://doi.org/10.31223/X5NB7D" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;border-bottom:1px solid oklch(from var(--color-primary) l c h / .3);transition:border-color var(--transition)" onmouseover="this.style.borderColor='var(--color-primary)'" onmouseout="this.style.borderColor='oklch(from var(--color-primary) l c h / .3)'">Large differences in photorespiration and its temperature response among temperate trees</a></h3>
+              <span class="pub-journal">ESSOAr · R Tiwari, P David, R Muscarella &nbsp;&middot;&nbsp; Under Review</span>
+            </div>
+            <span class="pub-cited" style="background:var(--color-surface-offset);color:var(--color-text-muted);padding:2px 8px;border-radius:var(--radius-full);font-size:var(--tx-xs);font-weight:600;white-space:nowrap">Preprint</span>
+          </div>
+          <div class="pub-item fade-in">
+            <span class="pub-year">2026</span>
+            <div class="pub-body">
+              <h3><a href="https://doi.org/10.64898/2026.06.10.731154" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;border-bottom:1px solid oklch(from var(--color-primary) l c h / .3);transition:border-color var(--transition)" onmouseover="this.style.borderColor='var(--color-primary)'" onmouseout="this.style.borderColor='oklch(from var(--color-primary) l c h / .3)'">Decoupled phenology and PSII thermal plasticity in seasonally dry tropical forest trees</a></h3>
+              <span class="pub-journal">bioRxiv · R Tiwari et al. &nbsp;&middot;&nbsp; Posted June 2026</span>
+            </div>
+            <span class="pub-cited" style="background:var(--color-surface-offset);color:var(--color-text-muted);padding:2px 8px;border-radius:var(--radius-full);font-size:var(--tx-xs);font-weight:600;white-space:nowrap">Preprint</span>
+          </div>
+        </div>
+      </div>
+  </div>
+</section>
+
+<!-- CAREER -->
+<section id="career" class="timeline-section" aria-label="Career timeline">
+  <div class="container">
+    <span class="section-label">Career</span>
+    <h2 class="section-title">Academic journey</h2>
+    <p class="section-intro">From Bengaluru to Leeds to Uppsala — a career following the science of plants under pressure.</p>
+    <div class="timeline">
+      <div class="tl-item fade-in">
+        <div class="tl-year">2026 onwards</div>
+        <h3>Visiting Fellow &amp; Guest Lecturer</h3>
+        <span class="org">Kuvempu University, Shivamogga, India · Dept. of Environmental Science</span>
+        <p>Designing and delivering Masters-level modules on Climate Change and the Global Carbon Cycle, Tropical Forest Ecology and Climate Impacts, and Tropical Forests and Tipping Points. Co-supervising two PhD students on photosynthetic heat-sensitivity in the Western Ghats.</p>
+      </div>
+      <div class="tl-item fade-in">
+        <div class="tl-year">2026 onwards</div>
+        <h3>Co-founder</h3>
+        <span class="org"><a href="https://bestsol.org" target="_blank" rel="noopener noreferrer" style="color:var(--color-primary)">Bharati Environment and Sustainable Technology Solutions Pvt. Ltd.</a> · Tumakuru, India</span>
+        <p>Pooling together 70+ grassroots organisations to develop methane and nitrous oxide reduction projects for smallholder farmers across two Indian states (~10,000 ha), combining improved nitrogen and water management with direct-to-consumer marketing.</p>
+      </div>
+      <div class="tl-item fade-in">
+        <div class="tl-year">2023 – 2025</div>
+        <h3>Wenner-Gren Postdoctoral Fellow</h3>
+        <span class="org">Uppsala University, Sweden · Dept. of Ecology &amp; Genetics</span>
+        <p>Investigated high-temperature responses and photorespiration variation in tropical and temperate forest trees. Funded by the Wenner-Gren Foundation and Birgitta Sintring Foundation. Fieldwork in Puerto Rico, Sweden, and the Western Ghats, India.</p>
+      </div>
+      <div class="tl-item fade-in">
+        <div class="tl-year">2022 – 2023</div>
+        <h3>GHG Monitoring, Reporting &amp; Verification Expert</h3>
+        <span class="org">Kosher Climate India Pvt. Ltd., Bengaluru, India</span>
+        <p>MRV expert for greenhouse gas emission reduction projects in Indian agriculture.</p>
+      </div>
+      <div class="tl-item fade-in">
+        <div class="tl-year">2020 – 2022</div>
+        <h3>Postdoctoral Researcher</h3>
+        <span class="org">University of Leeds, United Kingdom · Mentor: Prof. Emanuel Gloor</span>
+        <p>Continued research on photosynthesis dynamics and spectroscopic methods for measuring photosynthesis, including EPSRC-funded proof-of-concept development (remote, partly affected by COVID).</p>
+      </div>
+      <div class="tl-item fade-in">
+        <div class="tl-year">2019 – 2020</div>
+        <h3>Postdoctoral Researcher</h3>
+        <span class="org">University of Birmingham, United Kingdom · Mentor: Prof. Christine Foyer</span>
+        <p>Research on photosynthetic electron transport and heat stress responses in tropical trees.</p>
+      </div>
+      <div class="tl-item fade-in">
+        <div class="tl-year">2016 – 2019</div>
+        <h3>PhD in Biology</h3>
+        <span class="org">University of Leeds, United Kingdom · School of Geography</span>
+        <p>Thesis: "High temperature responses of photosynthesis." Supervisors: Prof. David Galbraith, Prof. Emanuel Gloor, Prof. Christine Foyer, Dr. Sophie Fauset. Fieldwork in south-eastern Amazonia, Brazil, 2017.</p>
+      </div>
+      <div class="tl-item fade-in">
+        <div class="tl-year">2010 – 2015</div>
+        <h3>Low Carbon Farming Specialist</h3>
+        <span class="org">Fair Climate Network, Bengaluru, India · Consultant to Environmental Defense Fund, New York</span>
+        <p>Developed GHG measurement protocols for smallholder rice and groundnut farms across South India and West Bengal. Trained 15+ field technicians in trace gas sampling and gas chromatography.</p>
+      </div>
+      <div class="tl-item fade-in">
+        <div class="tl-year">2006 – 2010</div>
+        <h3>Research Assistant</h3>
+        <span class="org">Indian Institute of Science, Bengaluru · Centre for Sustainable Technologies</span>
+        <p>Research on carbon sequestration in agroforestry, land use dynamics in southern India, climate change vulnerability assessments, and MGNREGA environmental service enhancement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" aria-label="Contact">
+  <div class="container">
+    <span class="section-label">Contact</span>
+    <h2 class="section-title">Get in touch</h2>
+    <div class="contact-grid">
+      <div class="fade-in">
+        <div class="contact-info">
+          <h3>Let's talk science, collaboration, or conservation</h3>
+          <p>Open to conversations about tropical ecophysiology, climate change, open science, or potential research collaborations. Find me on the platforms below or send a message directly.</p>
+        </div>
+        <div class="clinks">
+          <a href="https://www.linkedin.com/in/shimogarakesh/" target="_blank" rel="noopener noreferrer" class="clink">
+            <div class="clink-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.35-1.85 3.58 0 4.25 2.36 4.25 5.43v6.31zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM6.9 20.45H3.78V9H6.9v11.45z"/></svg></div>
+            <div class="clink-text"><strong>LinkedIn</strong><span>/in/shimogarakesh</span></div>
+          </a>
+          <a href="https://x.com/shimogarakesh" target="_blank" rel="noopener noreferrer" class="clink">
+            <div class="clink-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 1.2h3.5L14.8 10l8.9 11.8H16l-5.4-7-6.2 7H1l8.1-9.3L.8 1.2h7l4.9 6.5 5.2-6.5zm-1.2 19.3h1.9L6.6 3.2H4.5l13.2 17.3z"/></svg></div>
+            <div class="clink-text"><strong>X / Twitter</strong><span>@shimogarakesh</span></div>
+          </a>
+          <a href="https://bsky.app/profile/shimogarakesh.bsky.social" target="_blank" rel="noopener noreferrer" class="clink">
+            <div class="clink-icon"><svg width="16" height="16" viewBox="0 0 360 320" fill="currentColor" aria-hidden="true"><path d="M180 142c-16.3-31.7-60.7-90.8-102-120C38 1.8 0 23 0 63c0 13 .5 25.4 2 37.5C9.5 152 56.3 167.5 96 160c-36.3 6-68 20.5-68 62 0 33.3 24.3 63.3 61.3 63.3 38.6 0 61-37 90.7-87 29.6 50 52.1 87 90.6 87 37 0 61.3-30 61.3-63.3 0-41.5-31.7-56-68-62 39.7 7.5 86.5-8 94-62.5 1.5-12 2-24.5 2-37.5C360 23 322 1.8 282 22c-41.3 29.2-85.7 88.3-102 120z"/></svg></div>
+            <div class="clink-text"><strong>Bluesky</strong><span>@shimogarakesh.bsky.social</span></div>
+          </a>
+          <a href="https://orcid.org/0000-0002-2191-769X" target="_blank" rel="noopener noreferrer" class="clink">
+            <div class="clink-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zM7.63 17.5H6.1V7.1h1.53v10.4zm-.77-11.7a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8zm9.64 11.7h-1.52v-5.4c0-3.12-3.7-2.88-3.7 0v5.4H9.76V7.1h1.52v.9c.7-1.3 5.22-1.4 5.22 1.25v8.25z"/></svg></div>
+            <div class="clink-text"><strong>ORCID</strong><span>0000-0002-2191-769X</span></div>
+          </a>
+
+        </div>
+      </div>
+      <div class="form-side fade-in">
+        <div class="fg"><label for="c-name">Name</label><input type="text" id="c-name" name="name" placeholder="Your name" autocomplete="name"></div>
+        <div class="fg"><label for="c-email">Email</label><input type="email" id="c-email" name="email" placeholder="your@email.com" autocomplete="email"></div>
+        <div class="fg"><label for="c-subject">Subject</label><input type="text" id="c-subject" placeholder="Research collaboration, media, etc."></div>
+        <div class="fg"><label for="c-message">Message</label><textarea id="c-message" placeholder="Tell me about your research, ideas, or questions…"></textarea></div>
+        <button type="button" class="btn-primary" onclick="handleForm()" style="align-self:flex-start">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Send Message
+        </button>
+        <p id="form-ok" style="display:none;color:var(--color-primary);font-size:var(--tx-sm);margin-top:var(--sp3)">✓ Thanks! Reach me directly via LinkedIn or Twitter for urgent matters.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <span class="footer-logo">Rakesh Tiwari</span>
+    <span class="footer-note">Plant Ecophysiologist · Bengaluru & Uppsala<br>Open &amp; free — hosted on GitHub</span>
+    <div class="footer-soc">
+      <a href="https://github.com/shimogarakesh" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.66-.22.66-.48v-1.7C6.73 19.91 6.14 18 6.14 18c-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.8c.85 0 1.71.11 2.51.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.16.58.67.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10z"/></svg></a>
+      <a href="https://x.com/shimogarakesh" target="_blank" rel="noopener noreferrer" aria-label="Twitter/X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 1.2h3.5L14.8 10l8.9 11.8H16l-5.4-7-6.2 7H1l8.1-9.3L.8 1.2h7l4.9 6.5 5.2-6.5zm-1.2 19.3h1.9L6.6 3.2H4.5l13.2 17.3z"/></svg></a>
+      <a href="https://www.linkedin.com/in/shimogarakesh/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.35-1.85 3.58 0 4.25 2.36 4.25 5.43v6.31zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM6.9 20.45H3.78V9H6.9v11.45z"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const t=document.querySelector('[data-theme-toggle]'),r=document.documentElement;
+  let d=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+  r.setAttribute('data-theme',d);
+  function ui(){if(!t)return;t.innerHTML=d==='dark'?'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>':'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';t.setAttribute('aria-label','Switch to '+(d==='dark'?'light':'dark')+' mode')}
+  ui();
+  t&&t.addEventListener('click',()=>{d=d==='dark'?'light':'dark';r.setAttribute('data-theme',d);ui()});
+})();
+
+function handleForm(){
+  var n=document.getElementById('c-name').value,e=document.getElementById('c-email').value,m=document.getElementById('c-message').value;
+  if(!n||!e||!m){alert('Please fill in your name, email, and message.');return;}
+  document.getElementById('form-ok').style.display='block';
+}
+
+const secs=document.querySelectorAll('section[id]');
+const navAs=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  secs.forEach(s=>{if(window.scrollY>=s.offsetTop-130)cur=s.id});
+  navAs.forEach(a=>{a.style.color=a.getAttribute('href')==='#'+cur?'var(--color-text)':''});
+},{passive:true});
+</script>
+</body>
+</html>
