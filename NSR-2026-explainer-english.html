@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="canopy">
+  <title>Temperature-Driven Plasticity in PSII Heat Tolerance — Bhadra Reserve Forest</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Canopy Style Tokens */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      --font-headline: 'Literata', serif;
+      --font-body: 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --border-soft: 1px solid rgb(203 197 184 / 0.65);
+      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.18);
+
+      /* 2. Shared Foundation Tokens */
+      --positive: #2c6b43;
+      --warning: #9a5b13;
+      --warning-container: #f6e1c1;
+      --error-container: #f7dada;
+      --focus: #366948;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.15rem, 1.35rem + 2.8vw, 3.5rem);
+      --headline-size: clamp(1.55rem, 1.2rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1.03125rem, 0.98rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1140px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus Rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      font-weight: 600;
+    }
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      font-weight: 500;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.28;
+    }
+    p {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+    .lede {
+      font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+      max-width: 64ch;
+    }
+    .kicker {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--tertiary);
+    }
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+    .key-figure {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-size: clamp(1.85rem, 1.5rem + 1.2vw, 2.5rem);
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .figure-caption {
+      font-size: 0.875rem;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+    .source-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* Section & Header Rhythm */
+    .hero-header {
+      display: grid;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--border-soft);
+    }
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      align-items: center;
+    }
+
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-intro {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Quick Jump / Topic Wayfinder */
+    .topic-rail {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .topic-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      border: 0;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .topic-pill:hover {
+      background: var(--surface-container);
+      transform: translateY(-1px);
+    }
+    .topic-pill:active {
+      transform: translateY(0);
+    }
+    .topic-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Canopy Cards */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+    .card-interactive {
+      box-shadow: var(--shadow-soft);
+      transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .card-interactive:hover {
+      box-shadow: var(--shadow-soft-hover);
+    }
+    .card.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .card.is-leaf-highlight h3,
+    .card.is-leaf-highlight p,
+    .card.is-leaf-highlight .key-figure {
+      color: var(--on-primary-container);
+    }
+    .card.is-leaf-highlight .figure-caption,
+    .card.is-leaf-highlight .mono-label {
+      color: var(--on-primary-container);
+      opacity: 0.88;
+    }
+
+    /* Asymmetric Layouts */
+    .split-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-wide-right {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Defining Treatment: Almanac Phenology Strip */
+    .season-strip-wrap {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-soft);
+    }
+    .season-strip-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .season-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .season-cell {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      min-width: 34px;
+      min-height: 44px;
+      padding: 0 6px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      border-radius: 8px;
+      border: 0;
+      background: var(--surface-container-high);
+      color: var(--secondary);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .season-cell:hover {
+      transform: translateY(-1px);
+    }
+    .season-cell.is-dry {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .season-cell.is-wet {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 600;
+    }
+    .season-cell.is-postwet {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 600;
+    }
+    .season-cell.is-selected {
+      box-shadow: 0 0 0 2px var(--on-surface);
+    }
+
+    /* Buttons & Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      border: 0;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover { background: var(--on-primary-container); }
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover { background: var(--surface-container-high); }
+    .btn-secondary.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Form Controls with Visible Labels Above */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+      flex: 1 1 190px;
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .field-value {
+      color: var(--primary);
+      font-weight: 600;
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      margin: 0;
+    }
+    select, input[type="search"], input[type="number"] {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      width: 100%;
+    }
+    select {
+      padding-right: 2.25rem;
+      cursor: pointer;
+    }
+
+    /* Tags & Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 500;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .badge-ochre {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .badge-leaf {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .badge-loam {
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+    }
+    .badge-warn {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Assay Stepper */
+    .step-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .step-btn {
+      display: grid;
+      gap: var(--space-xs);
+      text-align: left;
+      padding: var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .step-btn:hover { background: var(--surface-container-high); }
+    .step-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .step-btn.is-active .mono-label {
+      color: var(--primary-container);
+    }
+
+    /* Chart Wrappers */
+    .chart-shell {
+      width: 100%;
+      min-height: 280px;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    /* Tables */
+    .data-table-wrap {
+      overflow-x: auto;
+      border-radius: var(--rounded);
+      background: var(--background);
+    }
+    table.canopy-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    table.canopy-table thead th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--secondary);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-soft);
+    }
+    table.canopy-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-soft);
+      vertical-align: top;
+    }
+    table.canopy-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+    table.canopy-table tbody tr.is-highlighted {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .num-cell {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Species Directory Grid */
+    .species-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .species-item {
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--border-soft);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .species-item:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-soft);
+    }
+    .species-name {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+    .species-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    /* Collapsible Method / Caveat Details */
+    details.canopy-details {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.canopy-details summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      font-weight: 600;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+    }
+    details.canopy-details summary::-webkit-details-marker { display: none; }
+    details.canopy-details[open] summary {
+      margin-bottom: var(--space-sm);
+      border-bottom: var(--border-soft);
+    }
+
+    /* Container Queries for Nested Panels */
+    .card-wrapper { container-type: inline-size; }
+    @container (min-width: 520px) {
+      .inner-two-col {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-md);
+        align-items: start;
+      }
+    }
+    @container (max-width: 519px) {
+      .inner-two-col {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile Breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .split-asymmetric,
+      .split-wide-right {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .step-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .season-cell {
+        min-width: 28px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO HEADER & PHENOLOGY STRIP -->
+    <header class="hero-header">
+      <div class="hero-meta-row">
+        <span class="kicker">Bhadra Reserve Forest · Central Western Ghats · 27 Tree Species</span>
+        <span class="badge badge-ochre">Non-Stress Seasonal Window</span>
+      </div>
+      <h1>When Tropical Leaves Warm Without Drought: Seasonal Plasticity in PSII Heat Tolerance</h1>
+      <p class="lede">
+        As monsoon rains retreat across southern India, daytime air temperatures climb by 4.1 °C while soils remain moist and leaves stay fully mature. Tracking 135 tagged trees across 27 species reveals modest thermal acclimation that fails to keep pace with warming—and challenges the rule that evergreen trees adjust more than deciduous ones.
+      </p>
+
+      <!-- Topic Wayfinder (Scroll Navigation) -->
+      <nav aria-label="Guide topics" class="topic-rail">
+        <button type="button" class="topic-pill is-active" onclick="jumpToSection('sec-window', this)">1. Seasonal Window</button>
+        <button type="button" class="topic-pill" onclick="jumpToSection('sec-curve', this)">2. PSII Curve Lab</button>
+        <button type="button" class="topic-pill" onclick="jumpToSection('sec-acclimation', this)">3. Acclimation &amp; Leaf Habit</button>
+        <button type="button" class="topic-pill" onclick="jumpToSection('sec-coupling', this)">4. T5–DW Coupling</button>
+        <button type="button" class="topic-pill" onclick="jumpToSection('sec-margins', this)">5. Safety Margins &amp; 27 Species</button>
+      </nav>
+
+      <!-- Defining Treatment: Almanac Phenology Strip -->
+      <section class="season-strip-wrap" aria-label="Bhadra seasonal cycle strip">
+        <div class="season-strip-top">
+          <div>
+            <span class="mono-label">Annual Phenology &amp; Sampling Cycle (Mar 2025 – Feb 2026 · 1,284 mm rain)</span>
+            <p class="species-note" id="season-strip-hint">Select any month below to inspect climate conditions, water status, and field campaign timing.</p>
+          </div>
+          <div class="season-cells" role="group" aria-label="12-month phenology selector">
+            <button type="button" class="season-cell is-dry" data-phase="dry" onclick="selectSeasonPhase('dry', this)" aria-label="January Dry">J</button>
+            <button type="button" class="season-cell is-dry" data-phase="dry" onclick="selectSeasonPhase('dry', this)" aria-label="February Dry">F</button>
+            <button type="button" class="season-cell is-dry" data-phase="summer" onclick="selectSeasonPhase('summer', this)" aria-label="March Summer">M</button>
+            <button type="button" class="season-cell is-dry" data-phase="summer" onclick="selectSeasonPhase('summer', this)" aria-label="April Summer">A</button>
+            <button type="button" class="season-cell is-dry" data-phase="summer" onclick="selectSeasonPhase('summer', this)" aria-label="May Summer">M</button>
+            <button type="button" class="season-cell is-wet" data-phase="wet" onclick="selectSeasonPhase('wet', this)" aria-label="June Wet">J</button>
+            <button type="button" class="season-cell is-wet" data-phase="wet" onclick="selectSeasonPhase('wet', this)" aria-label="July Wet">J</button>
+            <button type="button" class="season-cell is-wet" data-phase="wet" onclick="selectSeasonPhase('wet', this)" aria-label="August Wet Campaign">A</button>
+            <button type="button" class="season-cell is-wet" data-phase="wet" onclick="selectSeasonPhase('wet', this)" aria-label="September Wet Campaign">S</button>
+            <button type="button" class="season-cell is-postwet" data-phase="postwet" onclick="selectSeasonPhase('postwet', this)" aria-label="October Post-wet">O</button>
+            <button type="button" class="season-cell is-postwet is-selected" data-phase="postwet" onclick="selectSeasonPhase('postwet', this)" aria-label="November Post-wet Campaign">N</button>
+            <button type="button" class="season-cell is-postwet" data-phase="postwet" onclick="selectSeasonPhase('postwet', this)" aria-label="December Post-wet">D</button>
+          </div>
+        </div>
+
+        <div class="stat-strip" id="season-readout">
+          <div class="card">
+            <span class="mono-label">Selected Regime</span>
+            <div class="key-figure" id="phase-title">Post-Wet</div>
+            <span class="figure-caption" id="phase-dates">Oct–Dec · Campaign: 8–28 Nov (21 d)</span>
+          </div>
+          <div class="card">
+            <span class="mono-label">Mean Max Air Temp</span>
+            <div class="key-figure" id="phase-tmax">31.6 ± 0.14 °C</div>
+            <span class="figure-caption" id="phase-delta">+4.1 °C warmer than wet period</span>
+          </div>
+          <div class="card">
+            <span class="mono-label">90th-Pct Benchmark</span>
+            <div class="key-figure" id="phase-bench">34.0 °C</div>
+            <span class="figure-caption" id="phase-moisture">Water non-limiting · Mature foliage</span>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <!-- SECTION 1: NON-STRESS WINDOW & FIELD ASSAY -->
+    <section id="sec-window" class="section-block reveal">
+      <div class="section-intro">
+        <span class="kicker">Topic 1 · Experimental Design</span>
+        <h2>Sampling the Post-Wet Window Separates Warming From Drought Stress</h2>
+        <p>
+          Most tropical heat-tolerance studies contrast the cool wet season against the scorching dry season—a comparison where drought and leaf senescence confound temperature acclimation. Experimental drought alone can drop PSII damage midpoints (<em>T</em><sub>50</sub>) by ~1.5 °C. By re-sampling the exact same 135 GPS-tagged trees during Bhadra’s wet monsoon and mild post-wet transition, researchers captured a clean ~4.1 °C warming while leaves were mature and hydrated.
+        </p>
+      </div>
+
+      <div class="split-asymmetric">
+        <!-- Seasonal Air Temperature Profile Chart -->
+        <div class="card card-interactive">
+          <div style="display:flex; justify-content:space-between; align-items:start; gap:var(--space-sm); flex-wrap:wrap;">
+            <div>
+              <h3>Bhadra Seasonal Air-Temperature Escalation</h3>
+              <span class="mono-label">Singanamane Station (2.5 km) · Mean Tmax ± SE &amp; 90th-Pct Benchmarks</span>
+            </div>
+            <span class="badge badge-leaf">Matched Canopy Microclimate</span>
+          </div>
+          <div class="chart-shell" style="min-height: 250px;">
+            <svg id="climate-svg" class="chart-svg" viewBox="0 0 560 255" role="img" aria-label="Bar and benchmark diagram comparing Wet 27.5 °C, Post-Wet 31.6 °C, and Summer 35.8 °C maximum air temperatures"></svg>
+          </div>
+          <p class="source-note">
+            Wet campaign: 15 Aug–30 Sep 2025 (47 d, benchmark 31.0 °C). Post-wet campaign: 8–28 Nov 2025 (21 d, benchmark 34.0 °C). Dry summer peaks at 35.8 °C after many deciduous species shed leaves.
+          </p>
+        </div>
+
+        <!-- 4-Step Field & Lab Assay Walkthrough -->
+        <div class="card card-interactive card-wrapper">
+          <div>
+            <h3>From Canopy Disc to Quantum Yield Curve</h3>
+            <span class="mono-label">Interactive 4-Step Assay Protocol</span>
+          </div>
+          <div class="step-grid" role="tablist" aria-label="Assay protocol steps">
+            <button type="button" class="step-btn is-active" onclick="selectAssayStep(0, this)" role="tab" aria-selected="true">
+              <span class="mono-label">Step 01</span>
+              <strong>Harvest</strong>
+            </button>
+            <button type="button" class="step-btn" onclick="selectAssayStep(1, this)" role="tab" aria-selected="false">
+              <span class="mono-label">Step 02</span>
+              <strong>Heat Bath</strong>
+            </button>
+            <button type="button" class="step-btn" onclick="selectAssayStep(2, this)" role="tab" aria-selected="false">
+              <span class="mono-label">Step 03</span>
+              <strong>Recovery</strong>
+            </button>
+            <button type="button" class="step-btn" onclick="selectAssayStep(3, this)" role="tab" aria-selected="false">
+              <span class="mono-label">Step 04</span>
+              <strong>Logistic Fit</strong>
+            </button>
+          </div>
+          <div id="assay-detail-box" style="background:var(--background); padding:var(--space-md); border-radius:var(--rounded); border:var(--border-soft); display:grid; gap:var(--space-xs);">
+            <span class="mono-label" id="assay-step-tag">Step 01 · Canopy Sampling</span>
+            <h4 id="assay-step-title">Sun-Exposed Mature Leaves From Tagged Trees</h4>
+            <p id="assay-step-desc" style="font-size:0.95rem;">
+              Five geo-referenced individual trees per species (135 trees total) were sampled before 9:00 AM at 4–5 m canopy height using telescopic pruners, then transported hydrated in dark polythene bags.
+            </p>
+            <span class="source-note" id="assay-step-metric">27 species × 5 biological replicates · Voucher Nos. KU-ES-Bhadra-2025-101 to 127</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE PSII LOGISTIC CURVE LAB -->
+    <section id="sec-curve" class="section-block reveal">
+      <div class="section-intro">
+        <span class="kicker">Topic 2 · Curve Anatomy &amp; Thermal Strategies</span>
+        <h2>Three Thresholds—<em>T</em><sub>5</sub>, <em>T</em><sub>50</sub>, and Decline Width—Reveal Distinct PSII Strategies</h2>
+        <p>
+          Heating leaf discs across ten temperatures (25 °C control plus 35–60 °C baths) traces a sigmoidal drop in photosystem II efficiency (<em>F</em><sub>v</sub>/<em>F</em><sub>m</sub>). From each three-parameter logistic fit, researchers extract damage onset (<em>T</em><sub>5</sub>), 50% irreversible collapse (<em>T</em><sub>50</sub>), and decline width (<em>DW</em> = <em>T</em><sub>95</sub> − <em>T</em><sub>5</sub>)—distinguishing prevention-focused leaves (high <em>T</em><sub>5</sub>, narrow <em>DW</em>) from repair-focused leaves (wide <em>DW</em>).
+        </p>
+      </div>
+
+      <div class="card card-interactive card-wrapper">
+        <div class="controls-row" style="justify-content:space-between;">
+          <div>
+            <h3>Interactive PSII Thermal Response Simulator</h3>
+            <span class="mono-label">Model: f(T) = a / [1 + exp(b · (T − c))] · Assay Points: 25, 35, 40, 42, 44, 46, 48, 50, 52, 60 °C</span>
+          </div>
+          <div class="btn-row" aria-label="Curve strategy presets">
+            <button type="button" class="btn btn-secondary is-active" onclick="applyCurvePreset('community', this)">Wet → Post-Wet Shift</button>
+            <button type="button" class="btn btn-secondary" onclick="applyCurvePreset('prevention', this)">Prevention (Narrow DW)</button>
+            <button type="button" class="btn btn-secondary" onclick="applyCurvePreset('forbearance', this)">Forbearance (Wide DW)</button>
+            <button type="button" class="btn btn-secondary" onclick="applyCurvePreset('vulnerable', this)">Narrow T5 Margin</button>
+          </div>
+        </div>
+
+        <div class="split-wide-right" style="align-items:center;">
+          <!-- Controls & Live Readouts -->
+          <div style="display:grid; gap:var(--space-md);">
+            <div class="controls-row">
+              <div class="field-group">
+                <label class="field-label" for="slider-t50">
+                  <span>Damage Midpoint <em>T</em><sub>50</sub> (c)</span>
+                  <span class="field-value" id="readout-t50-input">48.5 °C</span>
+                </label>
+                <input type="range" id="slider-t50" min="39" max="53" step="0.1" value="48.5" oninput="updateCurveFromInputs()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="slider-steep">
+                  <span>Curve Steepness (b)</span>
+                  <span class="field-value" id="readout-steep-input">0.46</span>
+                </label>
+                <input type="range" id="slider-steep" min="0.22" max="0.95" step="0.02" value="0.46" oninput="updateCurveFromInputs()">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="select-benchmark">
+                <span>Air-Temperature Benchmark Reference</span>
+              </label>
+              <select id="select-benchmark" onchange="updateCurveFromInputs()">
+                <option value="34.0" selected>Post-Wet 90th Percentile (34.0 °C)</option>
+                <option value="31.0">Wet Monsoon 90th Percentile (31.0 °C)</option>
+              </select>
+            </div>
+
+            <!-- Computed Thresholds -->
+            <div class="inner-two-col" style="background:var(--background); padding:var(--space-md); border-radius:var(--rounded); border:var(--border-soft);">
+              <div>
+                <span class="mono-label">Damage Onset (T5)</span>
+                <div class="key-figure" id="sim-t5" style="font-size:1.65rem;">42.1 °C</div>
+                <span class="figure-caption" id="sim-tsm5">TSM5 = +8.1 °C</span>
+              </div>
+              <div>
+                <span class="mono-label">Decline Width (DW)</span>
+                <div class="key-figure" id="sim-dw" style="font-size:1.65rem;">12.8 °C</div>
+                <span class="figure-caption" id="sim-t95">T95 = 54.9 °C</span>
+              </div>
+            </div>
+
+            <p class="species-note" id="sim-strategy-note">
+              Community acclimation shifted T5 by +1.3 °C and T50 by +0.9 °C from wet to post-wet (dashed gray curve shows the cooler wet baseline).
+            </p>
+          </div>
+
+          <!-- SVG Curve Plot -->
+          <div class="chart-shell" style="min-height: 310px;">
+            <svg id="psii-curve-svg" class="chart-svg" viewBox="0 0 580 320" role="img" aria-label="Interactive Fv/Fm thermal response logistic curve showing T5, T50, T95, and air temperature benchmark"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ACCLIMATION GAP & LEAF HABIT TEST -->
+    <section id="sec-acclimation" class="section-block reveal">
+      <div class="section-intro">
+        <span class="kicker">Topic 3 · Testing the Trait Hypothesis</span>
+        <h2>Acclimation Buffers Only Part of the Warming—and Leaf Habit Does Not Predict It</h2>
+        <p>
+          A foundational assumption in tropical ecophysiology holds that evergreen trees—retaining foliage year-round—must upregulate PSII stability as temperatures rise, whereas deciduous trees avoid heat by shedding leaves. In Bhadra’s non-stress window, that prediction failed: evergreen and deciduous species showed statistically indistinguishable seasonal plasticity. Instead, <strong>species identity</strong> and <strong>successional status</strong> governed thermal responses.
+        </p>
+      </div>
+
+      <div class="split-asymmetric">
+        <!-- Interactive Parameter & Model Explorer -->
+        <div class="card card-interactive">
+          <div class="controls-row" style="justify-content:space-between;">
+            <div>
+              <h3>Seasonal Shift &amp; Model Comparison</h3>
+              <span class="mono-label">Select a PSII Trait to Inspect Mixed-Effects Statistics (n = 27 species, 135 trees)</span>
+            </div>
+            <div class="btn-row" role="group" aria-label="Select PSII trait">
+              <button type="button" class="btn btn-secondary is-active" onclick="selectTraitModel('t5', this)"><em>T</em><sub>5</sub> Onset</button>
+              <button type="button" class="btn btn-secondary" onclick="selectTraitModel('t50', this)"><em>T</em><sub>50</sub> Midpoint</button>
+              <button type="button" class="btn btn-secondary" onclick="selectTraitModel('dw', this)"><em>DW</em> Width</button>
+            </div>
+          </div>
+
+          <div class="chart-shell" style="min-height: 240px;">
+            <svg id="model-svg" class="chart-svg" viewBox="0 0 560 245" role="img" aria-label="Comparison of seasonal shift and variance explained across mixed-effects models"></svg>
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="canopy-table">
+              <thead>
+                <tr>
+                  <th>Model / Predictor</th>
+                  <th>Test Statistic</th>
+                  <th>P-value</th>
+                  <th>Interpretation</th>
+                </tr>
+              </thead>
+              <tbody id="model-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Single Featured Pale-Leaf Highlight Card -->
+        <div style="display:grid; gap:var(--space-md);">
+          <div class="card is-leaf-highlight">
+            <span class="mono-label">Central Study Finding</span>
+            <div class="key-figure">+1.3 °C / +0.9 °C</div>
+            <span class="figure-caption">Community T5 and T50 rise vs. +4.1 °C mean Tmax warming</span>
+            <p style="font-size:0.95rem;">
+              PSII heat tolerance responded significantly to post-wet warming, yet buffered less than one-third of the seasonal rise in maximum air temperature. Biochemical costs of D1 protein turnover, heat-shock proteins, and membrane remodeling constrain how far mature leaves can acclimate.
+            </p>
+            <div style="border-top: 1px solid rgb(31 77 48 / 0.22); padding-top: var(--space-sm); display:grid; gap:4px;">
+              <span class="mono-label">Leaf Habit (Evergreen vs. Deciduous)</span>
+              <strong style="font-size:0.95rem;">No significant effect on T5, T50, DW, or Δ plasticity (all p ≥ 0.13)</strong>
+              <span style="font-size:0.875rem;">Reclassifying <em>Ficus religiosa</em> as evergreen left every habit inference unchanged.</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="mono-label">What Actually Explains Variation?</span>
+            <p style="font-size:0.95rem;">
+              <strong>Species identity</strong> explained 40.6% of variance in <em>T</em><sub>5</sub>, 58.5% in <em>T</em><sub>50</sub>, and 31.7% in <em>DW</em>. <strong>Successional status</strong> (early, mid, late) significantly modulated seasonal shifts in <em>T</em><sub>5</sub> (<em>p</em> = 0.0106) and <em>DW</em> (<em>p</em> = 0.00542), though not <em>T</em><sub>50</sub> (<em>p</em> = 0.682).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: COORDINATION & THE T5-DW TRADE-OFF CAVEAT -->
+    <section id="sec-coupling" class="section-block reveal">
+      <div class="section-intro">
+        <span class="kicker">Topic 4 · Trait Coordination &amp; Methodological Caution</span>
+        <h2>Shifts in <em>T</em><sub>5</sub> and <em>T</em><sub>50</sub> Move Together—While <em>T</em><sub>5</sub> and Decline Width Stay Negatively Coupled</h2>
+        <p>
+          Species that raised their damage onset (Δ<em>T</em><sub>5</sub>) generally raised their damage midpoint (Δ<em>T</em><sub>50</sub>) in tandem (<em>r</em> = 0.708). Meanwhile, species with higher <em>T</em><sub>5</sub> consistently exhibited narrower decline widths (<em>DW</em>) across both seasons and leaf habits—a pattern reflecting both curve geometry and rapid failure once extreme heat breaches high thresholds.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <!-- Left Panel: ΔT5 vs ΔT50 Coordination -->
+        <div class="card card-interactive">
+          <div style="display:flex; justify-content:space-between; align-items:start; gap:var(--space-sm);">
+            <div>
+              <h3>Coordinated Seasonal Shifts (Δ<em>T</em><sub>5</sub> vs. Δ<em>T</em><sub>50</sub>)</h3>
+              <span class="mono-label">Pearson r = 0.708 · R² = 0.501 · p = 3.65 × 10⁻⁵</span>
+            </div>
+            <span class="badge badge-leaf">19 / 27 Same Direction</span>
+          </div>
+          <div class="chart-shell" style="min-height: 230px;">
+            <svg id="coord-svg" class="chart-svg" viewBox="0 0 480 235" role="img" aria-label="Coordination summary of seasonal shifts in T5 and T50 showing r = 0.708 and 19 of 27 species moving in parallel"></svg>
+          </div>
+          <p class="species-note">
+            Continuous correlation between post-wet-minus-wet changes was strong (95% CI: 0.448–0.857). A binary directional test (positive vs. non-positive) showed an odds ratio of 3.54 but was not statistically significant (Fisher’s exact <em>p</em> = 0.183).
+          </p>
+        </div>
+
+        <!-- Right Panel: T5 vs DW Slope Comparison -->
+        <div class="card card-interactive">
+          <div style="display:flex; justify-content:space-between; align-items:start; gap:var(--space-sm); flex-wrap:wrap;">
+            <div>
+              <h3>Negative <em>T</em><sub>5</sub>–<em>DW</em> Relationship Across Groups</h3>
+              <span class="mono-label">SMA &amp; Habit-by-Season OLS Regression Slopes</span>
+            </div>
+            <div class="btn-row" role="group" aria-label="Toggle regression view">
+              <button type="button" class="btn btn-secondary is-active" onclick="selectSlopeView('sma', this)">Seasonal SMA</button>
+              <button type="button" class="btn btn-secondary" onclick="selectSlopeView('habit', this)">Habit × Season</button>
+            </div>
+          </div>
+
+          <div class="chart-shell" style="min-height: 230px;">
+            <svg id="slope-svg" class="chart-svg" viewBox="0 0 480 235" role="img" aria-label="Regression slopes of T5 against Decline Width across Wet and Post-Wet seasons and leaf habits"></svg>
+          </div>
+
+          <details class="canopy-details">
+            <summary>
+              <span>Why T5 ∝ DW Must Be Interpreted With Caution</span>
+              <span>Read mathematical note</span>
+            </summary>
+            <p class="species-note">
+              Because decline width is defined as <em>DW</em> = <em>T</em><sub>95</sub> − <em>T</em><sub>5</sub>, <em>T</em><sub>5</sub> appears on both axes. Any increase in <em>T</em><sub>5</sub> mechanically compresses <em>DW</em> unless <em>T</em><sub>95</sub> rises by an equal or greater amount. The authors note that this negative association (SMA slopes −0.704 wet vs. −0.655 post-wet; bootstrap difference +0.049, 95% CI −0.143 to +0.258) cannot, by itself, prove an independent physiological trade-off.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: THERMAL SAFETY MARGINS & 27-SPECIES FIELD DIRECTORY -->
+    <section id="sec-margins" class="section-block reveal">
+      <div class="section-intro">
+        <span class="kicker">Topic 5 · Vulnerability &amp; Species-Level Heterogeneity</span>
+        <h2><em>T</em><sub>50</sub> Margins Look Safe, Yet <em>T</em><sub>5</sub> Margins Flag Vulnerable Figs Under Warming</h2>
+        <p>
+          Measuring safety solely against irreversible damage (<em>T</em><sub>50</sub>) leaves every species with a comfortable 9.01–17.18 °C buffer above the post-wet air benchmark. Shifting focus to damage onset (<em>T</em><sub>5</sub>) reveals narrow or negative margins in strangler-capable figs (<em>Ficus microcarpa</em> and <em>F. religiosa</em>), even before accounting for sunlit leaf temperatures rising above ambient air.
+        </p>
+      </div>
+
+      <!-- Interactive Thermal Safety Margin & Leaf-Heating Offset Explorer -->
+      <div class="card card-interactive">
+        <div class="controls-row" style="justify-content:space-between;">
+          <div>
+            <h3>Air-Temperature Thermal Safety Margin Explorer</h3>
+            <span class="mono-label">TSM = Threshold − Seasonal 90th-Pct Air Benchmark (Wet: 31.0 °C · Post-Wet: 34.0 °C)</span>
+          </div>
+          <div class="field-group" style="max-width: 310px;">
+            <label class="field-label" for="slider-leaf-offset">
+              <span>Simulated Leaf-Above-Air Heating</span>
+              <span class="field-value" id="readout-leaf-offset">+0.0 °C</span>
+            </label>
+            <input type="range" id="slider-leaf-offset" min="0" max="6" step="0.5" value="0" oninput="updateMarginExplorer()">
+          </div>
+        </div>
+
+        <div class="chart-shell" style="min-height: 270px;">
+          <svg id="margin-svg" class="chart-svg" viewBox="0 0 820 275" role="img" aria-label="Thermal safety margin chart comparing community T50 ranges and highlighted species T5 margins in wet and post-wet periods"></svg>
+        </div>
+
+        <div class="stat-strip">
+          <div style="background:var(--background); padding:var(--space-md); border-radius:var(--rounded); border:var(--border-soft);">
+            <span class="mono-label">Community TSM50 Range</span>
+            <div class="key-figure" id="stat-tsm50" style="font-size:1.5rem;">9.01 – 17.18 °C</div>
+            <span class="figure-caption">Post-wet (Wet: 11.24 – 20.38 °C)</span>
+          </div>
+          <div style="background:var(--background); padding:var(--space-md); border-radius:var(--rounded); border:var(--border-soft);">
+            <span class="mono-label">Ficus microcarpa (Evergreen)</span>
+            <div class="key-figure" id="stat-fmicro" style="font-size:1.5rem;">+0.66 °C</div>
+            <span class="figure-caption">Post-wet TSM5 (95% CI includes 0)</span>
+          </div>
+          <div style="background:var(--background); padding:var(--space-md); border-radius:var(--rounded); border:var(--border-soft);">
+            <span class="mono-label">Ficus religiosa (Deciduous)</span>
+            <div class="key-figure" id="stat-frelig" style="font-size:1.5rem; color:var(--error);">−2.14 °C</div>
+            <span class="figure-caption">Post-wet TSM5 (95% CI includes 0)</span>
+          </div>
+          <div style="background:var(--background); padding:var(--space-md); border-radius:var(--rounded); border:var(--border-soft);">
+            <span class="mono-label">Careya arborea (Deciduous)</span>
+            <div class="key-figure" id="stat-careya" style="font-size:1.5rem;">+7.03 °C</div>
+            <span class="figure-caption">Post-wet TSM5 (up from +4.31 °C wet)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 27-Species Field Directory -->
+      <div class="card">
+        <div class="controls-row" style="justify-content:space-between;">
+          <div>
+            <h3>The 27 Co-Occurring Bhadra Tree Species</h3>
+            <span class="mono-label" id="species-count-label">Showing all 27 species (14 deciduous · 13 evergreen)</span>
+          </div>
+          <div class="controls-row" style="flex: 1 1 380px; justify-content:end;">
+            <div class="field-group" style="max-width: 190px;">
+              <label class="field-label" for="filter-habit"><span>Leaf Habit</span></label>
+              <select id="filter-habit" onchange="renderSpeciesDirectory()">
+                <option value="all">All Habits (27)</option>
+                <option value="Deciduous">Deciduous (14)</option>
+                <option value="Evergreen">Evergreen (13)</option>
+              </select>
+            </div>
+            <div class="field-group" style="max-width: 240px;">
+              <label class="field-label" for="filter-trait"><span>Ecological Highlight</span></label>
+              <select id="filter-trait" onchange="renderSpeciesDirectory()">
+                <option value="all">All Profiles</option>
+                <option value="narrow">Narrow T5 Safety Margin</option>
+                <option value="summer-flush">Late-Summer Leaf Retention/Flush</option>
+                <option value="early-shed">Early Drought-Deciduous Avoider</option>
+                <option value="dominant">Site Basal-Area / Canopy Mention</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="species-grid" id="species-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: LIMITATIONS & SOURCE NOTE -->
+    <section class="section-block reveal">
+      <div class="section-intro">
+        <span class="kicker">Methodological Boundaries</span>
+        <h2>Four Caveats Framing These Field Observations</h2>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <span class="mono-label">01 · Single Annual Cycle</span>
+          <p style="font-size:0.95rem;">
+            Measurements span one wet-to-post-wet cycle in 2025 at one reserve; multi-year tracking is required to separate fixed species strategies from year-to-year climatic variability.
+          </p>
+        </div>
+        <div class="card">
+          <span class="mono-label">02 · Excised Leaf Discs</span>
+          <p style="font-size:0.95rem;">
+            Standardized 24 h laboratory water-bath assays isolate intrinsic thylakoid stability but cannot replicate intact canopy boundary layers or diurnal leaf cooling.
+          </p>
+        </div>
+        <div class="card">
+          <span class="mono-label">03 · Binary Habit Categories</span>
+          <p style="font-size:0.95rem;">
+            Within-habit heterogeneity—such as <em>Terminalia</em> species retaining leaves into hot summer while <em>Lannea coromandelica</em> sheds early—shows finer phenology data are needed.
+          </p>
+        </div>
+        <div class="card">
+          <span class="mono-label">04 · Air vs. Leaf Temperature</span>
+          <p style="font-size:0.95rem;">
+            Safety margins reference Singanamane air benchmarks (31 °C and 34 °C). Under high radiation and low wind, sunlit leaves run hotter, making true operational margins narrower.
+          </p>
+        </div>
+      </div>
+      <p class="source-note">
+        Source: Tiwari, R., Bhagawad, P. T., Naik, S. H., et al. (2026). “Temperature-driven plasticity in PSII heat tolerance in tropical forest trees during a non-stress seasonal window.” Study site: Bhadra Reserve Forest, Karnataka, India (13.747462° N, 75.611980° E; 680 m asl). Climate station: Singanamane (13.719217° N, 75.634778° E). All statistical values, thresholds, and species groupings reflect reported findings in the study manuscript.
+      </p>
+    </section>
+
+  </main>
+
+  <script>
+    /* ============================================================
+       1. GROUNDED STUDY DATA (Backtick strings, no trailing commas)
+       ============================================================ */
+    const SEASON_PHASES = {
+      dry: {
+        title: `Cool Dry Transition`,
+        dates: `Jan–Feb · Pre-summer dry transition`,
+        tmax: `Transitioning`,
+        delta: `Preceding peak summer warming`,
+        bench: `No campaign`,
+        moisture: `Drought-deciduous species begin shedding`
+      },
+      summer: {
+        title: `Peak Dry Summer`,
+        dates: `Mar–May · Peak hot–dry period`,
+        tmax: `35.8 ± 0.17 °C`,
+        delta: `+4.2 °C hotter than post-wet`,
+        bench: `Peak Stress`,
+        moisture: `High VPD & defoliation in many deciduous trees`
+      },
+      wet: {
+        title: `Wet Monsoon`,
+        dates: `Jun–Sep · Campaign: 15 Aug–30 Sep (47 d)`,
+        tmax: `27.5 ± 0.20 °C`,
+        delta: `Coolest seasonal baseline (~1,200 mm rain)`,
+        bench: `31.0 °C`,
+        moisture: `Saturated soils · Mature leaves · Low stress`
+      },
+      postwet: {
+        title: `Post-Wet`,
+        dates: `Oct–Dec · Campaign: 8–28 Nov (21 d)`,
+        tmax: `31.6 ± 0.14 °C`,
+        delta: `+4.1 °C warmer than wet period`,
+        bench: `34.0 °C`,
+        moisture: `Water non-limiting · Mature foliage`
+      }
+    };
+
+    const ASSAY_STEPS = [
+      {
+        tag: `Step 01 · Canopy Sampling`,
+        title: `Sun-Exposed Mature Leaves From Tagged Trees`,
+        desc: `Five geo-referenced individual trees per species (135 trees total) were sampled before 9:00 AM at 4–5 m canopy height using telescopic pruners, then transported hydrated in dark polythene bags.`,
+        metric: `27 species × 5 biological replicates · Voucher Nos. KU-ES-Bhadra-2025-101 to 127`
+      },
+      {
+        tag: `Step 02 · Controlled Heating`,
+        title: `Underwater 20 mm Leaf Discs Across 10 Baths`,
+        desc: `Leaf discs were excised underwater avoiding midribs, wrapped in moist tissue inside 50 × 60 mm bags, and submerged in calibrated thermos flasks at 35, 40, 42, 44, 46, 48, 50, 52, and 60 °C plus a ~25 °C control.`,
+        metric: `Minimum 3 discs per temperature point · Calibrated K-type thermocouple`
+      },
+      {
+        tag: `Step 03 · Recovery & Fluorescence`,
+        title: `24-Hour Moist Incubation & MultispeQ Measurement`,
+        desc: `After heating, discs rested 24 h in moist Petri dishes under lab conditions, were tap-dried and wrapped in aluminum envelopes for dark adaptation, and measured for Fv/Fm with MultispeQ v2.0.`,
+        metric: `Dark-adapted maximum PSII quantum efficiency (Fv/Fm)`
+      },
+      {
+        tag: `Step 04 · Curve Fitting`,
+        title: `Three-Parameter Logistic Curve Extraction`,
+        desc: `Fitting f(T) = a / [1 + exp(b(T − c))] yielded T5 (5% drop, onset), T50 (50% drop, midpoint), T95 (95% drop), and decline width DW = T95 − T5 for paired wet vs. post-wet tree comparisons.`,
+        metric: `Analyzed in R 4.5.2 using nlme, MuMIn, and smatr`
+      }
+    ];
+
+    const TRAIT_MODELS = {
+      t5: {
+        label: `T5 (5% Damage Onset)`,
+        shiftLabel: `+1.3 °C`,
+        shiftPct: 31.7,
+        models: [
+          { name: `Season only`, stat: `F(1, 130) = 6.01`, p: `0.0155`, note: `Significant but small community shift (marginal R² = 1.7%)`, hl: false },
+          { name: `Habit × Season`, stat: `F(1, 129) = 0.74`, p: `0.391`, note: `Evergreen vs. deciduous does not explain plasticity (ΔT5 p = 0.555)`, hl: false },
+          { name: `Succession × Season`, stat: `F(2, 128) = 4.72`, p: `0.0106`, note: `Successional category significantly modulates seasonal T5 shift`, hl: true },
+          { name: `Species × Season`, stat: `LR χ²(26) = 61.12`, p: `0.000178 (BH)`, note: `Strong interspecific variation in plasticity (marginal R² = 40.6%)`, hl: true }
+        ],
+        r2: { season: 1.7, species: 40.6 }
+      },
+      t50: {
+        label: `T50 (50% Damage Midpoint)`,
+        shiftLabel: `+0.9 °C`,
+        shiftPct: 22.0,
+        models: [
+          { name: `Season only`, stat: `F(1, 130) = 13.42`, p: `0.00036`, note: `Modest overall acclimation (marginal R² = 2.1%)`, hl: false },
+          { name: `Habit × Season`, stat: `F(1, 129) = 0.47`, p: `0.494`, note: `No habit main effect (p = 0.281) or interaction (ΔT50 p = 0.547)`, hl: false },
+          { name: `Succession × Season`, stat: `F(2, 128) = 0.38`, p: `0.682`, note: `Succession does not modulate seasonal T50 shift`, hl: false },
+          { name: `Species × Season`, stat: `LR χ²(26) = 42.25`, p: `0.0231 (BH)`, note: `Mixed support: LR significant (R² = 58.5%), yet AIC favored additive by 9.75`, hl: true }
+        ],
+        r2: { season: 2.1, species: 58.5 }
+      },
+      dw: {
+        label: `DW (Decline Width = T95 − T5)`,
+        shiftLabel: `No net shift`,
+        shiftPct: 0,
+        models: [
+          { name: `Season only`, stat: `F(1, 130) = 1.75`, p: `0.188`, note: `No community-wide seasonal change (marginal R² = 0.6%)`, hl: false },
+          { name: `Habit × Season`, stat: `F(1, 129) = 0.97`, p: `0.327`, note: `No habit effect (p = 0.134) or ΔDW difference (p = 0.514)`, hl: false },
+          { name: `Succession × Season`, stat: `F(2, 128) = 5.44`, p: `0.00542`, note: `Successional status significantly modulates seasonal DW shift`, hl: true },
+          { name: `Species × Season`, stat: `LR χ²(26) = 63.36`, p: `0.000175 (BH)`, note: `Species diverge strongly in seasonal DW response (R² = 31.7%)`, hl: true }
+        ],
+        r2: { season: 0.6, species: 31.7 }
+      }
+    };
+
+    const SPECIES_LIST = [
+      { name: `Pterocarpus marsupium`, habit: `Deciduous`, tags: [], note: `Co-occurring deciduous canopy tree in Bhadra dry-deciduous stand.` },
+      { name: `Lannea coromandelica`, habit: `Deciduous`, tags: [`early-shed`, `dominant`], note: `Dominant drought-deciduous tree; avoids peak summer by shedding leaves early.` },
+      { name: `Terminalia catappa`, habit: `Deciduous`, tags: [], note: `Deciduous broadleaved species tracked across paired wet and post-wet campaigns.` },
+      { name: `Terminalia arjuna`, habit: `Deciduous`, tags: [], note: `Deciduous species measured across mature wet and post-wet foliage.` },
+      { name: `Tectona grandis`, habit: `Deciduous`, tags: [`dominant`], note: `Prominent deciduous timber species characteristic of Bhadra stand.` },
+      { name: `Terminalia anogeissiana`, habit: `Deciduous`, tags: [`summer-flush`, `dominant`], note: `Prominent deciduous species; retains or flushes leaves into hot late-summer months.` },
+      { name: `Terminalia paniculata`, habit: `Deciduous`, tags: [`summer-flush`, `dominant`], note: `Accounts for >50% of site basal area alongside Xylia xylocarpa; retains/flushes leaves in summer.` },
+      { name: `Mitragyna parvifolia`, habit: `Deciduous`, tags: [], note: `Deciduous species sampled at 5 tagged replicates across both campaigns.` },
+      { name: `Careya arborea`, habit: `Deciduous`, tags: [`early-shed`, `dominant`], note: `Dominant early-shedding deciduous tree; widened TSM5 from 4.31 °C (wet) to 7.03 °C (post-wet).` },
+      { name: `Dalbergia lanceolaria`, habit: `Deciduous`, tags: [], note: `Deciduous leguminous tree sampled across paired non-stress seasons.` },
+      { name: `Terminalia bellirica`, habit: `Deciduous`, tags: [`summer-flush`], note: `Deciduous species that retains or flushes foliage during hotter late-summer months.` },
+      { name: `Bauhinia purpurea`, habit: `Deciduous`, tags: [], note: `Deciduous tree tracked across wet and post-wet campaigns.` },
+      { name: `Schleichera oleosa`, habit: `Deciduous`, tags: [`early-shed`], note: `Listed under deciduous in Fig. 2 and noted among species shedding early before peak summer.` },
+      { name: `Ficus religiosa`, habit: `Deciduous`, tags: [`narrow`], note: `Smallest post-wet TSM5 (−2.14 °C, 95% CI includes 0); habit sensitivity test left conclusions unchanged.` },
+
+      { name: `Bambusa vulgaris`, habit: `Evergreen`, tags: [], note: `Evergreen arborescent species sampled in wet and post-wet windows.` },
+      { name: `Santalum album`, habit: `Evergreen`, tags: [], note: `Typical evergreen tree species of the Bhadra community.` },
+      { name: `Magnolia champaca`, habit: `Evergreen`, tags: [], note: `Evergreen tree sampled across 5 tagged individuals per season.` },
+      { name: `Acacia auriculiformis`, habit: `Evergreen`, tags: [], note: `Evergreen species included in community-wide thermal acclimation assay.` },
+      { name: `Neolamarckia cadamba`, habit: `Evergreen`, tags: [`summer-flush`], note: `Evergreen tree maintaining or flushing foliage through late-summer heat.` },
+      { name: `Swietenia macrophylla`, habit: `Evergreen`, tags: [], note: `Evergreen canopy species measured across paired seasonal campaigns.` },
+      { name: `Senna siamea`, habit: `Evergreen`, tags: [], note: `Evergreen species assayed for Fv/Fm thermal curves in wet and post-wet periods.` },
+      { name: `Syzygium cumini`, habit: `Evergreen`, tags: [], note: `Evergreen tree sampled across 5 replicated trees in Bhadra Reserve.` },
+      { name: `Artocarpus heterophyllus`, habit: `Evergreen`, tags: [`summer-flush`], note: `Typical evergreen retaining or flushing leaves during hot late-summer months.` },
+      { name: `Ficus benghalensis`, habit: `Evergreen`, tags: [`narrow`, `summer-flush`], note: `Narrowest wet-period TSM5 (0.93 °C); strangler-capable canopy evergreen.` },
+      { name: `Saraca asoca`, habit: `Evergreen`, tags: [], note: `Evergreen tree species included in the 27-species community sample.` },
+      { name: `Pongamia pinnata`, habit: `Evergreen`, tags: [], note: `Evergreen tree tracked across non-stress wet and post-wet seasons.` },
+      { name: `Ficus microcarpa`, habit: `Evergreen`, tags: [`narrow`, `summer-flush`], note: `Very narrow post-wet TSM5 (0.66 °C, 95% CI includes 0); strangler growth habit.` }
+    ];
+
+    /* ============================================================
+       2. SECTION NAVIGATION & SEASON STRIP
+       ============================================================ */
+    function jumpToSection(id, btn) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+      document.querySelectorAll(`.topic-pill`).forEach(function(pill) {
+        pill.classList.remove(`is-active`);
+      });
+      if (btn) btn.classList.add(`is-active`);
+    }
+
+    function selectSeasonPhase(phaseKey, btn) {
+      const info = SEASON_PHASES[phaseKey];
+      if (!info) return;
+
+      document.querySelectorAll(`.season-cell`).forEach(function(cell) {
+        cell.classList.remove(`is-selected`);
+      });
+      if (btn) btn.classList.add(`is-selected`);
+
+      const titleEl = document.getElementById(`phase-title`);
+      const datesEl = document.getElementById(`phase-dates`);
+      const tmaxEl = document.getElementById(`phase-tmax`);
+      const deltaEl = document.getElementById(`phase-delta`);
+      const benchEl = document.getElementById(`phase-bench`);
+      const moistEl = document.getElementById(`phase-moisture`);
+
+      if (titleEl) titleEl.textContent = info.title;
+      if (datesEl) datesEl.textContent = info.dates;
+      if (tmaxEl) tmaxEl.textContent = info.tmax;
+      if (deltaEl) deltaEl.textContent = info.delta;
+      if (benchEl) benchEl.textContent = info.bench;
+      if (moistEl) moistEl.textContent = info.moisture;
+
+      drawClimateChart(phaseKey);
+    }
+
+    function drawClimateChart(activePhase) {
+      const svg = document.getElementById(`climate-svg`);
+      if (!svg) return;
+
+      const bars = [
+        { key: `wet`, label: `Wet (Jun–Aug)`, tmax: 27.5, se: 0.2, bench: 31.0, fill: `var(--data-2)` },
+        { key: `postwet`, label: `Post-Wet (Oct–Dec)`, tmax: 31.6, se: 0.14, bench: 34.0, fill: `var(--data-1)` },
+        { key: `summer`, label: `Summer (Mar–May)`, tmax: 35.8, se: 0.17, bench: null, fill: `var(--data-3)` }
+      ];
+
+      const padL = 56, padR = 26, padT = 28, padB = 46;
+      const w = 560, h = 255;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const minT = 22, maxT = 38;
+
+      function yPos(val) {
+        return padT + ((maxT - val) / (maxT - minT)) * plotH;
+      }
+
+      let out = ``;
+      [24, 28, 32, 36].forEach(function(tick) {
+        const y = yPos(tick).toFixed(1);
+        out += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 4"/>`;
+        out += `<text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end" fill="var(--secondary)" font-family="var(--font-label)" font-size="11">${tick}°C</text>`;
+      });
+
+      const colW = plotW / bars.length;
+      bars.forEach(function(b, i) {
+        const cx = padL + colW * (i + 0.5);
+        const bw = 68;
+        const x = cx - bw / 2;
+        const yTop = yPos(b.tmax);
+        const yBase = yPos(minT);
+        const isFocus = (b.key === activePhase) || (activePhase === `dry` && b.key === `summer`);
+        const opacity = isFocus ? `1` : `0.62`;
+
+        out += `<rect x="${x}" y="${yTop.toFixed(1)}" width="${bw}" height="${(yBase - yTop).toFixed(1)}" rx="6" fill="${b.fill}" opacity="${opacity}"/>`;
+        out += `<text x="${cx}" y="${(yTop - 8).toFixed(1)}" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="12" font-weight="600">${b.tmax.toFixed(1)}°C</text>`;
+
+        if (b.bench !== null) {
+          const yBench = yPos(b.bench);
+          out += `<line x1="${x - 10}" y1="${yBench.toFixed(1)}" x2="${x + bw + 10}" y2="${yBench.toFixed(1)}" stroke="var(--on-surface)" stroke-width="2" stroke-dasharray="4 3"/>`;
+          out += `<text x="${cx}" y="${(yBench - 7).toFixed(1)}" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10.5" font-weight="600">90th pct: ${b.bench.toFixed(0)}°C</text>`;
+        }
+
+        out += `<text x="${cx}" y="${h - 18}" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="700">${b.label}</text>`;
+      });
+
+      // Delta callout arrow between Wet and Post-Wet
+      const x1 = padL + colW * 0.5;
+      const x2 = padL + colW * 1.5;
+      const yArrow = yPos(37.1);
+      out += `<line x1="${x1}" y1="${yArrow}" x2="${x2}" y2="${yArrow}" stroke="var(--primary)" stroke-width="1.5"/>`;
+      out += `<rect x="${(x1 + x2) / 2 - 44}" y="${yArrow - 11}" width="88" height="20" rx="4" fill="var(--primary-container)"/>`;
+      out += `<text x="${(x1 + x2) / 2}" y="${yArrow + 3}" text-anchor="middle" fill="var(--on-primary-container)" font-family="var(--font-label)" font-size="11" font-weight="600">+4.1 °C window</text>`;
+
+      out += `<line x1="${padL}" y1="${yPos(minT).toFixed(1)}" x2="${w - padR}" y2="${yPos(minT).toFixed(1)}" stroke="var(--outline)" stroke-width="1.5"/>`;
+      svg.innerHTML = out;
+    }
+
+    /* ============================================================
+       3. ASSAY PROTOCOL STEPPER
+       ============================================================ */
+    function selectAssayStep(idx, btn) {
+      const step = ASSAY_STEPS[idx];
+      if (!step) return;
+
+      document.querySelectorAll(`.step-btn`).forEach(function(b) {
+        b.classList.remove(`is-active`);
+        b.setAttribute(`aria-selected`, `false`);
+      });
+      if (btn) {
+        btn.classList.add(`is-active`);
+        btn.setAttribute(`aria-selected`, `true`);
+      }
+
+      const tagEl = document.getElementById(`assay-step-tag`);
+      const titleEl = document.getElementById(`assay-step-title`);
+      const descEl = document.getElementById(`assay-step-desc`);
+      const metricEl = document.getElementById(`assay-step-metric`);
+
+      if (tagEl) tagEl.textContent = step.tag;
+      if (titleEl) titleEl.textContent = step.title;
+      if (descEl) descEl.textContent = step.desc;
+      if (metricEl) metricEl.textContent = step.metric;
+    }
+
+    /* ============================================================
+       4. INTERACTIVE PSII LOGISTIC CURVE SIMULATOR (Eq. 1)
+       ============================================================ */
+    let currentCurvePreset = `community`;
+
+    function applyCurvePreset(presetKey, btn) {
+      currentCurvePreset = presetKey;
+      document.querySelectorAll(`[aria-label="Curve strategy presets"] .btn`).forEach(function(b) {
+        b.classList.remove(`is-active`);
+      });
+      if (btn) btn.classList.add(`is-active`);
+
+      const sliderT50 = document.getElementById(`slider-t50`);
+      const sliderSteep = document.getElementById(`slider-steep`);
+      const selectBench = document.getElementById(`select-benchmark`);
+      const noteEl = document.getElementById(`sim-strategy-note`);
+
+      if (!sliderT50 || !sliderSteep || !selectBench) return;
+
+      if (presetKey === `community`) {
+        sliderT50.value = `48.5`;
+        sliderSteep.value = `0.46`;
+        selectBench.value = `34.0`;
+        if (noteEl) noteEl.textContent = `Community acclimation shifted T5 by +1.3 °C and T50 by +0.9 °C from wet to post-wet (dashed gray curve shows a cooler −0.9 °C wet baseline).`;
+      } else if (presetKey === `prevention`) {
+        sliderT50.value = `49.8`;
+        sliderSteep.value = `0.78`;
+        selectBench.value = `34.0`;
+        if (noteEl) noteEl.textContent = `Prevention-focused profile: high damage onset (T5) paired with a steep collapse and narrow Decline Width (DW < 8 °C).`;
+      } else if (presetKey === `forbearance`) {
+        sliderT50.value = `47.5`;
+        sliderSteep.value = `0.28`;
+        selectBench.value = `34.0`;
+        if (noteEl) noteEl.textContent = `Repair / forbearance-focused profile: lower onset (T5) buffered by a wide Decline Width (DW > 20 °C) before total PSII failure.`;
+      } else if (presetKey === `vulnerable`) {
+        sliderT50.value = `43.2`;
+        sliderSteep.value = `0.30`;
+        selectBench.value = `34.0`;
+        if (noteEl) noteEl.textContent = `Narrow-margin profile resembling vulnerable Ficus thresholds where T5 approaches or dips below the 34.0 °C post-wet air benchmark.`;
+      }
+
+      updateCurveFromInputs();
+    }
+
+    function computeCurveThresholds(t50, b) {
+      // f(T) = a / (1 + exp(b * (T - t50)))
+      // 5% drop => f(T)/a = 0.95 => exp(b(T-t50)) = 0.05/0.95 => T5 = t50 + ln(1/19)/b
+      // 95% drop => f(T)/a = 0.05 => exp(b(T-t50)) = 19 => T95 = t50 + ln(19)/b
+      const ln19 = Math.log(19);
+      const t5 = t50 - ln19 / b;
+      const t95 = t50 + ln19 / b;
+      const dw = t95 - t5;
+      return { t5: t5, t50: t50, t95: t95, dw: dw };
+    }
+
+    function updateCurveFromInputs() {
+      const sliderT50 = document.getElementById(`slider-t50`);
+      const sliderSteep = document.getElementById(`slider-steep`);
+      const selectBench = document.getElementById(`select-benchmark`);
+      if (!sliderT50 || !sliderSteep || !selectBench) return;
+
+      const t50 = parseFloat(sliderT50.value);
+      const b = parseFloat(sliderSteep.value);
+      const bench = parseFloat(selectBench.value);
+      const stats = computeCurveThresholds(t50, b);
+      const tsm5 = stats.t5 - bench;
+
+      const rT50 = document.getElementById(`readout-t50-input`);
+      const rSteep = document.getElementById(`readout-steep-input`);
+      const oT5 = document.getElementById(`sim-t5`);
+      const oTsm5 = document.getElementById(`sim-tsm5`);
+      const oDw = document.getElementById(`sim-dw`);
+      const oT95 = document.getElementById(`sim-t95`);
+
+      if (rT50) rT50.textContent = `${t50.toFixed(1)} °C`;
+      if (rSteep) rSteep.textContent = `${b.toFixed(2)}`;
+      if (oT5) oT5.textContent = `${stats.t5.toFixed(1)} °C`;
+      if (oTsm5) {
+        oTsm5.textContent = `TSM5 = ${tsm5 >= 0 ? `+` : ``}${tsm5.toFixed(1)} °C vs ${bench.toFixed(0)} °C`;
+        oTsm5.style.color = tsm5 <= 1.0 ? `var(--error)` : `var(--tertiary)`;
+      }
+      if (oDw) oDw.textContent = `${stats.dw.toFixed(1)} °C`;
+      if (oT95) oT95.textContent = `T95 = ${stats.t95.toFixed(1)} °C`;
+
+      drawPsiiCurve(t50, b, bench, stats);
+    }
+
+    function drawPsiiCurve(t50, b, bench, stats) {
+      const svg = document.getElementById(`psii-curve-svg`);
+      if (!svg) return;
+
+      const w = 580, h = 320;
+      const padL = 52, padR = 24, padT = 30, padB = 48;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const minX = 24, maxX = 62;
+      const aMax = 0.80; // typical dark-adapted Fv/Fm asymptote
+
+      function xPos(temp) {
+        return padL + ((temp - minX) / (maxX - minX)) * plotW;
+      }
+      function yPos(fvfm) {
+        return padT + ((0.85 - fvfm) / 0.85) * plotH;
+      }
+      function logistic(temp, cVal, bVal) {
+        return aMax / (1 + Math.exp(bVal * (temp - cVal)));
+      }
+
+      let out = ``;
+
+      // Shaded Decline Width band (T5 to T95)
+      const xT5 = Math.max(padL, Math.min(w - padR, xPos(stats.t5)));
+      const xT95 = Math.max(padL, Math.min(w - padR, xPos(stats.t95)));
+      const xT50 = Math.max(padL, Math.min(w - padR, xPos(stats.t50)));
+      const yBase = yPos(0);
+
+      out += `<rect x="${xT5.toFixed(1)}" y="${padT}" width="${Math.max(2, xT95 - xT5).toFixed(1)}" height="${(yBase - padT).toFixed(1)}" fill="var(--tertiary-container)" opacity="0.32"/>`;
+
+      // Horizontal gridlines
+      [0, 0.2, 0.4, 0.6, 0.8].forEach(function(val) {
+        const y = yPos(val).toFixed(1);
+        out += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 4"/>`;
+        out += `<text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end" fill="var(--secondary)" font-family="var(--font-label)" font-size="11">${val.toFixed(1)}</text>`;
+      });
+
+      // X-axis ticks
+      [25, 30, 35, 40, 45, 50, 55, 60].forEach(function(t) {
+        const x = xPos(t).toFixed(1);
+        out += `<text x="${x}" y="${h - 20}" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-label)" font-size="11">${t}°</text>`;
+      });
+
+      // Optional wet reference curve when community preset active
+      if (currentCurvePreset === `community`) {
+        let wetPath = ``;
+        for (let t = minX; t <= maxX; t += 0.5) {
+          const px = xPos(t).toFixed(1);
+          const py = yPos(logistic(t, t50 - 0.9, b)).toFixed(1);
+          wetPath += (t === minX ? `M ` : ` L `) + `${px} ${py}`;
+        }
+        out += `<path d="${wetPath}" fill="none" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="5 4"/>`;
+      }
+
+      // Primary active curve
+      let mainPath = ``;
+      for (let t = minX; t <= maxX; t += 0.4) {
+        const px = xPos(t).toFixed(1);
+        const py = yPos(logistic(t, t50, b)).toFixed(1);
+        mainPath += (t === minX ? `M ` : ` L `) + `${px} ${py}`;
+      }
+      out += `<path d="${mainPath}" fill="none" stroke="var(--data-1)" stroke-width="3" stroke-linecap="round"/>`;
+
+      // Exact assay temperature points along active curve
+      const assayTemps = [25, 35, 40, 42, 44, 46, 48, 50, 52, 60];
+      assayTemps.forEach(function(t) {
+        const cx = xPos(t).toFixed(1);
+        const cy = yPos(logistic(t, t50, b)).toFixed(1);
+        out += `<circle cx="${cx}" cy="${cy}" r="3.2" fill="var(--background)" stroke="var(--data-1)" stroke-width="1.8"/>`;
+      });
+
+      // Benchmark line (31 or 34 °C)
+      const xBench = xPos(bench);
+      out += `<line x1="${xBench.toFixed(1)}" y1="${padT}" x2="${xBench.toFixed(1)}" y2="${yBase.toFixed(1)}" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="5 3"/>`;
+      out += `<text x="${xBench.toFixed(1)}" y="${padT - 8}" text-anchor="middle" fill="var(--data-4)" font-family="var(--font-label)" font-size="11" font-weight="600">Air Benchmark ${bench.toFixed(0)}°C</text>`;
+
+      // T5, T50, T95 markers
+      const yT5 = yPos(aMax * 0.95);
+      const yT50 = yPos(aMax * 0.50);
+      const yT95 = yPos(aMax * 0.05);
+
+      out += `<circle cx="${xT5.toFixed(1)}" cy="${yT5.toFixed(1)}" r="5" fill="var(--data-2)"/>`;
+      out += `<text x="${xT5.toFixed(1)}" y="${(yT5 - 10).toFixed(1)}" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11" font-weight="600">T5: ${stats.t5.toFixed(1)}°</text>`;
+
+      out += `<circle cx="${xT50.toFixed(1)}" cy="${yT50.toFixed(1)}" r="5" fill="var(--primary)"/>`;
+      out += `<text x="${(xT50 + 10).toFixed(1)}" y="${(yT50 - 6).toFixed(1)}" text-anchor="start" fill="var(--primary)" font-family="var(--font-label)" font-size="11" font-weight="600">T50: ${stats.t50.toFixed(1)}°</text>`;
+
+      out += `<circle cx="${xT95.toFixed(1)}" cy="${yT95.toFixed(1)}" r="4.5" fill="var(--data-3)"/>`;
+      out += `<text x="${xT95.toFixed(1)}" y="${(yT95 - 10).toFixed(1)}" text-anchor="middle" fill="var(--data-3)" font-family="var(--font-label)" font-size="11" font-weight="600">T95</text>`;
+
+      // DW bracket label at bottom of shaded band
+      const dwMid = (xT5 + xT95) / 2;
+      out += `<text x="${dwMid.toFixed(1)}" y="${(yBase - 10).toFixed(1)}" text-anchor="middle" fill="var(--on-tertiary-container)" font-family="var(--font-label)" font-size="11" font-weight="600">DW = ${stats.dw.toFixed(1)} °C</text>`;
+
+      // Axes & Labels
+      out += `<line x1="${padL}" y1="${yBase.toFixed(1)}" x2="${w - padR}" y2="${yBase.toFixed(1)}" stroke="var(--outline)" stroke-width="1.5"/>`;
+      out += `<text x="${padL + plotW / 2}" y="${h - 4}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">Treatment Temperature (°C)</text>`;
+      out += `<text x="16" y="${padT + plotH / 2}" text-anchor="middle" transform="rotate(-90 16 ${padT + plotH / 2})" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">Fv/Fm Ratio</text>`;
+
+      svg.innerHTML = out;
+    }
+
+    /* ============================================================
+       5. SECTION 3: ACCLIMATION GAP & MIXED-EFFECTS MODELS
+       ============================================================ */
+    function selectTraitModel(traitKey, btn) {
+      const data = TRAIT_MODELS[traitKey];
+      if (!data) return;
+
+      document.querySelectorAll(`[aria-label="Select PSII trait"] .btn`).forEach(function(b) {
+        b.classList.remove(`is-active`);
+      });
+      if (btn) btn.classList.add(`is-active`);
+
+      // Update table
+      const tbody = document.getElementById(`model-table-body`);
+      if (tbody) {
+        tbody.innerHTML = data.models.map(function(m) {
+          return `<tr class="${m.hl ? `is-highlighted` : ``}">
+            <td><strong>${m.name}</strong></td>
+            <td class="num-cell">${m.stat}</td>
+            <td class="num-cell">${m.p}</td>
+            <td>${m.note}</td>
+          </tr>`;
+        }).join(``);
+      }
+
+      // Draw SVG comparing warming vs acclimation & variance explained
+      const svg = document.getElementById(`model-svg`);
+      if (!svg) return;
+
+      const w = 560, h = 245;
+      const padL = 165, padR = 45, padT = 28, padB = 34;
+      const barW = w - padL - padR;
+
+      const rows = [
+        { label: `Seasonal Tmax Rise`, valueText: `+4.1 °C`, pct: 100, color: `var(--data-2)` },
+        { label: `${data.label} Shift`, valueText: data.shiftLabel, pct: data.shiftPct, color: `var(--data-1)` },
+        { label: `Season-Only Model R²`, valueText: `${data.r2.season.toFixed(1)}%`, pct: data.r2.season, color: `var(--data-context)` },
+        { label: `Species × Season R²`, valueText: `${data.r2.species.toFixed(1)}%`, pct: data.r2.species, color: `var(--primary)` }
+      ];
+
+      let out = ``;
+      out += `<text x="${padL}" y="16" fill="var(--secondary)" font-family="var(--font-label)" font-size="11" font-weight="600">MAGNITUDE OF THERMAL BUFFERING &amp; MODEL VARIANCE EXPLAINED (R²)</text>`;
+
+      rows.forEach(function(r, idx) {
+        const y = padT + idx * 48;
+        const fillWidth = Math.max(4, (r.pct / 100) * barW);
+
+        out += `<text x="${padL - 12}" y="${y + 20}" text-anchor="end" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12.5" font-weight="700">${r.label}</text>`;
+        out += `<rect x="${padL}" y="${y + 6}" width="${barW}" height="20" rx="5" fill="var(--surface-container-high)"/>`;
+        out += `<rect x="${padL}" y="${y + 6}" width="${fillWidth.toFixed(1)}" height="20" rx="5" fill="${r.color}"/>`;
+        out += `<text x="${padL + fillWidth + 8}" y="${y + 20}" fill="var(--on-surface)" font-family="var(--font-label)" font-size="12" font-weight="600">${r.valueText}</text>`;
+      });
+
+      svg.innerHTML = out;
+    }
+
+    /* ============================================================
+       6. SECTION 4: COORDINATION & T5-DW SLOPES
+       ============================================================ */
+    function drawCoordChart() {
+      const svg = document.getElementById(`coord-svg`);
+      if (!svg) return;
+
+      const w = 480, h = 235;
+      const padL = 48, padR = 24, padT = 26, padB = 38;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const cx = padL + plotW * 0.45;
+      const cy = padT + plotH * 0.52;
+
+      let out = ``;
+      // Quadrant shading: Q1 & Q3 parallel shifts (19 species)
+      out += `<rect x="${cx}" y="${padT}" width="${w - padR - cx}" height="${cy - padT}" fill="var(--primary-container)" opacity="0.55"/>`;
+      out += `<rect x="${padL}" y="${cy}" width="${cx - padL}" height="${padT + plotH - cy}" fill="var(--primary-container)" opacity="0.35"/>`;
+
+      // Zero axes
+      out += `<line x1="${padL}" y1="${cy}" x2="${w - padR}" y2="${cy}" stroke="var(--outline)" stroke-width="1.2" stroke-dasharray="4 3"/>`;
+      out += `<line x1="${cx}" y1="${padT}" x2="${cx}" y2="${padT + plotH}" stroke="var(--outline)" stroke-width="1.2" stroke-dasharray="4 3"/>`;
+
+      // Positive correlation vector (r = 0.708)
+      const xStart = padL + 22, yStart = padT + plotH - 22;
+      const xEnd = w - padR - 22, yEnd = padT + 20;
+      out += `<line x1="${xStart}" y1="${yStart}" x2="${xEnd}" y2="${yEnd}" stroke="var(--data-1)" stroke-width="3" stroke-linecap="round"/>`;
+      out += `<circle cx="${xEnd}" cy="${yEnd}" r="5" fill="var(--data-1)"/>`;
+
+      // Direct quadrant annotations
+      out += `<text x="${cx + 12}" y="${padT + 22}" fill="var(--on-primary-container)" font-family="var(--font-label)" font-size="11.5" font-weight="600">+ΔT5 &amp; +ΔT50 (Parallel Warming Shift)</text>`;
+      out += `<text x="${cx + 12}" y="${padT + 38}" fill="var(--on-primary-container)" font-family="var(--font-body)" font-size="12">19 of 27 species shifted in same direction</text>`;
+      out += `<text x="${padL + 10}" y="${padT + plotH - 12}" fill="var(--on-primary-container)" font-family="var(--font-label)" font-size="11">−ΔT5 &amp; −ΔT50</text>`;
+      out += `<text x="${xEnd - 8}" y="${yEnd + 22}" text-anchor="end" fill="var(--primary)" font-family="var(--font-label)" font-size="12" font-weight="600">r = 0.708 (95% CI: 0.448–0.857)</text>`;
+
+      // Axis labels
+      out += `<text x="${padL + plotW / 2}" y="${h - 8}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">Seasonal Change in Damage Onset (ΔT5, °C)</text>`;
+      out += `<text x="16" y="${padT + plotH / 2}" text-anchor="middle" transform="rotate(-90 16 ${padT + plotH / 2})" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">Change in Midpoint (ΔT50, °C)</text>`;
+
+      svg.innerHTML = out;
+    }
+
+    function selectSlopeView(mode, btn) {
+      document.querySelectorAll(`[aria-label="Toggle regression view"] .btn`).forEach(function(b) {
+        b.classList.remove(`is-active`);
+      });
+      if (btn) btn.classList.add(`is-active`);
+
+      const svg = document.getElementById(`slope-svg`);
+      if (!svg) return;
+
+      const w = 480, h = 235;
+      const padL = 52, padR = 26, padT = 26, padB = 38;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const xMin = 8, xMax = 26;
+      const yMin = 32, yMax = 52;
+
+      function xPos(dw) { return padL + ((dw - xMin) / (xMax - xMin)) * plotW; }
+      function yPos(t5) { return padT + ((yMax - t5) / (yMax - yMin)) * plotH; }
+
+      let out = ``;
+      [35, 40, 45, 50].forEach(function(tick) {
+        const y = yPos(tick).toFixed(1);
+        out += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 4"/>`;
+        out += `<text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end" fill="var(--secondary)" font-family="var(--font-label)" font-size="11">${tick}°</text>`;
+      });
+      [10, 15, 20, 25].forEach(function(tick) {
+        const x = xPos(tick).toFixed(1);
+        out += `<text x="${x}" y="${h - 18}" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-label)" font-size="11">${tick}°</text>`;
+      });
+
+      if (mode === `sma`) {
+        // Draw exact SMA slopes anchored around community center (~DW 15, T5 42.5 / 43.8)
+        const lines = [
+          { label: `Wet SMA slope: −0.704 (R² = 0.511)`, slope: -0.704, anchorY: 42.0, color: `var(--data-4)`, dash: `6 4` },
+          { label: `Post-Wet SMA slope: −0.655 (R² = 0.614)`, slope: -0.655, anchorY: 43.3, color: `var(--data-3)`, dash: `` }
+        ];
+        lines.forEach(function(ln, idx) {
+          const x1 = 10, x2 = 24;
+          const y1 = ln.anchorY + ln.slope * (x1 - 16);
+          const y2 = ln.anchorY + ln.slope * (x2 - 16);
+          out += `<line x1="${xPos(x1).toFixed(1)}" y1="${yPos(y1).toFixed(1)}" x2="${xPos(x2).toFixed(1)}" y2="${yPos(y2).toFixed(1)}" stroke="${ln.color}" stroke-width="3" ${ln.dash ? `stroke-dasharray="${ln.dash}"` : ``} stroke-linecap="round"/>`;
+          out += `<text x="${padL + 10}" y="${padT + 14 + idx * 18}" fill="${ln.color}" font-family="var(--font-label)" font-size="11" font-weight="600">${ln.label}</text>`;
+        });
+        out += `<text x="${w - padR - 8}" y="${padT + plotH - 12}" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10.5">Slope diff = +0.049 (CI: −0.143 to +0.258)</text>`;
+      } else {
+        // Habit x Season OLS slopes (-0.45 to -0.58; R² 0.498, 0.702, 0.546, 0.566)
+        const groups = [
+          { label: `Deciduous Wet (R² = 0.498, p = 0.007)`, slope: -0.46, yMid: 41.8, color: `var(--data-4)`, dash: `5 4` },
+          { label: `Deciduous Post-Wet (R² = 0.702, p < 0.001)`, slope: -0.57, yMid: 43.2, color: `var(--data-3)`, dash: `` },
+          { label: `Evergreen Wet (R² = 0.546, p = 0.005)`, slope: -0.49, yMid: 42.3, color: `var(--data-2)`, dash: `5 4` },
+          { label: `Evergreen Post-Wet (R² = 0.566, p = 0.004)`, slope: -0.54, yMid: 43.7, color: `var(--data-1)`, dash: `` }
+        ];
+        groups.forEach(function(g, idx) {
+          const x1 = 10, x2 = 24;
+          const y1 = g.yMid + g.slope * (x1 - 16);
+          const y2 = g.yMid + g.slope * (x2 - 16);
+          out += `<line x1="${xPos(x1).toFixed(1)}" y1="${yPos(y1).toFixed(1)}" x2="${xPos(x2).toFixed(1)}" y2="${yPos(y2).toFixed(1)}" stroke="${g.color}" stroke-width="2.4" ${g.dash ? `stroke-dasharray="${g.dash}"` : ``}/>`;
+          out += `<text x="${padL + 10}" y="${padT + 10 + idx * 15}" fill="${g.color}" font-family="var(--font-label)" font-size="10.5" font-weight="600">${g.label}</text>`;
+        });
+      }
+
+      out += `<line x1="${padL}" y1="${yPos(yMin).toFixed(1)}" x2="${w - padR}" y2="${yPos(yMin).toFixed(1)}" stroke="var(--outline)" stroke-width="1.5"/>`;
+      out += `<text x="${padL + plotW / 2}" y="${h - 4}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">Decline Width DW = T95 − T5 (°C)</text>`;
+      out += `<text x="16" y="${padT + plotH / 2}" text-anchor="middle" transform="rotate(-90 16 ${padT + plotH / 2})" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">Onset T5 (°C)</text>`;
+
+      svg.innerHTML = out;
+    }
+
+    /* ============================================================
+       7. SECTION 5: THERMAL SAFETY MARGIN EXPLORER & DIRECTORY
+       ============================================================ */
+    function updateMarginExplorer() {
+      const slider = document.getElementById(`slider-leaf-offset`);
+      const readout = document.getElementById(`readout-leaf-offset`);
+      if (!slider) return;
+
+      const offset = parseFloat(slider.value);
+      if (readout) readout.textContent = `+${offset.toFixed(1)} °C`;
+
+      const fmicro = 0.66 - offset;
+      const frelig = -2.14 - offset;
+      const careya = 7.03 - offset;
+      const tsm50Low = 9.01 - offset;
+      const tsm50High = 17.18 - offset;
+
+      const el50 = document.getElementById(`stat-tsm50`);
+      const elMicro = document.getElementById(`stat-fmicro`);
+      const elRelig = document.getElementById(`stat-frelig`);
+      const elCareya = document.getElementById(`stat-careya`);
+
+      if (el50) el50.textContent = `${tsm50Low.toFixed(2)} – ${tsm50High.toFixed(2)} °C`;
+      if (elMicro) {
+        elMicro.textContent = `${fmicro >= 0 ? `+` : ``}${fmicro.toFixed(2)} °C`;
+        elMicro.style.color = fmicro <= 0 ? `var(--error)` : `var(--on-surface)`;
+      }
+      if (elRelig) {
+        elRelig.textContent = `${frelig >= 0 ? `+` : ``}${frelig.toFixed(2)} °C`;
+        elRelig.style.color = `var(--error)`;
+      }
+      if (elCareya) {
+        elCareya.textContent = `${careya >= 0 ? `+` : ``}${careya.toFixed(2)} °C`;
+        elCareya.style.color = careya <= 1.0 ? `var(--warning)` : `var(--on-surface)`;
+      }
+
+      drawMarginChart(offset);
+    }
+
+    function drawMarginChart(offset) {
+      const svg = document.getElementById(`margin-svg`);
+      if (!svg) return;
+
+      const w = 820, h = 275;
+      const padL = 210, padR = 44, padT = 26, padB = 38;
+      const plotW = w - padL - padR;
+      const minM = -10, maxM = 22;
+
+      function xPos(val) {
+        return padL + ((val - minM) / (maxM - minM)) * plotW;
+      }
+
+      let out = ``;
+      // Zero danger boundary
+      const xZero = xPos(0);
+      out += `<rect x="${padL}" y="${padT}" width="${(xZero - padL).toFixed(1)}" height="${h - padT - padB}" fill="var(--error-container)" opacity="0.45"/>`;
+      out += `<line x1="${xZero.toFixed(1)}" y1="${padT}" x2="${xZero.toFixed(1)}" y2="${h - padB}" stroke="var(--error)" stroke-width="2"/>`;
+      out += `<text x="${xZero.toFixed(1)}" y="${padT - 8}" text-anchor="middle" fill="var(--error)" font-family="var(--font-label)" font-size="11" font-weight="600">0 °C Threshold (Leaf = Benchmark)</text>`;
+
+      [-8, -4, 0, 4, 8, 12, 16, 20].forEach(function(tick) {
+        const x = xPos(tick).toFixed(1);
+        if (tick !== 0) {
+          out += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${h - padB}" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 4"/>`;
+        }
+        out += `<text x="${x}" y="${h - 16}" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-label)" font-size="11">${tick > 0 ? `+` : ``}${tick}°C</text>`;
+      });
+
+      const items = [
+        { label: `Community TSM50 (Wet range)`, type: `range`, lo: 11.24 - offset, hi: 20.38 - offset, color: `var(--data-context)` },
+        { label: `Community TSM50 (Post-Wet)`, type: `range`, lo: 9.01 - offset, hi: 17.18 - offset, color: `var(--data-1)` },
+        { label: `Careya arborea TSM5 (Post-Wet)`, type: `point`, val: 7.03 - offset, sub: `Wet: +4.31 °C`, color: `var(--data-1)` },
+        { label: `Ficus benghalensis TSM5 (Wet)`, type: `point`, val: 0.93 - offset, sub: `Narrowest wet margin`, color: `var(--data-2)` },
+        { label: `Ficus microcarpa TSM5 (Post-Wet)`, type: `point`, val: 0.66 - offset, sub: `95% CI includes 0`, color: `var(--data-3)` },
+        { label: `Ficus religiosa TSM5 (Post-Wet)`, type: `point`, val: -2.14 - offset, sub: `95% CI includes 0`, color: `var(--error)` }
+      ];
+
+      items.forEach(function(it, idx) {
+        const y = padT + 14 + idx * 34;
+        out += `<text x="${padL - 12}" y="${y + 4}" text-anchor="end" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12.5" font-weight="700">${it.label}</text>`;
+
+        if (it.type === `range`) {
+          const x1 = xPos(it.lo);
+          const x2 = xPos(it.hi);
+          out += `<line x1="${x1.toFixed(1)}" y1="${y}" x2="${x2.toFixed(1)}" y2="${y}" stroke="${it.color}" stroke-width="8" stroke-linecap="round"/>`;
+          out += `<text x="${(x2 + 8).toFixed(1)}" y="${y + 4}" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11">${it.lo.toFixed(1)} to ${it.hi.toFixed(1)} °C</text>`;
+        } else {
+          const xp = xPos(it.val);
+          out += `<line x1="${xZero.toFixed(1)}" y1="${y}" x2="${xp.toFixed(1)}" y2="${y}" stroke="${it.color}" stroke-width="3"/>`;
+          out += `<circle cx="${xp.toFixed(1)}" cy="${y}" r="5.5" fill="${it.color}"/>`;
+          const textX = it.val >= 0 ? xp + 10 : xp - 10;
+          const anchor = it.val >= 0 ? `start` : `end`;
+          out += `<text x="${textX.toFixed(1)}" y="${y + 4}" text-anchor="${anchor}" fill="${it.color}" font-family="var(--font-label)" font-size="11" font-weight="600">${it.val >= 0 ? `+` : ``}${it.val.toFixed(2)} °C (${it.sub})</text>`;
+        }
+      });
+
+      out += `<text x="${padL + plotW / 2}" y="${h - 2}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">Thermal Safety Margin (°C above seasonal air benchmark + leaf offset)</text>`;
+      svg.innerHTML = out;
+    }
+
+    function renderSpeciesDirectory() {
+      const habitSel = document.getElementById(`filter-habit`);
+      const traitSel = document.getElementById(`filter-trait`);
+      const grid = document.getElementById(`species-grid`);
+      const countEl = document.getElementById(`species-count-label`);
+      if (!habitSel || !traitSel || !grid) return;
+
+      const habitFilter = habitSel.value;
+      const traitFilter = traitSel.value;
+
+      const filtered = SPECIES_LIST.filter(function(sp) {
+        const matchHabit = habitFilter === `all` || sp.habit === habitFilter;
+        const matchTrait = traitFilter === `all` || sp.tags.indexOf(traitFilter) !== -1;
+        return matchHabit && matchTrait;
+      });
+
+      if (countEl) {
+        countEl.textContent = `Showing ${filtered.length} of 27 species`;
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="card" style="grid-column: 1 / -1;">
+          <p>No species match that combination of leaf habit and ecological profile. Try resetting one filter to “All”.</p>
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(function(sp) {
+        const habitBadge = sp.habit === `Evergreen`
+          ? `<span class="badge badge-leaf">Evergreen</span>`
+          : `<span class="badge badge-ochre">Deciduous</span>`;
+
+        const extraBadges = sp.tags.map(function(tag) {
+          if (tag === `narrow`) return `<span class="badge badge-warn">Narrow T5 Margin</span>`;
+          if (tag === `summer-flush`) return `<span class="badge badge-loam">Summer Leaf Retention</span>`;
+          if (tag === `early-shed`) return `<span class="badge badge-loam">Early Shedder</span>`;
+          if (tag === `dominant`) return `<span class="badge badge-loam">Stand Dominant</span>`;
+          return ``;
+        }).join(` `);
+
+        return `<article class="species-item">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-xs); flex-wrap:wrap;">
+            <span class="species-name">${sp.name}</span>
+            ${habitBadge}
+          </div>
+          ${extraBadges ? `<div style="display:flex; flex-wrap:wrap; gap:4px;">${extraBadges}</div>` : ``}
+          <p class="species-note">${sp.note}</p>
+        </article>`;
+      }).join(``);
+    }
+
+    /* ============================================================
+       8. SCROLL REVEAL & BOOTSTRAP
+       ============================================================ */
+    function initScrollReveal() {
+      const els = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        els.forEach(function(el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      els.forEach(function(el) { observer.observe(el); });
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function() {
+      drawClimateChart(`postwet`);
+      updateCurveFromInputs();
+      selectTraitModel(`t5`, document.querySelector(`[aria-label="Select PSII trait"] .btn`));
+      drawCoordChart();
+      selectSlopeView(`sma`, document.querySelector(`[aria-label="Toggle regression view"] .btn`));
+      updateMarginExplorer();
+      renderSpeciesDirectory();
+      initScrollReveal();
+    });
+  </script>
+</body>
+</html>

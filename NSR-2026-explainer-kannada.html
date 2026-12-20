@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="canopy">
+  <title>ಭದ್ರಾ ಅರಣ್ಯದ 27 ಮರಗಳ ಉಷ್ಣ ಸಹಿಷ್ಣುತೆ — ದೃಶ್ಯ ಮಾರ್ಗದರ್ಶಿ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Serif+Kannada:wght@400;600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Canopy earth strata) */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      /* Fonts (Kannada primary + Canopy pairings) */
+      --font-headline: 'Noto Serif Kannada', 'Literata', serif;
+      --font-body: 'Noto Sans Kannada', 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans Kannada', monospace;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --border-soft: 1px solid rgb(203 197 184 / 0.65);
+      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.18);
+
+      /* Shared semantic & focus tokens */
+      --positive: #366948;
+      --warning: #8f5822;
+      --focus: #366948;
+
+      /* Narrative type scale */
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: 0;
+      font-weight: 700;
+    }
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.24;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.3;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.38;
+    }
+    p {
+      margin: 0;
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+    .kicker {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      letter-spacing: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .mono-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+    }
+    .figure-num {
+      font-family: 'Literata', 'Noto Serif Kannada', serif;
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      line-height: 1.15;
+    }
+    .muted {
+      color: var(--on-surface-variant);
+    }
+    .sci-name {
+      font-family: 'Literata', Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    /* Hero Header */
+    .hero {
+      display: grid;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--border-soft);
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-md);
+      align-items: center;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+    .pill-tag.is-green {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .hero-lede {
+      font-size: var(--subhead-size);
+      line-height: 1.62;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    /* Almanac 12-month phenology strip (Canopy Defining Treatment #2) */
+    .season-strip {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-soft);
+    }
+    .season-strip-info {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .season-strip-title {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .season-strip-sub {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .season-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .season-cell {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 var(--space-xs);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      border: 0;
+      background: var(--surface-container-high);
+      color: var(--secondary);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .season-cell:hover {
+      transform: translateY(-1px);
+    }
+    .season-cell.is-prep {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+    }
+    .season-cell.is-peak {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+    }
+    .season-cell.is-dry {
+      background: var(--surface-container);
+      color: var(--tertiary);
+      font-weight: 600;
+      border: 1px dashed var(--tertiary);
+    }
+    .season-cell.is-selected {
+      outline: 2px solid var(--on-surface);
+      outline-offset: 2px;
+    }
+
+    /* Headline KPI Grid with ONE pale-leaf highlight card (Canopy Defining Treatment #1) */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .card.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .card.is-leaf-highlight h3,
+    .card.is-leaf-highlight p,
+    .card.is-leaf-highlight .figure-num {
+      color: var(--on-primary-container);
+    }
+    .card.is-interactive {
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .card.is-interactive:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft-hover);
+    }
+
+    /* Quick Jump Topic Nav (inline scannable guide map) */
+    .topic-map {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+    }
+    .topic-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .topic-chip:hover {
+      background: var(--surface-container-high);
+      transform: translateY(-1px);
+    }
+    .topic-chip-num {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--tertiary);
+      font-weight: 700;
+    }
+
+    /* Section framing */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+      scroll-margin-top: var(--space-lg);
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.2fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-grid.is-reverse {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    }
+
+    /* Interactive Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container-high);
+    }
+    .btn.is-active,
+    .btn.is-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn.is-active:hover,
+    .btn.is-primary:hover {
+      background: var(--on-primary-container);
+    }
+    .btn.is-ochre.is-active {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    /* Sliders & Inputs */
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 8px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .input-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 88px;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .num-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background: var(--background);
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      text-align: right;
+    }
+
+    /* Chart Panel */
+    .viz-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .viz-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .viz-container {
+      width: 100%;
+      min-height: 290px;
+      position: relative;
+    }
+    .viz-container svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .viz-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      border-top: var(--border-soft);
+      padding-top: var(--space-sm);
+    }
+
+    /* Stat Readout Grid */
+    .readout-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .readout-box {
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-soft);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .readout-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .readout-val {
+      font-family: var(--font-label);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .readout-val.is-ochre { color: var(--tertiary); }
+    .readout-val.is-danger { color: var(--error); }
+
+    /* Species Catalog Grid & Container Query */
+    .species-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: end;
+      gap: var(--space-md);
+    }
+    .species-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .species-card-wrap {
+      container-type: inline-size;
+    }
+    .species-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      height: 100%;
+      border: 1px solid transparent;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .species-card:hover {
+      transform: translateY(-2px);
+      background: var(--surface-container);
+    }
+    .species-card.is-alert {
+      border-color: var(--error);
+      background: var(--background);
+    }
+    .species-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .habit-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .habit-badge.is-deciduous {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .habit-badge.is-risk {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .species-note {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* Tables (Canopy style) */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    th {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-soft);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-soft);
+      vertical-align: top;
+    }
+    tr:last-child td {
+      border-bottom: 0;
+    }
+    .num-col {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Collapsible details (progressive disclosure for methods/limitations) */
+    details.almanac-drawer {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.almanac-drawer summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--primary);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 44px;
+    }
+    details.almanac-drawer summary::after {
+      content: '+';
+      font-family: var(--font-label);
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    details.almanac-drawer[open] summary::after {
+      content: '−';
+    }
+    .drawer-body {
+      padding-top: var(--space-md);
+      border-top: var(--border-soft);
+      margin-top: var(--space-sm);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .footer-note {
+      border-top: var(--border-soft);
+      padding-top: var(--space-xl);
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Container & Mobile Responsiveness */
+    @container (max-width: 220px) {
+      .species-meta-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+    @media (max-width: 820px) {
+      .split-grid,
+      .split-grid.is-reverse {
+        grid-template-columns: 1fr;
+      }
+      .season-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .input-pair {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- HERO -->
+    <header class="hero">
+      <div class="hero-meta">
+        <span class="pill-tag is-green">ಪರಿಸರ ವಿಜ್ಞಾನ ದೃಶ್ಯ ಮಾರ್ಗದರ್ಶಿ</span>
+        <span>ಭದ್ರಾ ಮೀಸಲು ಅರಣ್ಯ, ಶಿವಮೊಗ್ಗ (ಪಶ್ಚಿಮ ಘಟ್ಟಗಳು) · 680 m asl</span>
+      </div>
+      <h1>ಒತ್ತಡವಿಲ್ಲದ ಋತುಮಾನದ ತಾಪಮಾನ ಏರಿಕೆಯಲ್ಲಿ ಭದ್ರಾ ಅರಣ್ಯದ 27 ಮರಗಳ ಉಷ್ಣ ಸಹಿಷ್ಣುತೆ</h1>
+      <p class="hero-lede">
+        ಮಳೆಗಾಲದಿಂದ ಮಳೆಗಾಲೋತ್ತರ (ಆರ್ದ್ರೋತ್ತರ) ಅವಧಿಗೆ ಹಗಲಿನ ಗರಿಷ್ಠ ತಾಪಮಾನವು ಸುಮಾರು 4.1 °C ಏರಿದಾಗ, ಮಣ್ಣಿನಲ್ಲಿ ತೇವಾಂಶ ಸಮೃದ್ಧವಾಗಿದ್ದರೂ ಮರಗಳ ದ್ಯುತಿಸಂಶ್ಲೇಷಕ ವ್ಯವಸ್ಥೆ (PSII) ಎಷ್ಟರಮಟ್ಟಿಗೆ ಹೊಂದಿಕೊಳ್ಳುತ್ತದೆ? ಟ್ಯಾಗ್ ಮಾಡಿದ 135 ಮರಗಳ ಮೇಲಿನ ಕ್ಷೇತ್ರ ಅಧ್ಯಯನದ ಹಂತ-ಹಂತದ ಮಾರ್ಗದರ್ಶಿ.
+      </p>
+
+      <!-- 12-Month Almanac Phenology Strip (Canopy Signature) -->
+      <section class="season-strip" aria-label="ವಾರ್ಷಿಕ ಹವಾಮಾನ ಮತ್ತು ಋತುಮಾನದ ಕಿಟಕಿ">
+        <div class="season-strip-info">
+          <div class="season-strip-title" id="almanac-title">ವಾರ್ಷಿಕ ಋತುಮಾನದ ಚಕ್ರ (ಮಾರ್ಚ್ 2025 – ಫೆಬ್ರವರಿ 2026 · ವಾರ್ಷಿಕ ಮಳೆ: 1284 mm)</div>
+          <div class="season-strip-sub" id="almanac-detail">ತಿಂಗಳ ಬಟನ್ ಒತ್ತಿ ಆಯಾ ಅವಧಿಯ ಹವಾಮಾನ ಮತ್ತು ಅಧ್ಯಯನದ ಪಾತ್ರವನ್ನು ನೋಡಿ: ಹಸಿರು = ಮಳೆಗಾಲ (Wet), ಕಂದು = ಆರ್ದ್ರೋತ್ತರ (Post-wet), ಚುಕ್ಕೆ ಗೆರೆ = ಬೇಸಿಗೆ (Dry).</div>
+        </div>
+        <div class="season-cells" role="group" aria-label="ತಿಂಗಳುಗಳ ಋತುಮಾನ ಪಟ್ಟಿ">
+          <button type="button" class="season-cell is-dry" onclick="selectMonth('M1', this)" title="ಮಾರ್ಚ್ - ಬೇಸಿಗೆ">M</button>
+          <button type="button" class="season-cell is-dry" onclick="selectMonth('A1', this)" title="ಏಪ್ರಿಲ್ - ಬೇಸಿಗೆ">A</button>
+          <button type="button" class="season-cell is-dry" onclick="selectMonth('M2', this)" title="ಮೇ - ಬೇಸಿಗೆ">M</button>
+          <button type="button" class="season-cell is-peak" onclick="selectMonth('J1', this)" title="ಜೂನ್ - ಮಳೆಗಾಲ">J</button>
+          <button type="button" class="season-cell is-peak" onclick="selectMonth('J2', this)" title="ಜುಲೈ - ಮಳೆಗಾಲ">J</button>
+          <button type="button" class="season-cell is-peak is-selected" onclick="selectMonth('A2', this)" title="ಆಗಸ್ಟ್ - ಮಳೆಗಾಲದ ಮಾದರಿ ಸಂಗ್ರಹ">A</button>
+          <button type="button" class="season-cell is-peak" onclick="selectMonth('S', this)" title="ಸೆಪ್ಟೆಂಬರ್ - ಮಳೆಗಾಲದ ಮಾದರಿ ಸಂಗ್ರಹ">S</button>
+          <button type="button" class="season-cell is-prep" onclick="selectMonth('O', this)" title="ಅಕ್ಟೋಬರ್ - ಆರ್ದ್ರೋತ್ತರ ಅವಧಿ">O</button>
+          <button type="button" class="season-cell is-prep" onclick="selectMonth('N', this)" title="ನವೆಂಬರ್ - ಆರ್ದ್ರೋತ್ತರ ಮಾದರಿ ಸಂಗ್ರಹ">N</button>
+          <button type="button" class="season-cell is-prep" onclick="selectMonth('D', this)" title="ಡಿಸೆಂಬರ್ - ಆರ್ದ್ರೋತ್ತರ ಅವಧಿ">D</button>
+          <button type="button" class="season-cell" onclick="selectMonth('J3', this)" title="ಜನವರಿ - ಚಳಿಗಾಲ/ಶುಷ್ಕ ಆರಂಭ">J</button>
+          <button type="button" class="season-cell" onclick="selectMonth('F', this)" title="ಫೆಬ್ರವರಿ - ಶುಷ್ಕ ಅವಧಿ">F</button>
+        </div>
+      </section>
+
+      <!-- Headline Metrics: ONE Pale-Leaf highlight card + Loam cards -->
+      <div class="card-grid">
+        <article class="card is-leaf-highlight">
+          <span class="kicker">ಮುಖ್ಯ ಸಂಶೋಧನಾ ಸಾರಾಂಶ</span>
+          <div class="figure-num">+1.3 °C / +0.9 °C</div>
+          <h3>ಭಾಗಶಃ ಉಷ್ಣ ಹೊಂದಾಣಿಕೆ</h3>
+          <p>
+            ಹಗಲಿನ ಗರಿಷ್ಠ ತಾಪಮಾನವು +4.1 °C ಏರಿದರೂ, ಸಮುದಾಯದ ಮಟ್ಟದಲ್ಲಿ ಹಾನಿ ಆರಂಭ (<span class="mono-code">T5</span>) +1.3 °C ಮತ್ತು ಮಧ್ಯಬಿಂದು (<span class="mono-code">T50</span>) +0.9 °C ಮಾತ್ರ ಏರಿತು — ತಾಪಮಾನ ಏರಿಕೆಯನ್ನು ಸಂಪೂರ್ಣವಾಗಿ ಸರಿದೂಗಿಸಲಿಲ್ಲ.
+          </p>
+        </article>
+        <article class="card">
+          <span class="kicker">ಮಾದರಿ ವ್ಯಾಪ್ತಿ</span>
+          <div class="figure-num">27 ಪ್ರಭೇದ · 135 ಮರ</div>
+          <h3>ಪುನರಾವರ್ತಿತ ಕ್ಷೇತ್ರ ಅಳತೆ</h3>
+          <p>
+            14 ಎಲೆ ಉದುರಿಸುವ (Deciduous) ಮತ್ತು 13 ನಿತ್ಯಹರಿದ್ವರ್ಣ (Evergreen) ಪ್ರಭೇದಗಳು. ಪ್ರತಿ ಪ್ರಭೇದದಿಂದ 5 GPS-ಟ್ಯಾಗ್ ಮಾಡಿದ ಮರಗಳ ಬಲಿತ ಎಲೆಗಳನ್ನು ಎರಡೂ ಋತುಗಳಲ್ಲಿ ಅಳೆಯಲಾಗಿದೆ.
+          </p>
+        </article>
+        <article class="card">
+          <span class="kicker">ಮುಖ್ಯ ಊಹೆಯ ಪರೀಕ್ಷೆ</span>
+          <div class="figure-num">p &gt; 0.32</div>
+          <h3>ಎಲೆ ಸ್ವಭಾವ ನಿರ್ಣಾಯಕವಲ್ಲ</h3>
+          <p>
+            “ನಿತ್ಯಹರಿದ್ವರ್ಣ ಮರಗಳು ಹೆಚ್ಚು ಹೊಂದಿಕೊಳ್ಳುತ್ತವೆ” ಎಂಬ ಸಾಂಪ್ರದಾಯಿಕ ಊಹೆಗೆ ಪುರಾವೆ ಸಿಗಲಿಲ್ಲ. ಬದಲಾಗಿ ಪ್ರಭೇದದ ಗುರುತು ಮತ್ತು ಅನುಕ್ರಮ ಹಂತ (Successional status) ವ್ಯತ್ಯಾಸಕ್ಕೆ ಕಾರಣವಾಯಿತು.
+          </p>
+        </article>
+      </div>
+
+      <!-- Quick Topic Jump Strip -->
+      <nav class="topic-map" aria-label="ಮಾರ್ಗದರ್ಶಿಯ ಮುಖ್ಯ ವಿಷಯಗಳು">
+        <button type="button" class="topic-chip" onclick="jumpToSection('sec-window')"><span class="topic-chip-num">01</span> ಒತ್ತಡವಿಲ್ಲದ ಕಿಟಕಿ</button>
+        <button type="button" class="topic-chip" onclick="jumpToSection('sec-curve')"><span class="topic-chip-num">02</span> Fv/Fm ವಕ್ರರೇಖೆ &amp; T5/T50/DW</button>
+        <button type="button" class="topic-chip" onclick="jumpToSection('sec-species')"><span class="topic-chip-num">03</span> ಎಲೆ ಸ್ವಭಾವ vs 27 ಪ್ರಭೇದಗಳು</button>
+        <button type="button" class="topic-chip" onclick="jumpToSection('sec-tradeoff')"><span class="topic-chip-num">04</span> ಸಮನ್ವಯ &amp; T5–DW ಸಂಬಂಧ</button>
+        <button type="button" class="topic-chip" onclick="jumpToSection('sec-margins')"><span class="topic-chip-num">05</span> ಸುರಕ್ಷತಾ ಅಂಚು (TSM)</button>
+        <button type="button" class="topic-chip" onclick="jumpToSection('sec-limits')"><span class="topic-chip-num">06</span> ಮಿತಿಗಳು &amp; ತೀರ್ಮಾನ</button>
+      </nav>
+    </header>
+
+    <!-- SECTION 1: NON-STRESS WINDOW -->
+    <section id="sec-window" class="section-block reveal">
+      <div class="section-header">
+        <span class="kicker">01 · ಅಧ್ಯಯನದ ಸಂದರ್ಭ</span>
+        <h2>ಬರಗಾಲದ ಗೊಂದಲವಿಲ್ಲದೆ ಕೇವಲ ತಾಪಮಾನ ಏರಿಕೆಯನ್ನು ಅಳೆಯುವ ಅಪರೂಪದ ಋತುಮಾನದ ಕಿಟಕಿ</h2>
+      </div>
+      <div class="split-grid">
+        <div class="card">
+          <h3>ಹಿಂದಿನ ಅಧ್ಯಯನಗಳಲ್ಲಿ ಏಕೆ ಗೊಂದಲವಿತ್ತು?</h3>
+          <p>
+            ಉಷ್ಣವಲಯದ ಬಹುತೇಕ ಅಧ್ಯಯನಗಳು ತಂಪಾದ ಮಳೆಗಾಲವನ್ನು (Wet) ಸುಡುವ ಬೇಸಿಗೆಯ (Hot–Dry) ಜೊತೆ ಹೋಲಿಸುತ್ತವೆ. ಆದರೆ ಬೇಸಿಗೆಯಲ್ಲಿ ಮಣ್ಣಿನ ತೇವಾಂಶ ಕಡಿಮೆಯಾಗಿ, ಬರಗಾಲದ ಒತ್ತಡ (Drought) ಮತ್ತು ಎಲೆ ಮುದುಡುವಿಕೆ (Senescence) ಸೇರಿಕೊಳ್ಳುತ್ತವೆ — ಇದರಿಂದ ಕೇವಲ ತಾಪಮಾನದಿಂದಾಗುವ ಜೈವಿಕ ಹೊಂದಾಣಿಕೆಯನ್ನು ಪ್ರತ್ಯೇಕಿಸುವುದು ಕಷ್ಟವಾಗುತ್ತಿತ್ತು.
+          </p>
+          <p>
+            ಭದ್ರಾ ಅರಣ್ಯದಲ್ಲಿ <strong>ಮಳೆಗಾಲ (ಜೂನ್–ಆಗಸ್ಟ್)</strong> ಮತ್ತು <strong>ಆರ್ದ್ರೋತ್ತರ ಅವಧಿ (ಅಕ್ಟೋಬರ್–ಡಿಸೆಂಬರ್)</strong> ನಡುವಿನ ಪರಿವರ್ತನೆಯು ಮರಗಳ ಎಲೆಗಳು ಸಂಪೂರ್ಣ ಬಲಿತಿದ್ದು, ನೀರಿನ ಕೊರತೆಯಿಲ್ಲದ “ಪೀಕ್ ಕ್ರಿಯಾತ್ಮಕ ಅವಧಿ”ಯಾಗಿದೆ. ಆದರೂ ಹಗಲಿನ ಗರಿಷ್ಠ ತಾಪಮಾನವು <strong>27.5 °C ನಿಂದ 31.6 °C ಗೆ (+4.1 °C)</strong> ಏರುತ್ತದೆ.
+          </p>
+          <div class="btn-row" role="group" aria-label="ಋತುಮಾನದ ವಿವರ ಆಯ್ಕೆ">
+            <button type="button" class="btn is-active" id="btn-season-wet" onclick="setSeasonFocus('wet')">ಮಳೆಗಾಲ (Wet)</button>
+            <button type="button" class="btn" id="btn-season-post" onclick="setSeasonFocus('post')">ಆರ್ದ್ರೋತ್ತರ (Post-wet)</button>
+            <button type="button" class="btn" id="btn-season-dry" onclick="setSeasonFocus('dry')">ಬೇಸಿಗೆ (Dry)</button>
+          </div>
+          <div class="readout-row" id="season-readout">
+            <div class="readout-box">
+              <span class="readout-label">ಸರಾಸರಿ ಗರಿಷ್ಠ ತಾಪಮಾನ</span>
+              <span class="readout-val" id="season-tmax">27.5 ± 0.2 °C</span>
+            </div>
+            <div class="readout-box">
+              <span class="readout-label">90ನೇ ಶೇಕಡಾ ಮಾನದಂಡ</span>
+              <span class="readout-val is-ochre" id="season-bench">31.0 °C</span>
+            </div>
+            <div class="readout-box">
+              <span class="readout-label">ಮಾದರಿ ಸಂಗ್ರಹ &amp; ಎಲೆಯ ಸ್ಥಿತಿ</span>
+              <span class="readout-val" id="season-state" style="font-size: 0.95rem; font-family: var(--font-body);">ಆಗಸ್ಟ್ 15 – ಸೆಪ್ಟೆಂಬರ್ 30 · ತೇವಾಂಶ ಸಮೃದ್ಧ</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="viz-panel">
+          <div class="viz-header">
+            <h3>ಸಿಂಗನಮನೆ ಹವಾಮಾನ ಕೇಂದ್ರದ ಋತುಮಾನದ ತಾಪಮಾನ ಶ್ರೇಣಿ</h3>
+            <span class="mono-code muted">2.5 km ದೂರ · 2025–2026</span>
+          </div>
+          <div class="viz-container" id="climate-viz-box">
+            <svg id="climate-svg" viewBox="0 0 560 300" role="img" aria-label="ಮಳೆಗಾಲ, ಆರ್ದ್ರೋತ್ತರ ಮತ್ತು ಬೇಸಿಗೆ ಅವಧಿಗಳ ಗರಿಷ್ಠ ತಾಪಮಾನ ಹೋಲಿಕೆ ನಕ್ಷೆ">
+              <!-- Gridlines -->
+              <line x1="65" y1="245" x2="530" y2="245" stroke="var(--outline-variant)" stroke-width="1" />
+              <line x1="65" y1="195" x2="530" y2="195" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="65" y1="145" x2="530" y2="145" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="65" y1="95" x2="530" y2="95" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="65" y1="45" x2="530" y2="45" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />
+
+              <!-- Y-axis labels (20C to 40C: 245 - (T-20)*10) -->
+              <text x="55" y="249" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">20°C</text>
+              <text x="55" y="199" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">25°C</text>
+              <text x="55" y="149" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">30°C</text>
+              <text x="55" y="99" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">35°C</text>
+              <text x="55" y="49" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">40°C</text>
+
+              <!-- Bars: Wet (27.5C -> y=170, h=75), Post-wet (31.6C -> y=129, h=116), Dry (35.8C -> y=87, h=158) -->
+              <g id="bar-group-wet">
+                <rect id="bar-wet" x="115" y="170" width="84" height="75" rx="6" fill="var(--data-1)" opacity="1" />
+                <!-- 90th percentile marker 31.0C -> y=135 -->
+                <line x1="105" y1="135" x2="209" y2="135" stroke="var(--on-surface)" stroke-width="2" stroke-dasharray="4 3" />
+                <text x="157" y="128" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">P90: 31.0°C</text>
+                <text x="157" y="194" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--on-primary)">27.5°C</text>
+                <text x="157" y="268" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">ಮಳೆಗಾಲ</text>
+                <text x="157" y="285" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">Jun–Aug</text>
+              </g>
+
+              <g id="bar-group-post">
+                <rect id="bar-post" x="258" y="129" width="84" height="116" rx="6" fill="var(--data-2)" opacity="0.88" />
+                <!-- 90th percentile marker 34.0C -> y=105 -->
+                <line x1="248" y1="105" x2="352" y2="105" stroke="var(--on-surface)" stroke-width="2" stroke-dasharray="4 3" />
+                <text x="300" y="98" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">P90: 34.0°C</text>
+                <text x="300" y="154" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--on-primary)">31.6°C</text>
+                <text x="300" y="268" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">ಆರ್ದ್ರೋತ್ತರ</text>
+                <text x="300" y="285" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">Oct–Dec</text>
+              </g>
+
+              <g id="bar-group-dry">
+                <rect id="bar-dry" x="401" y="87" width="84" height="158" rx="6" fill="var(--data-context)" opacity="0.65" />
+                <text x="443" y="112" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--on-surface)">35.8°C</text>
+                <text x="443" y="268" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface-variant)">ಬೇಸಿಗೆ (ಹೊರತು)</text>
+                <text x="443" y="285" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">Mar–May</text>
+              </g>
+
+              <!-- Warming arrow between Wet and Post-wet -->
+              <path d="M 205 168 L 250 132" stroke="var(--tertiary)" stroke-width="2" fill="none" />
+              <text x="226" y="144" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--tertiary)">+4.1°C</text>
+            </svg>
+          </div>
+          <p class="viz-caption" id="climate-viz-note">
+            ಗಮನಿಸಿ: ಮಳೆಗಾಲದಿಂದ ಆರ್ದ್ರೋತ್ತರ ಅವಧಿಗೆ ಸರಾಸರಿ ಗರಿಷ್ಠ ತಾಪಮಾನ +4.1 °C ಮತ್ತು ಸುರಕ್ಷತಾ ಮಾನದಂಡ (P90) +3.0 °C ಏರಿದೆ; ಈ ಅವಧಿಯಲ್ಲಿ ಬರಗಾಲದ ಒತ್ತಡವಿರಲಿಲ್ಲ.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE LOGISTIC CURVE EXPLORER -->
+    <section id="sec-curve" class="section-block reveal">
+      <div class="section-header">
+        <span class="kicker">02 · ಶರೀರಕ್ರಿಯಾಶಾಸ್ತ್ರದ ಮಾಪನ</span>
+        <h2>ಎಲೆಯ ಡಿಸ್ಕ್ ಪರೀಕ್ಷೆಯಿಂದ <span class="mono-code">T5</span>, <span class="mono-code">T50</span> ಮತ್ತು <span class="mono-code">DW</span> ಹೇಗೆ ಪಡೆಯಲಾಗುತ್ತದೆ?</h2>
+        <p>
+          ಬೆಳಿಗ್ಗೆ 9 ಗಂಟೆಯೊಳಗೆ 4–5 ಮೀ ಎತ್ತರದಿಂದ ಸೂರ್ಯನ ಬೆಳಕಿಗೆ ತೆರೆದುಕೊಂಡ ಎಲೆಗಳನ್ನು ಸಂಗ್ರಹಿಸಿ, ನೀರಿನೊಳಗೆ 20 mm ವೃತ್ತಾಕಾರದ ಡಿಸ್ಕ್‌ಗಳನ್ನು ಕತ್ತರಿಸಿ 9 ತಾಪಮಾನಗಳಲ್ಲಿ (35–60 °C + 25 °C ನಿಯಂತ್ರಣ) ಬಿಸಿ ಮಾಡಲಾಯಿತು. 24 ಗಂಟೆಗಳ ನಂತರ MultispeQ v2.0 ಮೂಲಕ <span class="mono-code">Fv/Fm</span> (PSII ದ್ಯುತಿ-ಕ್ವಾಂಟಮ್ ದಕ್ಷತೆ) ಅಳೆದು 3-ಪ್ಯಾರಾಮೀಟರ್ ಲಾಜಿಸ್ಟಿಕ್ ವಕ್ರರೇಖೆ ಎಳೆಯಲಾಯಿತು.
+        </p>
+      </div>
+
+      <div class="split-grid is-reverse">
+        <div class="viz-panel">
+          <div class="viz-header">
+            <h3>ಸಂವಾದಾತ್ಮಕ <span class="mono-code">Fv/Fm</span> – ತಾಪಮಾನ ವಕ್ರರೇಖೆ ಸಿಮ್ಯುಲೇಟರ್</h3>
+            <span class="mono-code muted">ಸಮೀಕರಣ (1) ಮಾದರಿ</span>
+          </div>
+          <div class="viz-container" id="curve-viz-box">
+            <svg id="curve-svg" viewBox="0 0 600 320" role="img" aria-label="ತಾಪಮಾನಕ್ಕೆ ಅನುಗುಣವಾಗಿ Fv/Fm ಕುಸಿತದ ಲಾಜಿಸ್ಟಿಕ್ ವಕ್ರರೇಖೆ">
+              <!-- Gridlines -->
+              <line x1="60" y1="260" x2="570" y2="260" stroke="var(--on-surface)" stroke-width="1.2" />
+              <line x1="60" y1="210" x2="570" y2="210" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="60" y1="160" x2="570" y2="160" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="60" y1="110" x2="570" y2="110" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="60" y1="60" x2="570" y2="60" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />
+
+              <!-- Y axis ticks (0.00 to 0.80) -->
+              <text x="52" y="264" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">0.00</text>
+              <text x="52" y="214" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">0.20</text>
+              <text x="52" y="164" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">0.40</text>
+              <text x="52" y="114" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">0.60</text>
+              <text x="52" y="64" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">0.80</text>
+              <text x="16" y="160" text-anchor="middle" transform="rotate(-90 16 160)" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">Fv/Fm</text>
+
+              <!-- X axis ticks (25C to 62C: x = 60 + (T - 24) * 13.4) -->
+              <g id="curve-xaxis"></g>
+
+              <!-- Benchmarks 31C (Wet) and 34C (Post-wet) -->
+              <line x1="153.8" y1="45" x2="153.8" y2="260" stroke="var(--data-4)" stroke-width="1.4" stroke-dasharray="4 4" />
+              <text x="153.8" y="38" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--data-4)">Wet P90 (31°)</text>
+              <line x1="194" y1="45" x2="194" y2="260" stroke="var(--data-2)" stroke-width="1.4" stroke-dasharray="4 4" />
+              <text x="206" y="38" text-anchor="start" font-family="var(--font-label)" font-size="10" fill="var(--data-2)">Post-wet P90 (34°)</text>
+
+              <!-- DW shaded band between T5 and T95 -->
+              <rect id="curve-dw-band" x="250" y="60" width="120" height="200" fill="var(--tertiary-container)" opacity="0.32" />
+
+              <!-- Baseline Wet comparison curve (context) -->
+              <path id="curve-baseline-path" d="" fill="none" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="5 4" />
+
+              <!-- Active Curve -->
+              <path id="curve-active-path" d="" fill="none" stroke="var(--data-1)" stroke-width="3.2" stroke-linecap="round" />
+
+              <!-- Threshold dots & vertical drop lines -->
+              <line id="line-t5" x1="250" y1="70" x2="250" y2="260" stroke="var(--data-1)" stroke-width="1.5" stroke-dasharray="2 2" />
+              <circle id="dot-t5" cx="250" cy="70" r="5.5" fill="var(--data-1)" />
+              <text id="lbl-t5" x="250" y="56" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-1)">T5</text>
+
+              <line id="line-t50" x1="310" y1="160" x2="310" y2="260" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="2 2" />
+              <circle id="dot-t50" cx="310" cy="160" r="5.5" fill="var(--data-2)" />
+              <text id="lbl-t50" x="310" y="148" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-2)">T50</text>
+
+              <circle id="dot-t95" cx="370" cy="250" r="5" fill="var(--data-3)" />
+              <text id="lbl-t95" x="378" y="246" text-anchor="start" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-3)">T95</text>
+
+              <!-- Assay treatment sample points -->
+              <g id="curve-sample-dots"></g>
+            </svg>
+          </div>
+          <p class="viz-caption">
+            ಬೂದು ಚುಕ್ಕೆ ರೇಖೆಯು ಮಳೆಗಾಲದ ಮೂಲ ಮಾದರಿಯನ್ನು (<span class="mono-code">T5 = 40.0°C, DW = 10.0°C</span>) ತೋರಿಸುತ್ತದೆ. ಹಳದಿ-ಕಂದು ಬಣ್ಣದ ನೆರಳು <span class="mono-code">DW (T95 − T5)</span> ಅಗಲವನ್ನು ಸೂಚಿಸುತ್ತದೆ.
+          </p>
+        </div>
+
+        <div class="card is-interactive">
+          <h3>ನಿಯತಾಂಕಗಳನ್ನು ಬದಲಿಸಿ ಪ್ರಯೋಗಿಸಿ</h3>
+          <div class="btn-row" role="group" aria-label="ಮಾದರಿ ತಂತ್ರಗಳ ಆಯ್ಕೆ">
+            <button type="button" class="btn is-active" id="preset-wet" onclick="applyCurvePreset('wet')">ಮಳೆಗಾಲದ ಮೂಲ</button>
+            <button type="button" class="btn" id="preset-post" onclick="applyCurvePreset('post')">ಆರ್ದ್ರೋತ್ತರ (+1.3° T5, +0.9° T50)</button>
+            <button type="button" class="btn" id="preset-prevent" onclick="applyCurvePreset('prevent')">ತಡೆಗಟ್ಟುವ ತಂತ್ರ (ಕಿರಿದಾದ DW)</button>
+            <button type="button" class="btn" id="preset-repair" onclick="applyCurvePreset('repair')">ದುರಸ್ತಿ/ಸಹನೆ ತಂತ್ರ (ಅಗಲ DW)</button>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="slider-t5">ಹಾನಿ ಆರಂಭಿಕ ಬಿಂದು (<span class="mono-code">T5</span>, °C)</label>
+              <span class="mono-code muted">32° – 46°</span>
+            </div>
+            <div class="input-pair">
+              <input type="range" id="slider-t5" min="32" max="46" step="0.1" value="40.0" oninput="syncT5FromSlider(this.value)">
+              <input type="number" id="num-t5" class="num-input" min="32" max="46" step="0.1" value="40.0" aria-label="T5 ಮೌಲ್ಯ" oninput="syncT5FromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="slider-dw">ಕುಸಿತದ ಅಗಲ (<span class="mono-code">DW = T95 − T5</span>, °C)</label>
+              <span class="mono-code muted">6° – 24°</span>
+            </div>
+            <div class="input-pair">
+              <input type="range" id="slider-dw" min="6" max="24" step="0.2" value="10.0" oninput="syncDWFromSlider(this.value)">
+              <input type="number" id="num-dw" class="num-input" min="6" max="24" step="0.2" value="10.0" aria-label="DW ಮೌಲ್ಯ" oninput="syncDWFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="readout-row">
+            <div class="readout-box">
+              <span class="readout-label">T5 (5% ಹಾನಿ)</span>
+              <span class="readout-val" id="out-t5">40.0 °C</span>
+            </div>
+            <div class="readout-box">
+              <span class="readout-label">T50 (50% ಹಾನಿ)</span>
+              <span class="readout-val is-ochre" id="out-t50">44.7 °C</span>
+            </div>
+            <div class="readout-box">
+              <span class="readout-label">T95 (95% ಹಾನಿ)</span>
+              <span class="readout-val" id="out-t95">50.0 °C</span>
+            </div>
+          </div>
+
+          <p class="species-note" id="curve-strategy-note">
+            <strong>ವಿವರಣೆ:</strong> ಹೆಚ್ಚಿನ <span class="mono-code">T5</span> ಮತ್ತು ಕಿರಿದಾದ <span class="mono-code">DW</span> ಎಂದರೆ ಮರವು ಆರಂಭಿಕ ಹಾನಿಯನ್ನು ತಡೆಯುತ್ತದೆ, ಆದರೆ ಮಿತಿ ದಾಟಿದ ತಕ್ಷಣ PSII ವೇಗವಾಗಿ ಕುಸಿಯುತ್ತದೆ. ಅಗಲವಾದ <span class="mono-code">DW</span> ಎಂದರೆ ಹಾನಿ ಬೇಗ ಶುರುವಾದರೂ ನಿಧಾನವಾಗಿ ಸಹಿಸಿಕೊಳ್ಳುವ/ದುರಸ್ತಿ ಮಾಡುವ ಸಾಮರ್ಥ್ಯವಿದೆ.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: HYPOTHESIS TEST & 27 SPECIES EXPLORER -->
+    <section id="sec-species" class="section-block reveal">
+      <div class="section-header">
+        <span class="kicker">03 · ಪ್ರಮುಖ ಸಂಶೋಧನಾ ಫಲಿತಾಂಶ</span>
+        <h2>ಎಲೆ ಉದುರಿಸುವ vs ನಿತ್ಯಹರಿದ್ವರ್ಣ: ಎಲೆಯ ಸ್ವಭಾವವು ಉಷ್ಣ ಹೊಂದಾಣಿಕೆಯನ್ನು ನಿರ್ಧರಿಸುವುದಿಲ್ಲ</h2>
+        <p>
+          ನಿತ್ಯಹರಿದ್ವರ್ಣ ಮರಗಳು ವರ್ಷಪೂರ್ತಿ ಎಲೆಗಳನ್ನು ಉಳಿಸಿಕೊಳ್ಳುವುದರಿಂದ ಅವು ತಾಪಮಾನಕ್ಕೆ ಅನುಗುಣವಾಗಿ PSII ಸ್ಥಿರತೆಯನ್ನು ಹೆಚ್ಚು ನಿಯಂತ್ರಿಸುತ್ತವೆ, ಮತ್ತು ಎಲೆ ಉದುರಿಸುವ ಮರಗಳು ಬಿಸಿಲನ್ನು ತಪ್ಪಿಸಿಕೊಳ್ಳುವುದರಿಂದ (Leaf-shedding avoidance) ಕಡಿಮೆ ಹೊಂದಾಣಿಕೆ ತೋರುತ್ತವೆ ಎಂದು ನಿರೀಕ್ಷಿಸಲಾಗಿತ್ತು. ಆದರೆ ಅಂಕಿಅಂಶಗಳು ಇದನ್ನು ತಳ್ಳಿಹಾಕಿವೆ.
+        </p>
+      </div>
+
+      <!-- Interactive Statistical Evidence Switcher -->
+      <div class="viz-panel">
+        <div class="viz-header">
+          <h3>ಮಿಶ್ರ-ಪರಿಣಾಮ ಮಾದರಿಗಳ (Linear Mixed-Effects) ಅಂಕಿಅಂಶ ಫಲಿತಾಂಶ</h3>
+          <div class="btn-row" role="group" aria-label="PSII ನಿಯತಾಂಕ ಆಯ್ಕೆ">
+            <button type="button" class="btn is-active" id="stat-btn-t5" onclick="showStatMetric('t5')">T5 (ಹಾನಿ ಆರಂಭ)</button>
+            <button type="button" class="btn" id="stat-btn-t50" onclick="showStatMetric('t50')">T50 (ಮಧ್ಯಬಿಂದು)</button>
+            <button type="button" class="btn" id="stat-btn-dw" onclick="showStatMetric('dw')">DW (ಕುಸಿತದ ಅಗಲ)</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ಮಾದರಿ ಅಂಶ (Model Factor)</th>
+                <th>ಅರ್ಥ / ಪಾತ್ರ</th>
+                <th class="num-col">ಪರಿಣಾಮ / <span class="mono-code">F</span> ಮೌಲ್ಯ</th>
+                <th class="num-col"><span class="mono-code">p</span>-ಮೌಲ್ಯ</th>
+                <th>ತೀರ್ಮಾನ</th>
+              </tr>
+            </thead>
+            <tbody id="stat-table-body">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+        <p class="viz-caption" id="stat-summary-note">
+          <strong>ಸಾರಾಂಶ:</strong> <span class="mono-code">T5</span> (+1.3 °C) ಮತ್ತು <span class="mono-code">DW</span> ಗಳಲ್ಲಿ ಪ್ರಭೇದಗಳ ನಡುವೆ ಬಲವಾದ ಋತುಮಾನದ ವ್ಯತ್ಯಾಸ ಕಂಡುಬಂತು (ಪ್ರಭೇದ × ಋತುಮಾನ <span class="mono-code">p &lt; 0.0002</span>) ಹಾಗೂ ಅನುಕ್ರಮ ಹಂತವೂ (Successional status) ಪರಿಣಾಮ ಬೀರಿತು. ಆದರೆ ಎಲೆ ಸ್ವಭಾವ (Habit × Season) ಯಾವ ನಿಯತಾಂಕದಲ್ಲೂ ಮಹತ್ವ ಪಡೆಯಲಿಲ್ಲ.
+        </p>
+      </div>
+
+      <!-- 27 Species Interactive Directory -->
+      <div class="species-controls">
+        <div>
+          <h3>ಅಧ್ಯಯನದಲ್ಲಿ ಭಾಗವಹಿಸಿದ ಎಲ್ಲಾ 27 ಮರಗಳ ಪ್ರಭೇದಗಳು</h3>
+          <p class="muted" style="font-size: 0.92rem;">ಚಿತ್ರ 2ರಲ್ಲಿರುವ ಕ್ರಮದಂತೆ ಎಲೆ ಸ್ವಭಾವದ ಆಧಾರದ ಮೇಲೆ ವರ್ಗೀಕರಿಸಲಾಗಿದೆ (14 ಎಲೆ ಉದುರಿಸುವ, 13 ನಿತ್ಯಹರಿದ್ವರ್ಣ).</p>
+        </div>
+        <div class="btn-row" role="group" aria-label="ಪ್ರಭೇದಗಳ ಶೋಧಕ">
+          <button type="button" class="btn is-active" id="filter-all" onclick="filterSpecies('all')">ಎಲ್ಲಾ (27)</button>
+          <button type="button" class="btn" id="filter-deciduous" onclick="filterSpecies('deciduous')">ಎಲೆ ಉದುರಿಸುವ (14)</button>
+          <button type="button" class="btn" id="filter-evergreen" onclick="filterSpecies('evergreen')">ನಿತ್ಯಹರಿದ್ವರ್ಣ (13)</button>
+          <button type="button" class="btn is-ochre" id="filter-highlight" onclick="filterSpecies('highlight')">ವಿಶೇಷ ನಮೂದುಗಳು</button>
+        </div>
+      </div>
+
+      <div class="species-grid" id="species-grid">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- SECTION 4: COORDINATED SHIFTS & T5-DW RELATIONSHIP -->
+    <section id="sec-tradeoff" class="section-block reveal">
+      <div class="section-header">
+        <span class="kicker">04 · ಪರಸ್ಪರ ಸಂಬಂಧಗಳು</span>
+        <h2>ಹಾನಿ ಆರಂಭ (<span class="mono-code">T5</span>) ಮತ್ತು ಮಧ್ಯಬಿಂದು (<span class="mono-code">T50</span>) ಒಟ್ಟಿಗೆ ಬದಲಾಗುತ್ತವೆ; ಆದರೆ <span class="mono-code">T5–DW</span> ನಕಾರಾತ್ಮಕವಾಗಿದೆ</h2>
+      </div>
+
+      <div class="split-grid">
+        <!-- Fig 4 Concept -->
+        <div class="card is-interactive">
+          <span class="kicker">ಸಮನ್ವಯಿತ ಬದಲಾವಣೆ (ಚಿತ್ರ 4)</span>
+          <h3><span class="mono-code">ΔT5</span> ಮತ್ತು <span class="mono-code">ΔT50</span> ನಡುವೆ ಬಲವಾದ ಧನಾತ್ಮಕ ಸಂಬಂಧ</h3>
+          <div class="readout-row">
+            <div class="readout-box">
+              <span class="readout-label">ಪಿಯರ್ಸನ್ ಸಂಬಂಧ (r)</span>
+              <span class="readout-val">0.708</span>
+            </div>
+            <div class="readout-box">
+              <span class="readout-label">ಒಂದೇ ದಿಕ್ಕಿನ ಪ್ರಭೇದಗಳು</span>
+              <span class="readout-val is-ochre">19 / 27</span>
+            </div>
+          </div>
+          <svg viewBox="0 0 420 230" role="img" aria-label="ΔT5 ಮತ್ತು ΔT50 ನಡುವಿನ ಧನಾತ್ಮಕ ಸಹಸಂಬಂಧದ ರೇಖಾಚಿತ್ರ">
+            <!-- Axes at 0,0 (center x=210, y=120) -->
+            <rect x="40" y="20" width="340" height="190" fill="var(--background)" rx="8" />
+            <line x1="40" y1="115" x2="380" y2="115" stroke="var(--outline)" stroke-width="1" stroke-dasharray="4 3" />
+            <line x1="210" y1="20" x2="210" y2="210" stroke="var(--outline)" stroke-width="1" stroke-dasharray="4 3" />
+            <!-- Positive trend band -->
+            <line x1="75" y1="190" x2="345" y2="40" stroke="var(--data-1)" stroke-width="2.5" />
+            <!-- Quadrant highlights -->
+            <rect x="210" y="20" width="170" height="95" fill="var(--primary-container)" opacity="0.35" />
+            <rect x="40" y="115" width="170" height="95" fill="var(--tertiary-container)" opacity="0.28" />
+            <text x="295" y="42" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="700" fill="var(--on-primary-container)">ಎರಡೂ ಹೆಚ್ಚಳ (+ΔT5, +ΔT50)</text>
+            <text x="125" y="196" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="700" fill="var(--on-tertiary-container)">ಎರಡೂ ಇಳಿಕೆ (−ΔT5, −ΔT50)</text>
+            <text x="372" y="109" text-anchor="end" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">ΔT5 (°C) →</text>
+            <text x="216" y="34" text-anchor="start" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">↑ ΔT50 (°C)</text>
+            <text x="345" y="64" text-anchor="end" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-1)">R² = 0.501 · p = 3.65×10⁻⁵</text>
+          </svg>
+          <p class="species-note">
+            ಸತತ ಮೌಲ್ಯಗಳಲ್ಲಿ <span class="mono-code">ΔT5</span> ಮತ್ತು <span class="mono-code">ΔT50</span> ಒಟ್ಟಿಗೆ ಏರಿಳಿತವಾಗುತ್ತವೆ (<span class="mono-code">95% CI: 0.448–0.857</span>). ಆದರೆ ಕೇವಲ ಧನಾತ್ಮಕ/ಋಣಾತ್ಮಕ ದಿಕ್ಕಿನ ವರ್ಗೀಕರಣದ ಫಿಶರ್ ಪರೀಕ್ಷೆಯಲ್ಲಿ (<span class="mono-code">OR = 3.54, p = 0.183</span>) ಸಂಖ್ಯಾಶಾಸ್ತ್ರೀಯ ಮಹತ್ವ ಕಂಡುಬಂದಿಲ್ಲ.
+          </p>
+        </div>
+
+        <!-- Fig 5 Interactive T5 vs DW -->
+        <div class="viz-panel">
+          <div class="viz-header">
+            <h3><span class="mono-code">T5</span> ಮತ್ತು <span class="mono-code">DW</span> ನಡುವಿನ ನಕಾರಾತ್ಮಕ ಇಳಿಜಾರು (ಚಿತ್ರ 5)</h3>
+            <div class="btn-row" role="group" aria-label="T5-DW ಋತುಮಾನದ ಆಯ್ಕೆ">
+              <button type="button" class="btn is-active" id="dw-btn-both" onclick="setDwMode('both')">ಎರಡೂ ಋತುಗಳು</button>
+              <button type="button" class="btn" id="dw-btn-wet" onclick="setDwMode('wet')">ಮಳೆಗಾಲ</button>
+              <button type="button" class="btn" id="dw-btn-post" onclick="setDwMode('post')">ಆರ್ದ್ರೋತ್ತರ</button>
+            </div>
+          </div>
+          <div class="viz-container" id="t5dw-viz-box">
+            <svg id="t5dw-svg" viewBox="0 0 500 265" role="img" aria-label="T5 ಮತ್ತು ಕುಸಿತದ ಅಗಲ DW ನಡುವಿನ ನಕಾರಾತ್ಮಕ ರೇಖೀಯ ಸಂಬಂಧ">
+              <rect x="60" y="20" width="410" height="205" fill="var(--background)" rx="6" />
+              <line x1="60" y1="225" x2="470" y2="225" stroke="var(--on-surface)" stroke-width="1.2" />
+              <line x1="60" y1="175" x2="470" y2="175" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="60" y1="125" x2="470" y2="125" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="60" y1="75" x2="470" y2="75" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />
+
+              <!-- Y axis ticks: 32 to 50 -->
+              <text x="52" y="229" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">32°</text>
+              <text x="52" y="179" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">38°</text>
+              <text x="52" y="129" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">44°</text>
+              <text x="52" y="79" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">50°</text>
+              <text x="20" y="125" text-anchor="middle" transform="rotate(-90 20 125)" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">T5 (°C)</text>
+
+              <!-- X axis ticks: DW 5 to 25 -->
+              <text x="85" y="242" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">5°</text>
+              <text x="180" y="242" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">10°</text>
+              <text x="275" y="242" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">15°</text>
+              <text x="370" y="242" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">20°</text>
+              <text x="455" y="242" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">25°</text>
+              <text x="265" y="259" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">ಕುಸಿತದ ಅಗಲ DW = T95 − T5 (°C)</text>
+
+              <!-- SMA Slope lines -->
+              <line id="sma-wet" x1="100" y1="78" x2="430" y2="205" stroke="var(--data-4)" stroke-width="3" />
+              <line id="sma-post" x1="100" y1="68" x2="430" y2="188" stroke="var(--data-3)" stroke-width="3" />
+
+              <text id="lbl-sma-wet" x="430" y="218" text-anchor="end" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-4)">Wet SMA = −0.704 (R²=0.511)</text>
+              <text id="lbl-sma-post" x="430" y="176" text-anchor="end" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-3)">Post-wet SMA = −0.655 (R²=0.614)</text>
+            </svg>
+          </div>
+          <p class="viz-caption" id="dw-mode-note">
+            ಹೆಚ್ಚಿನ <span class="mono-code">T5</span> ಇರುವ ಪ್ರಭೇದಗಳು ಕಿರಿದಾದ <span class="mono-code">DW</span> ಹೊಂದಿದ್ದವು. ಎರಡೂ ಋತುಗಳಲ್ಲಿ ಇಳಿಜಾರು ಬದಲಾಗಲಿಲ್ಲ (ಬೂಟ್‌ಸ್ಟ್ರ್ಯಾಪ್ ವ್ಯತ್ಯಾಸ = <span class="mono-code">0.049, 95% CI: −0.143 to 0.258</span>) ಹಾಗೂ ಎಲೆ ಸ್ವಭಾವದ ಪ್ರತ್ಯೇಕ ಗುಂಪುಗಳಲ್ಲೂ ಇದೇ ಪ್ರವೃತ್ತಿ (<span class="mono-code">R² = 0.498–0.702</span>) ಕಂಡುಬಂತು. <strong>ಎಚ್ಚರಿಕೆ:</strong> <span class="mono-code">DW = T95 − T5</span> ಆಗಿರುವುದರಿಂದ ಇದರಲ್ಲಿ ಗಣಿತೀಯ ಅವಲಂಬನೆ ಇದೆ.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: THERMAL SAFETY MARGINS -->
+    <section id="sec-margins" class="section-block reveal">
+      <div class="section-header">
+        <span class="kicker">05 · ಉಷ್ಣ ಅಪಾಯದ ಮೌಲ್ಯಮಾಪನ</span>
+        <h2><span class="mono-code">T50</span> ಸುರಕ್ಷಿತವಾಗಿ ಕಂಡರೂ, <span class="mono-code">T5</span> ಅಂಚಿನಲ್ಲಿರುವ ಅತ್ತಿ/ಆಲ ಜಾತಿಯ ಮರಗಳನ್ನು ಪತ್ತೆಹಚ್ಚುತ್ತದೆ</h2>
+        <p>
+          ಉಷ್ಣ ಸುರಕ್ಷತಾ ಅಂಚು (<span class="mono-code">TSM = ಮಿತಿ − ಗಾಳಿಯ 90ನೇ ಶೇಕಡಾ ಗರಿಷ್ಠ ತಾಪಮಾನ</span>) ಲೆಕ್ಕ ಹಾಕಿದಾಗ, <span class="mono-code">T50</span> ಆಧರಿಸಿದ ಅಂಚು ಎಲ್ಲಾ ಮರಗಳಲ್ಲೂ ದೊಡ್ಡದಾಗಿದೆ (ಮಳೆಗಾಲದಲ್ಲಿ 11.24–20.38 °C; ಆರ್ದ್ರೋತ್ತರದಲ್ಲಿ 9.01–17.18 °C). ಆದರೆ ಆರಂಭಿಕ ಹಾನಿಯ <span class="mono-code">TSM5</span> ನೋಡಿದಾಗ ಅಪಾಯದ ಸನಿಹದಲ್ಲಿರುವ ಪ್ರಭೇದಗಳು ಸ್ಪಷ್ಟವಾಗುತ್ತವೆ.
+        </p>
+      </div>
+
+      <div class="split-grid">
+        <div class="card is-interactive">
+          <h3>ಸುರಕ್ಷತಾ ಅಂಚು ಮತ್ತು ಎಲೆಯ ನಿಜವಾದ ತಾಪಮಾನ ಪರೀಕ್ಷಕ</h3>
+          <div class="btn-row" role="group" aria-label="ಸುರಕ್ಷತಾ ಅಂಚು ಮೆಟ್ರಿಕ್">
+            <button type="button" class="btn is-active" id="tsm-btn-t5" onclick="setTsmMode('t5')">TSM5 (ಆರಂಭಿಕ ಹಾನಿ)</button>
+            <button type="button" class="btn" id="tsm-btn-t50" onclick="setTsmMode('t50')">TSM50 (50% ಹಾನಿ)</button>
+          </div>
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="slider-leaf-offset">ಬಿಸಿಲಿನಲ್ಲಿ ಎಲೆ − ಗಾಳಿ ತಾಪಮಾನ ವ್ಯತ್ಯಾಸ (<span class="mono-code">ΔT leaf-air</span>)</label>
+              <span class="mono-code is-ochre" id="leaf-offset-val">+0.0 °C</span>
+            </div>
+            <input type="range" id="slider-leaf-offset" min="0" max="6" step="0.5" value="0" oninput="updateLeafOffset(this.value)">
+            <p class="species-note">
+              ಅಧ್ಯಯನದ ಮಿತಿಯಂತೆ, ಎಲೆಗಳ ತಾಪಮಾನವನ್ನು ನೇರವಾಗಿ ಅಳೆದಿಲ್ಲ — ಬಿಸಿಲು ಮತ್ತು ಕಡಿಮೆ ಗಾಳಿಯಲ್ಲಿ ಎಲೆಯ ತಾಪಮಾನವು ಗಾಳಿಯ ತಾಪಮಾನಕ್ಕಿಂತ ಕೆಲವು ಡಿಗ್ರಿ ಹೆಚ್ಚಾಗಬಹುದು. ಸ್ಲೈಡರ್ ಜರುಗಿಸಿ ಪರಿಣಾಮ ನೋಡಿ.
+            </p>
+          </div>
+          <div class="readout-row">
+            <div class="readout-box">
+              <span class="readout-label">ಅರಳಿ (<span class="sci-name">F. religiosa</span>) ಆರ್ದ್ರೋತ್ತರ</span>
+              <span class="readout-val is-danger" id="tsm-religiosa">−2.14 °C</span>
+            </div>
+            <div class="readout-box">
+              <span class="readout-label">ಕಿರುಗೋಳಿ (<span class="sci-name">F. microcarpa</span>) ಆರ್ದ್ರೋತ್ತರ</span>
+              <span class="readout-val is-ochre" id="tsm-microcarpa">+0.66 °C</span>
+            </div>
+            <div class="readout-box">
+              <span class="readout-label">ಕವಲು (<span class="sci-name">Careya arborea</span>) ಆರ್ದ್ರೋತ್ತರ</span>
+              <span class="readout-val" id="tsm-careya">+7.03 °C</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="viz-panel">
+          <div class="viz-header">
+            <h3 id="tsm-chart-title">ವರದಿಯಾದ ಪ್ರಮುಖ ಪ್ರಭೇದಗಳ <span class="mono-code">TSM5</span> ಅಂಚುಗಳು</h3>
+            <span class="mono-code muted" id="tsm-bench-badge">ಮಾನದಂಡ: 31.0°C (Wet) · 34.0°C (Post-wet)</span>
+          </div>
+          <div class="viz-container" id="tsm-viz-box">
+            <svg id="tsm-svg" viewBox="0 0 560 280" role="img" aria-label="ಪ್ರಮುಖ ಮರ ಪ್ರಭೇದಗಳ ಉಷ್ಣ ಸುರಕ್ಷತಾ ಅಂಚುಗಳ ಪಟ್ಟಿ ನಕ್ಷೆ">
+              <!-- Populated dynamically by JS -->
+            </svg>
+          </div>
+          <p class="viz-caption" id="tsm-viz-caption">
+            <span class="sci-name">Ficus microcarpa</span> (+0.66 °C) ಮತ್ತು <span class="sci-name">F. religiosa</span> (−2.14 °C) ಆರ್ದ್ರೋತ್ತರ ಅವಧಿಯಲ್ಲಿ ಶೂನ್ಯಕ್ಕೆ ತೀರಾ ಹತ್ತಿರವಿದ್ದವು (ಎರಡರ 95% CI ಶೂನ್ಯವನ್ನು ಒಳಗೊಂಡಿತ್ತು). <span class="sci-name">F. benghalensis</span> ಮಳೆಗಾಲದಲ್ಲಿ ಕೇವಲ +0.93 °C ಅಂಚು ಹೊಂದಿತ್ತು.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: CONCLUSIONS & LIMITATIONS -->
+    <section id="sec-limits" class="section-block reveal">
+      <div class="section-header">
+        <span class="kicker">06 · ಮುನ್ನೋಟ ಮತ್ತು ಮಿತಿಗಳು</span>
+        <h2>ಮುಂದಿನ ಹವಾಮಾನ ಬದಲಾವಣೆಯನ್ನು ಊಹಿಸಲು ಎಲೆ-ಸ್ವಭಾವಕ್ಕಿಂತ ಪ್ರಭೇದ-ಆಧಾರಿತ ದೃಷ್ಟಿಕೋನ ಅಗತ್ಯ</h2>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <span class="kicker">ಮುಖ್ಯ ತೀರ್ಮಾನ 01</span>
+          <h3>ಭಾಗಶಃ ಹೊಂದಾಣಿಕೆ ಸಾಕಾಗದು</h3>
+          <p>
+            4.1 °C ಋತುಮಾನದ ತಾಪಮಾನ ಏರಿಕೆಗೆ ಪ್ರತಿಯಾಗಿ PSII ಹಾನಿ ಆರಂಭ (+1.3 °C) ಮತ್ತು ಮಧ್ಯಬಿಂದು (+0.9 °C) ಮಾತ್ರ ಹೆಚ್ಚಾಗಿದ್ದು, ಜೀವರಾಸಾಯನಿಕ ಮಿತಿಗಳಿಂದಾಗಿ ತಾಪಮಾನ ಏರಿಕೆಯನ್ನು ಪೂರ್ಣವಾಗಿ ತಡೆಯಲು ಸಾಧ್ಯವಾಗುವುದಿಲ್ಲ.
+          </p>
+        </article>
+        <article class="card">
+          <span class="kicker">ಮುಖ್ಯ ತೀರ್ಮಾನ 02</span>
+          <h3>ಎಲೆ-ಸ್ವಭಾವದ ವರ್ಗೀಕರಣ ಸಾಲದು</h3>
+          <p>
+            <span class="sci-name">Ficus religiosa</span> ಅನ್ನು ನಿತ್ಯಹರಿದ್ವರ್ಣವೆಂದು ಮರು-ವರ್ಗೀಕರಿಸಿ ಪರೀಕ್ಷಿಸಿದಾಗಲೂ (S7) ಫಲಿತಾಂಶ ಬದಲಾಗಲಿಲ್ಲ. ಸೂಕ್ಷ್ಮ ಫೀನಾಲಜಿ (ಎಲೆ ಉಳಿಕೆ ಅವಧಿ, ಹೊಸ ಚಿಗುರು ಸಮಯ) ಮತ್ತು ಎಲೆಯ ಆರ್ಥಿಕ ಗುಣಗಳ (SLA, ಸಾರಜನಕ) ಅಧ್ಯಯನ ಅಗತ್ಯ.
+          </p>
+        </article>
+        <article class="card">
+          <span class="kicker">ಮುಖ್ಯ ತೀರ್ಮಾನ 03</span>
+          <h3>Ficus ಪ್ರಭೇದಗಳ ಸೂಕ್ಷ್ಮತೆ</h3>
+          <p>
+            ಹೆಚ್ಚಿನ ಮರಗಳು <span class="mono-code">T50</span> ಆಧಾರದಲ್ಲಿ ದೊಡ್ಡ ಸುರಕ್ಷತೆ ಹೊಂದಿದ್ದರೂ, <span class="sci-name">Ficus microcarpa</span> ಮತ್ತು <span class="sci-name">F. religiosa</span> ನಂತಹ ಸ್ಟ್ರ್ಯಾಂಗ್ಲರ್ (Strangler) ಬೆಳವಣಿಗೆಯ ಮರಗಳು <span class="mono-code">T5</span> ಅಂಚಿನಲ್ಲಿ ಅತ್ಯಂತ ಸೂಕ್ಷ್ಮವಾಗಿವೆ.
+          </p>
+        </article>
+      </div>
+
+      <details class="almanac-drawer">
+        <summary>ಅಧ್ಯಯನದ ನಾಲ್ಕು ಪ್ರಮುಖ ಮಿತಿಗಳು ಮತ್ತು ವಿಧಾನಶಾಸ್ತ್ರದ ಟಿಪ್ಪಣಿಗಳು (ವಿಸ್ತರಿಸಿ ನೋಡಿ)</summary>
+        <div class="drawer-body">
+          <p><strong>1. ಒಂದೇ ವಾರ್ಷಿಕ ಚಕ್ರ:</strong> ಈ ಮಾದರಿ ಸಂಗ್ರಹವು 2025–2026ರ ಒಂದೇ ವರ್ಷದ ಅವಧಿಗೆ ಸೀಮಿತವಾಗಿದೆ; ವರ್ಷದಿಂದ ವರ್ಷಕ್ಕೆ ಆಗುವ ನೈಸರ್ಗಿಕ ವ್ಯತ್ಯಾಸವನ್ನು ಪ್ರತ್ಯೇಕಿಸಲು ಬಹು-ವರ್ಷದ ಮೇಲ್ವಿಚಾರಣೆ ಅಗತ್ಯ.</p>
+          <p><strong>2. ಕತ್ತರಿಸಿದ ಎಲೆಯ ಡಿಸ್ಕ್‌ಗಳು:</strong> ಪ್ರಯೋಗಾಲಯದ ಥರ್ಮೋಸ್ ಫ್ಲಾಸ್ಕ್ ಪರೀಕ್ಷೆಗಳು ಪ್ರಮಾಣೀಕೃತವಾಗಿದ್ದರೂ, ಕಾಡಿನ ಮೇಲ್ಛಾವಣಿಯ ಗಾಳಿ, ಬೌಂಡರಿ ಲೇಯರ್ ಮತ್ತು ದಿನದ ತಾಪಮಾನದ ಏರಿಳಿತಗಳನ್ನು ಸಂಪೂರ್ಣವಾಗಿ ಪ್ರತಿಬಿಂಬಿಸದಿರಬಹುದು.</p>
+          <p><strong>3. ದ್ವಿ-ವರ್ಗದ ಎಲೆ-ಸ್ವಭಾವ:</strong> “ಎಲೆ ಉದುರಿಸುವ vs ನಿತ್ಯಹರಿದ್ವರ್ಣ” ಎಂಬ ಎರಡು ಗುಂಪುಗಳು <span class="sci-name">L. coromandelica, C. arborea, S. oleosa</span> (ಬೇಗ ಎಲೆ ಉದುರಿಸುವ) ಮತ್ತು <span class="sci-name">T. bellirica, T. paniculata, T. anogeissiana</span> (ತಡ ಬೇಸಿಗೆಯಲ್ಲಿ ಎಲೆ ಉಳಿಸುವ/ಚಿಗುರುವ) ನಡುವಿನ ಸೂಕ್ಷ್ಮ ವ್ಯತ್ಯಾಸಗಳನ್ನು ಮರೆಮಾಚುತ್ತವೆ.</p>
+          <p><strong>4. ಗಾಳಿ vs ಎಲೆ ತಾಪಮಾನ:</strong> ಸುರಕ್ಷತಾ ಅಂಚುಗಳನ್ನು ಗಾಳಿಯ ತಾಪಮಾನದಿಂದ (Singanamane) ಲೆಕ್ಕಹಾಕಲಾಗಿದೆ; ನೇರ ಬಿಸಿಲಿನಲ್ಲಿ ಎಲೆಯ ತಾಪಮಾನವು ಗಾಳಿಗಿಂತ ಹೆಚ್ಚಿರಬಹುದಾದ್ದರಿಂದ ನಿಜವಾದ ಸುರಕ್ಷತಾ ಅಂಚು ಇನ್ನೂ ಕಡಿಮೆಯಿರಬಹುದು.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- FOOTER / SOURCES -->
+    <footer class="footer-note">
+      <p>
+        <strong>ಆಧಾರ ಮತ್ತು ಕ್ರೆಡಿಟ್:</strong> Tiwari, R. et al. (2026), <em>"Temperature-driven plasticity in PSII heat tolerance in tropical forest trees during a non-stress seasonal window"</em> — ಕುವೆಂಪು ವಿಶ್ವವಿದ್ಯಾಲಯ (ಶಿವಮೊಗ್ಗ) ಮತ್ತು ಉಪ್ಸಾಲಾ ವಿಶ್ವವಿದ್ಯಾಲಯ (ಸ್ವೀಡನ್). ಭದ್ರಾ ಹುಲಿ ಸಂರಕ್ಷಿತ ಪ್ರದೇಶ ಹಾಗೂ ಕರ್ನಾಟಕ ಅರಣ್ಯ ಇಲಾಖೆಯ ಅನುಮತಿಯೊಂದಿಗೆ ಕ್ಷೇತ್ರ ಕಾರ್ಯ ನಡೆಸಲಾಗಿದೆ. ಲೇಖಕರ ಸ್ವತಂತ್ರ ಕನ್ನಡ ಮತ್ತು ಸಂಸ್ಕೃತ ಅನುವಾದಗಳು Zenodo ನಲ್ಲಿ ಲಭ್ಯವಿವೆ.
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    // --- DATA: Strictly grounded in Tiwari et al. (2026) ---
+    const MONTHS_DATA = {
+      M1: { label: `ಮಾರ್ಚ್ 2025 · ಬೇಸಿಗೆ (Dry)`, detail: `ಅತ್ಯಧಿಕ ತಾಪಮಾನದ ಅವಧಿ (ಬೇಸಿಗೆ ಸರಾಸರಿ ಗರಿಷ್ಠ: 35.8 ± 0.17 °C). ಬರಗಾಲ ಮತ್ತು ಎಲೆ ಉದುರುವಿಕೆ ಪ್ರಬಲವಾಗಿರುತ್ತದೆ.` },
+      A1: { label: `ಏಪ್ರಿಲ್ 2025 · ಬೇಸಿಗೆ (Dry)`, detail: `ಅತ್ಯಧಿಕ ತಾಪಮಾನದ ಅವಧಿ (ಬೇಸಿಗೆ ಸರಾಸರಿ ಗರಿಷ್ಠ: 35.8 ± 0.17 °C). ಅನೇಕ ಎಲೆ ಉದುರಿಸುವ ಮರಗಳು ಎಲೆಯಿಲ್ಲದೆ ಇರುತ್ತವೆ.` },
+      M2: { label: `ಮೇ 2025 · ಬೇಸಿಗೆ (Dry)`, detail: `ಮಳೆಗಾಲದ ಪೂರ್ವದ ಗರಿಷ್ಠ ಉಷ್ಣಾಂಶದ ಅವಧಿ (ಸರಾಸರಿ ಗರಿಷ್ಠ: 35.8 ± 0.17 °C); ಅಧ್ಯಯನದ ಪರೀಕ್ಷಾ ಕಿಟಕಿಯಿಂದ ಹೊರಗಿದೆ.` },
+      J1: { label: `ಜೂನ್ 2025 · ಮಳೆಗಾಲ (Wet)`, detail: `ನೈಋತ್ಯ ಮುಂಗಾರು ಆರಂಭ (ಜೂನ್–ಆಗಸ್ಟ್ ಸರಾಸರಿ ಗರಿಷ್ಠ: 27.5 ± 0.2 °C). ಮಣ್ಣಿನಲ್ಲಿ ತೇವಾಂಶ ಸಮೃದ್ಧವಾಗುತ್ತದೆ.` },
+      J2: { label: `ಜುಲೈ 2025 · ಮಳೆಗಾಲ (Wet)`, detail: `ಮಳೆಗಾಲದ ಮಧ್ಯಭಾಗ (27.5 ± 0.2 °C). ಎಲೆಗಳು ತೇವಾಂಶದ ಕೊರತೆಯಿಲ್ಲದೆ ಬೆಳೆಯುತ್ತವೆ.` },
+      A2: { label: `ಆಗಸ್ಟ್ 2025 · ಮಳೆಗಾಲದ ಮಾದರಿ ಸಂಗ್ರಹ (Wet Campaign)`, detail: `ಆಗಸ್ಟ್ 15 – ಸೆಪ್ಟೆಂಬರ್ 30 (47 ದಿನಗಳು): 27 ಪ್ರಭೇದಗಳ 135 ಮರಗಳಿಂದ ಮೊದಲ ಸುತ್ತಿನ ಬಲಿತ ಎಲೆಗಳ ಸಂಗ್ರಹ. 90ನೇ ಶೇಕಡಾ ಗರಿಷ್ಠ: 31.0 °C.` },
+      S:  { label: `ಸೆಪ್ಟೆಂಬರ್ 2025 · ಮಳೆಗಾಲದ ಮಾದರಿ ಸಂಗ್ರಹ`, detail: `ತಡ ಮುಂಗಾರು (ಸೆಪ್ಟೆಂಬರ್ ಅಂತ್ಯದವರೆಗೆ ಮೊದಲ ಸುತ್ತಿನ ಮಾದರಿ ಸಂಗ್ರಹ). ಮಣ್ಣಿನ ತೇವಾಂಶ ಅನುಕೂಲಕರವಾಗಿತ್ತು.` },
+      O:  { label: `ಅಕ್ಟೋಬರ್ 2025 · ಆರ್ದ್ರೋತ್ತರ ಅವಧಿ (Post-wet)`, detail: `ಮಳೆಗಾಲ ಮುಗಿದು ಆರ್ದ್ರೋತ್ತರ ಅವಧಿ ಆರಂಭ (ಅಕ್ಟೋಬರ್–ಡಿಸೆಂಬರ್ ಸರಾಸರಿ ಗರಿಷ್ಠ: 31.6 ± 0.14 °C, ರಾತ್ರಿ ಕನಿಷ್ಠ ಇಳಿಕೆ).` },
+      N:  { label: `ನವೆಂಬರ್ 2025 · ಆರ್ದ್ರೋತ್ತರ ಮಾದರಿ ಸಂಗ್ರಹ (Post-wet Campaign)`, detail: `ನವೆಂಬರ್ 8 – 28 (21 ದಿನಗಳು): ಅದೇ 135 ಟ್ಯಾಗ್ ಮಾಡಿದ ಮರಗಳಿಂದ ಎರಡನೇ ಸುತ್ತಿನ ಮಾದರಿ ಸಂಗ್ರಹ. ಗರಿಷ್ಠ ತಾಪಮಾನ +4.1 °C ಏರಿಕೆ; 90ನೇ ಶೇಕಡಾ: 34.0 °C.` },
+      D:  { label: `ಡಿಸೆಂಬರ್ 2025 · ಆರ್ದ್ರೋತ್ತರ ಅವಧಿ`, detail: `ಹಗಲಿನ ತಾಪಮಾನ ಹೆಚ್ಚಿದ್ದು ರಾತ್ರಿ ತಂಪಾಗಿರುತ್ತದೆ (ಸರಾಸರಿ ಗರಿಷ್ಠ: 31.6 ± 0.14 °C), ಬರಗಾಲದ ತೀವ್ರತೆ ಇನ್ನೂ ಆರಂಭವಾಗಿರುವುದಿಲ್ಲ.` },
+      J3: { label: `ಜನವರಿ 2026 · ಪರಿವರ್ತನೆ`, detail: `ಚಳಿಗಾಲದಿಂದ ಬೇಸಿಗೆಯತ್ತ ಪರಿವರ್ತನೆಯ ಆರಂಭ; ಮಣ್ಣಿನ ತೇವಾಂಶ ನಿಧಾನವಾಗಿ ಕಡಿಮೆಯಾಗುತ್ತದೆ.` },
+      F:  { label: `ಫೆಬ್ರವರಿ 2026 · ಶುಷ್ಕ ಅವಧಿ`, detail: `ಬೇಸಿಗೆಯತ್ತ ಸಾಗುವ ಶುಷ್ಕ ಅವಧಿ (ವಾರ್ಷಿಕ ಮಳೆ 1284 mm ಚಕ್ರದ ಅಂತ್ಯ).` }
+    };
+
+    const SEASONS_DATA = {
+      wet: {
+        tmax: `27.5 ± 0.2 °C`,
+        bench: `31.0 °C`,
+        state: `ಆಗಸ್ಟ್ 15 – ಸೆಪ್ಟೆಂಬರ್ 30 · ತೇವಾಂಶ ಸಮೃದ್ಧ, ಬಲಿತ ಎಲೆಗಳು`,
+        note: `ಮಳೆಗಾಲ (ಜೂನ್–ಆಗಸ್ಟ್): ತಂಪಾದ ಹಗಲಿನ ತಾಪಮಾನ, ಮಧ್ಯಮ VPD ಮತ್ತು ಬರಗಾಲವಿಲ್ಲದ ನಿಯಂತ್ರಣ ಆಧಾರ.`
+      },
+      post: {
+        tmax: `31.6 ± 0.14 °C`,
+        bench: `34.0 °C`,
+        state: `ನವೆಂಬರ್ 8 – 28 · +4.1 °C ಉಷ್ಣ ಏರಿಕೆ, ಬರಗಾಲ ರಹಿತ`,
+        note: `ಆರ್ದ್ರೋತ್ತರ ಅವಧಿ (ಅಕ್ಟೋಬರ್–ಡಿಸೆಂಬರ್): ಹಗಲು +4.1 °C ಬೆಚ್ಚಗಾಗುತ್ತದೆ, ಆದರೆ ಮಣ್ಣಿನ ತೇವಾಂಶ ಇನ್ನೂ ಅನುಕೂಲಕರವಾಗಿದ್ದು ಎಲೆಗಳು ಬಲಿತಿರುತ್ತವೆ.`
+      },
+      dry: {
+        tmax: `35.8 ± 0.17 °C`,
+        bench: `ಅಳೆಯಲಾಗಿಲ್ಲ`,
+        state: `ಬೇಸಿಗೆ (ಮಾರ್ಚ್–ಮೇ) · ತೀವ್ರ ಬರ ಮತ್ತು ಎಲೆ ಉದುರುವಿಕೆ`,
+        note: `ಬೇಸಿಗೆಯಲ್ಲಿ (+4.2 °C ಇನ್ನೂ ಹೆಚ್ಚು) ಅನೇಕ ಮರಗಳು ಎಲೆ ಉದುರಿಸುತ್ತವೆ ಮತ್ತು ಬರಗಾಲದ ಒತ್ತಡದಿಂದಾಗಿ PSII ಫಲಿತಾಂಶ ಗೊಂದಲಗೊಳ್ಳುತ್ತದೆ.`
+      }
+    };
+
+    const STAT_TABLES = {
+      t5: {
+        note: `<strong>T5 ಸಾರಾಂಶ:</strong> ಸಮುದಾಯದ ಮಟ್ಟದಲ್ಲಿ +1.3 °C ಗಮನಾರ್ಹ ಏರಿಕೆಯಾದರೂ (ಮಾದರಿ R² = 1.7%), ಪ್ರಭೇದ × ಋತುಮಾನ (R² = 40.6%) ಮತ್ತು ಅನುಕ್ರಮ ಹಂತ × ಋತುಮಾನ ಬಲವಾಗಿ ಪ್ರಭಾವ ಬೀರಿವೆ. ಎಲೆ ಸ್ವಭಾವ (Habit) ಅರ್ಥಪೂರ್ಣವಾಗಿಲ್ಲ.`,
+        rows: [
+          { factor: `ಋತುಮಾನ (Season: Wet → Post-wet)`, role: `ಸಮುದಾಯದ ಒಟ್ಟಾರೆ ಬದಲಾವಣೆ`, stat: `+1.3 °C · F(1,130) = 6.01`, p: `0.0155`, verdict: `ಗಮನಾರ್ಹ ಏರಿಕೆ (R² = 1.7%)` },
+          { factor: `ಪ್ರಭೇದ × ಋತುಮಾನ (Species × Season)`, role: `ಪ್ರಭೇದ-ನಿರ್ದಿಷ್ಟ ಹೊಂದಾಣಿಕೆ`, stat: `F(26,108) = 3.46 · χ² = 61.12`, p: `BH p = 0.000178`, verdict: `ಬಲವಾದ ಪುರಾವೆ (R² = 40.6%)` },
+          { factor: `ಎಲೆ ಸ್ವಭಾವ × ಋತುಮಾನ (Habit × Season)`, role: `ಎಲೆ ಉದುರಿಸುವ vs ನಿತ್ಯಹರಿದ್ವರ್ಣ`, stat: `F(1,129) = 0.74 (ΔT5: F=0.36)`, p: `0.391 (0.555)`, verdict: `ಮಹತ್ವವಿಲ್ಲ (Not significant)` },
+          { factor: `ಅನುಕ್ರಮ ಹಂತ × ಋತುಮಾನ (Succession)`, role: `ಆರಂಭಿಕ / ಮಧ್ಯ / ತಡ ಅರಣ್ಯ ಹಂತ`, stat: `F(2,128) = 4.72`, p: `0.0106`, verdict: `ಗಮನಾರ್ಹ ಪ್ರಭಾವ` }
+        ]
+      },
+      t50: {
+        note: `<strong>T50 ಸಾರಾಂಶ:</strong> ಸಮುದಾಯದ ಮಟ್ಟದಲ್ಲಿ +0.9 °C ಏರಿಕೆ ಕಂಡುಬಂತು. ಆದರೆ ಪ್ರಭೇದ × ಋತುಮಾನಕ್ಕೆ LRT (p = 0.0231) ಪುರಾವೆ ನೀಡಿದರೆ, AIC ಸರಳ ಸಂಯೋಜಕ ಮಾದರಿಯನ್ನು 9.75 ಘಟಕಗಳಿಂದ ಬೆಂಬಲಿಸಿತು (ಮಿಶ್ರ ಪುರಾವೆ).`,
+        rows: [
+          { factor: `ಋತುಮಾನ (Season: Wet → Post-wet)`, role: `ಸಮುದಾಯದ ಒಟ್ಟಾರೆ ಬದಲಾವಣೆ`, stat: `+0.9 °C · F(1,130) = 13.42`, p: `0.00036`, verdict: `ಗಮನಾರ್ಹ ಏರಿಕೆ (R² = 2.1%)` },
+          { factor: `ಪ್ರಭೇದ × ಋತುಮಾನ (Species × Season)`, role: `ಪ್ರಭೇದ-ನಿರ್ದಿಷ್ಟ ಹೊಂದಾಣಿಕೆ`, stat: `F(26,108) = 7.52 · χ² = 42.25`, p: `BH p = 0.0231`, verdict: `ಮಿಶ್ರ ಪುರಾವೆ (AIC +9.75)` },
+          { factor: `ಎಲೆ ಸ್ವಭಾವ × ಋತುಮಾನ (Habit × Season)`, role: `ಎಲೆ ಉದುರಿಸುವ vs ನಿತ್ಯಹರಿದ್ವರ್ಣ`, stat: `F(1,129) = 0.47 (ΔT50: F=0.37)`, p: `0.494 (0.547)`, verdict: `ಮಹತ್ವವಿಲ್ಲ (Not significant)` },
+          { factor: `ಅನುಕ್ರಮ ಹಂತ × ಋತುಮಾನ (Succession)`, role: `ಆರಂಭಿಕ / ಮಧ್ಯ / ತಡ ಅರಣ್ಯ ಹಂತ`, stat: `F(2,128) = 0.38`, p: `0.682`, verdict: `ಮಹತ್ವವಿಲ್ಲ (Not significant)` }
+        ]
+      },
+      dw: {
+        note: `<strong>DW ಸಾರಾಂಶ:</strong> ಒಟ್ಟಾರೆ ಸಮುದಾಯದ ಸರಾಸರಿ ಬದಲಾಗದಿದ್ದರೂ, ವಿವಿಧ ಪ್ರಭೇದಗಳು ವಿರುದ್ಧ ದಿಕ್ಕುಗಳಲ್ಲಿ ಬದಲಾದವು (χ² = 63.36, BH p = 0.000175) ಹಾಗೂ ಅನುಕ್ರಮ ಹಂತವು ಮಹತ್ವದ ಪಾತ್ರ ವಹಿಸಿತು.`,
+        rows: [
+          { factor: `ಋತುಮಾನ (Season: Wet → Post-wet)`, role: `ಸಮುದಾಯದ ಒಟ್ಟಾರೆ ಬದಲಾವಣೆ`, stat: `F(1,130) = 1.75`, p: `0.188`, verdict: `ಒಟ್ಟಾರೆ ಬದಲಾವಣೆಯಿಲ್ಲ (R² = 0.6%)` },
+          { factor: `ಪ್ರಭೇದ × ಋತುಮಾನ (Species × Season)`, role: `ಪ್ರಭೇದ-ನಿರ್ದಿಷ್ಟ ಕುಸಿತದ ವೇಗ`, stat: `F(26,108) = 2.21 · χ² = 63.36`, p: `BH p = 0.000175`, verdict: `ಬಲವಾದ ಪುರಾವೆ (R² = 31.7%)` },
+          { factor: `ಎಲೆ ಸ್ವಭಾವ × ಋತುಮಾನ (Habit × Season)`, role: `ಎಲೆ ಉದುರಿಸುವ vs ನಿತ್ಯಹರಿದ್ವರ್ಣ`, stat: `F(1,129) = 0.97 (ΔDW: F=0.44)`, p: `0.327 (0.514)`, verdict: `ಮಹತ್ವವಿಲ್ಲ (Not significant)` },
+          { factor: `ಅನುಕ್ರಮ ಹಂತ × ಋತುಮಾನ (Succession)`, role: `ಆರಂಭಿಕ / ಮಧ್ಯ / ತಡ ಅರಣ್ಯ ಹಂತ`, stat: `F(2,128) = 5.44`, p: `0.00542`, verdict: `ಗಮನಾರ್ಹ ಪ್ರಭಾವ` }
+        ]
+      }
+    };
+
+    const SPECIES_LIST = [
+      // Deciduous (14) — order matching Fig. 2
+      { name: `Pterocarpus marsupium`, habit: `deciduous`, highlight: false, risk: false, note: `ಎಲೆ ಉದುರಿಸುವ ಮೇಲ್ಛಾವಣಿ ಪ್ರಭೇದ (ಚಿತ್ರ 2ರಲ್ಲಿ ಗರಿಷ್ಠ ಶ್ರೇಣಿಗಳಲ್ಲಿ ಒಂದು).` },
+      { name: `Lannea coromandelica`, habit: `deciduous`, highlight: true, risk: false, note: `ಪ್ರಮುಖ ಎಲೆ ಉದುರಿಸುವ ಮರ; ತೀವ್ರ ಬೇಸಿಗೆಗೂ ಮುನ್ನವೇ ಎಲೆ ಉದುರಿಸಿ ಉಷ್ಣ ತಪ್ಪಿಸುತ್ತದೆ.` },
+      { name: `Terminalia catappa`, habit: `deciduous`, highlight: false, risk: false, note: `ಎಲೆ ಉದುರಿಸುವ ಪ್ರಭೇದ (ಚಿತ್ರ 2ರಲ್ಲಿ T. catapa ಎಂದು ನಮೂದಾಗಿದೆ).` },
+      { name: `Terminalia arjuna`, habit: `deciduous`, highlight: false, risk: false, note: `ನದಿತೀರ/ತೇವಾಂಶದ ಪ್ರದೇಶಗಳಲ್ಲಿ ಕಂಡುಬರುವ ಎಲೆ ಉದುರಿಸುವ ಪ್ರಭೇದ.` },
+      { name: `Tectona grandis`, habit: `deciduous`, highlight: false, risk: false, note: `ತೇಗ — ಭದ್ರಾ ಅರಣ್ಯದ ಪ್ರಮುಖ ಎಲೆ ಉದುರಿಸುವ ಮರಗಳಲ್ಲಿ ಒಂದು.` },
+      { name: `Terminalia anogeissiana`, habit: `deciduous`, highlight: true, risk: false, note: `ತಡ ಬೇಸಿಗೆಯ ತಿಂಗಳುಗಳಲ್ಲೂ ಎಲೆಗಳನ್ನು ಉಳಿಸಿಕೊಳ್ಳುವ ಅಥವಾ ಹೊಸ ಚಿಗುರು ಬಿಡುವ ಪ್ರಭೇದ.` },
+      { name: `Terminalia paniculata`, habit: `deciduous`, highlight: true, risk: false, note: `ಭದ್ರಾ ಕಾಡಿನ ಪ್ರಧಾನ ಮರ (Xylia xylocarpa ಜೊತೆ ಸೇರಿ >50% ಬುಡದ ವಿಸ್ತೀರ್ಣ); ಬೇಸಿಗೆಯಲ್ಲೂ ಎಲೆ/ಚಿಗುರು.` },
+      { name: `Mitragyna parvifolia`, habit: `deciduous`, highlight: false, risk: false, note: `ಎಲೆ ಉದುರಿಸುವ ಕಾಡು ಮರ ಪ್ರಭೇದ.` },
+      { name: `Careya arborea`, habit: `deciduous`, highlight: true, risk: false, note: `ಆರ್ದ್ರೋತ್ತರ ಅವಧಿಯಲ್ಲಿ TSM5 ಅಂಚನ್ನು +4.31°C ನಿಂದ +7.03°C ಗೆ ಹೆಚ್ಚಿಸಿಕೊಂಡಿತು; ಬೇಸಿಗೆಯಲ್ಲಿ ಬೇಗ ಎಲೆ ಉದುರಿಸುತ್ತದೆ.` },
+      { name: `Dalbergia lanceolaria`, habit: `deciduous`, highlight: false, risk: false, note: `ಎಲೆ ಉದುರಿಸುವ ಉಪ-ಮೇಲ್ಛಾವಣಿ/ಮೇಲ್ಛಾವಣಿ ಪ್ರಭೇದ.` },
+      { name: `Terminalia bellirica`, habit: `deciduous`, highlight: true, risk: false, note: `ತಡ ಬೇಸಿಗೆಯಲ್ಲೂ ಎಲೆ ಉಳಿಸಿಕೊಳ್ಳುವ ಅಥವಾ ಚಿಗುರುವ ಎಲೆ ಉದುರಿಸುವ ಪ್ರಭೇದ.` },
+      { name: `Bauhinia purpurea`, habit: `deciduous`, highlight: false, risk: false, note: `ಎಲೆ ಉದುರಿಸುವ ಮಧ್ಯಮ ಗಾತ್ರದ ಪ್ರಭೇದ.` },
+      { name: `Schleichera oleosa`, habit: `deciduous`, highlight: true, risk: false, note: `ಬೇಸಿಗೆಯ ತುತ್ತತುದಿಗೂ ಮುನ್ನವೇ ಎಲೆ ಉದುರಿಸುವ ಪ್ರಭೇದ (ಚಿತ್ರ 2ರಲ್ಲಿ ಎಲೆ ಉದುರಿಸುವ ಗುಂಪಿನಲ್ಲಿದೆ).` },
+      { name: `Ficus religiosa`, habit: `deciduous`, highlight: true, risk: true, note: `ಅರಳಿ — ಆರ್ದ್ರೋತ್ತರ TSM5 = −2.14 °C (95% CI ಶೂನ್ಯ ಒಳಗೊಂಡಿದೆ). ನಿತ್ಯಹರಿದ್ವರ್ಣವೆಂದು ಮರು-ಪರೀಕ್ಷಿಸಿದರೂ (S7) ಒಟ್ಟಾರೆ ತೀರ್ಮಾನ ಬದಲಾಗಲಿಲ್ಲ.` },
+
+      // Evergreen (13) — order matching Fig. 2
+      { name: `Bambusa vulgaris`, habit: `evergreen`, highlight: false, risk: false, note: `ನಿತ್ಯಹರಿದ್ವರ್ಣ ಬಿದಿರು ಪ್ರಭೇದ (ಚಿತ್ರ 2ರಲ್ಲಿ ನಿತ್ಯಹರಿದ್ವರ್ಣ ಗುಂಪಿನ ಅಗ್ರ ಶ್ರೇಣಿ).` },
+      { name: `Santalum album`, habit: `evergreen`, highlight: false, risk: false, note: `ಶ್ರೀಗಂಧ — ವರ್ಷಪೂರ್ತಿ ಹಸಿರೆಲೆ ಹೊಂದಿರುವ ಮೌಲ್ಯಯುತ ಉಪ-ಮೇಲ್ಛಾವಣಿ ಮರ.` },
+      { name: `Magnolia champaca`, habit: `evergreen`, highlight: false, risk: false, note: `ಸಂಪಿಗೆ — ನಿತ್ಯಹರಿದ್ವರ್ಣ ಪ್ರಭೇದ (ಚಿತ್ರ 2ರಲ್ಲಿ M. champaka).` },
+      { name: `Acacia auriculiformis`, habit: `evergreen`, highlight: false, risk: false, note: `ನಿತ್ಯಹರಿದ್ವರ್ಣ ವೃಕ್ಷ ಪ್ರಭೇದ.` },
+      { name: `Neolamarckia cadamba`, habit: `evergreen`, highlight: true, risk: false, note: `ಬೇಸಿಗೆಯಲ್ಲೂ ಎಲೆಗಳನ್ನು ಉಳಿಸಿಕೊಳ್ಳುವ ಅಥವಾ ಚಿಗುರು ಬಿಡುವ ನಿತ್ಯಹರಿದ್ವರ್ಣ ಪ್ರಭೇದ.` },
+      { name: `Swietenia macrophylla`, habit: `evergreen`, highlight: false, risk: false, note: `ನಿತ್ಯಹರಿದ್ವರ್ಣ ಪ್ರಭೇದ (ಚಿತ್ರ 2ರಲ್ಲಿ Swetenia macrophylla).` },
+      { name: `Senna siamea`, habit: `evergreen`, highlight: false, risk: false, note: `ನಿತ್ಯಹರಿದ್ವರ್ಣ ಮರ ಪ್ರಭೇದ.` },
+      { name: `Syzygium cumini`, habit: `evergreen`, highlight: false, risk: false, note: `ನೇರಳೆ — ನಿತ್ಯಹರಿದ್ವರ್ಣ ಪ್ರಭೇದ (ಚಿತ್ರ 2ರಲ್ಲಿ Sygizium cumini).` },
+      { name: `Artocarpus heterophyllus`, habit: `evergreen`, highlight: true, risk: false, note: `ಹಲಸು — ತಡ ಬೇಸಿಗೆಯ ಬಿಸಿಲಿನಲ್ಲೂ ಎಲೆಗಳನ್ನು ಉಳಿಸಿಕೊಳ್ಳುವ ನಿತ್ಯಹರಿದ್ವರ್ಣ ಮರ.` },
+      { name: `Ficus benghalensis`, habit: `evergreen`, highlight: true, risk: true, note: `ಆಲ — ಮಳೆಗಾಲದಲ್ಲಿ ಅತ್ಯಂತ ಕಿರಿದಾದ TSM5 (+0.93 °C) ಹೊಂದಿತ್ತು.` },
+      { name: `Saraca asoca`, habit: `evergreen`, highlight: false, risk: false, note: `ಅಶೋಕ — ನಿತ್ಯಹರಿದ್ವರ್ಣ ಉಪ-ಮೇಲ್ಛಾವಣಿ ಮರ.` },
+      { name: `Pongamia pinnata`, habit: `evergreen`, highlight: false, risk: false, note: `ಹೊಂಗೆ — ನಿತ್ಯಹರಿದ್ವರ್ಣ ಪ್ರಭೇದ.` },
+      { name: `Ficus microcarpa`, habit: `evergreen`, highlight: true, risk: true, note: `ಆರ್ದ್ರೋತ್ತರ ಅವಧಿಯಲ್ಲಿ ಕೇವಲ +0.66 °C TSM5 ಅಂಚು ಹೊಂದಿತ್ತು (95% CI ಶೂನ್ಯ ಒಳಗೊಂಡಿದೆ).` }
+    ];
+
+    const ASSAY_TEMPS = [25, 35, 40, 42, 44, 46, 48, 50, 52, 60];
+
+    // --- GLOBAL INTERACTIVE STATE ---
+    let currentT5 = 40.0;
+    let currentDW = 10.0;
+    let currentTsmMode = 't5';
+    let currentLeafOffset = 0;
+
+    // --- NAVIGATION & ALMANAC ---
+    function jumpToSection(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function selectMonth(code, btn) {
+      const data = MONTHS_DATA[code];
+      if (!data) return;
+      const cells = document.querySelectorAll('.season-cell');
+      cells.forEach(function (c) { c.classList.remove('is-selected'); });
+      if (btn) btn.classList.add('is-selected');
+      const titleEl = document.getElementById('almanac-title');
+      const detailEl = document.getElementById('almanac-detail');
+      if (titleEl) titleEl.textContent = data.label;
+      if (detailEl) detailEl.textContent = data.detail;
+    }
+
+    // --- SECTION 1: SEASON FOCUS ---
+    function setSeasonFocus(key) {
+      const d = SEASONS_DATA[key];
+      if (!d) return;
+      const buttons = {
+        wet: document.getElementById('btn-season-wet'),
+        post: document.getElementById('btn-season-post'),
+        dry: document.getElementById('btn-season-dry')
+      };
+      Object.keys(buttons).forEach(function (k) {
+        if (buttons[k]) buttons[k].classList.toggle('is-active', k === key);
+      });
+
+      const tmaxEl = document.getElementById('season-tmax');
+      const benchEl = document.getElementById('season-bench');
+      const stateEl = document.getElementById('season-state');
+      const noteEl = document.getElementById('climate-viz-note');
+      if (tmaxEl) tmaxEl.textContent = d.tmax;
+      if (benchEl) benchEl.textContent = d.bench;
+      if (stateEl) stateEl.textContent = d.state;
+      if (noteEl) noteEl.textContent = d.note;
+
+      const barWet = document.getElementById('bar-wet');
+      const barPost = document.getElementById('bar-post');
+      const barDry = document.getElementById('bar-dry');
+      if (barWet) barWet.setAttribute('opacity', key === 'wet' ? '1' : '0.45');
+      if (barPost) barPost.setAttribute('opacity', key === 'post' ? '1' : '0.45');
+      if (barDry) barDry.setAttribute('opacity', key === 'dry' ? '0.95' : '0.4');
+    }
+
+    // --- SECTION 2: LOGISTIC CURVE SIMULATOR ---
+    // Based on Eq. (1): f(T) = a / (1 + exp(b * log(T) - log(c)))
+    // Solving for b and c given exact T5 and T95 = T5 + DW:
+    // At T5 (5% drop, f = 0.95*a): exp(b*ln(T5) - ln(c)) = 1/19
+    // At T95 (95% drop, f = 0.05*a): exp(b*ln(T95) - ln(c)) = 19
+    // Therefore: b = ln(361) / (ln(T95) - ln(T5)), and T50 = sqrt(T5 * T95)
+    function computeCurveParams(t5, dw) {
+      const t95 = t5 + dw;
+      const b = Math.log(361) / (Math.log(t95) - Math.log(t5));
+      const logC = b * Math.log(t5) - Math.log(1 / 19);
+      const t50 = Math.exp(logC / b);
+      return { t5: t5, t50: t50, t95: t95, b: b, logC: logC, a: 0.78 };
+    }
+
+    function evalLogistic(T, p) {
+      return p.a / (1 + Math.exp(p.b * Math.log(T) - p.logC));
+    }
+
+    function mapCurveX(T) {
+      return 60 + (T - 24) * 13.4;
+    }
+
+    function mapCurveY(fvfm) {
+      return 260 - (fvfm / 0.80) * 200;
+    }
+
+    function buildCurvePath(p) {
+      let d = ``;
+      for (let T = 24; T <= 62; T += 0.4) {
+        const yVal = evalLogistic(T, p);
+        const x = mapCurveX(T).toFixed(1);
+        const y = mapCurveY(yVal).toFixed(1);
+        d += (T === 24 ? `M ` : ` L `) + `${x} ${y}`;
+      }
+      return d;
+    }
+
+    function renderCurve() {
+      const activeP = computeCurveParams(currentT5, currentDW);
+      const baseP = computeCurveParams(40.0, 10.0);
+
+      const basePathEl = document.getElementById('curve-baseline-path');
+      const activePathEl = document.getElementById('curve-active-path');
+      if (basePathEl) basePathEl.setAttribute('d', buildCurvePath(baseP));
+      if (activePathEl) activePathEl.setAttribute('d', buildCurvePath(activeP));
+
+      const x5 = mapCurveX(activeP.t5);
+      const y5 = mapCurveY(activeP.a * 0.95);
+      const x50 = mapCurveX(activeP.t50);
+      const y50 = mapCurveY(activeP.a * 0.50);
+      const x95 = mapCurveX(Math.min(62, activeP.t95));
+      const y95 = mapCurveY(activeP.a * 0.05);
+
+      const dwBand = document.getElementById('curve-dw-band');
+      if (dwBand) {
+        dwBand.setAttribute('x', x5.toFixed(1));
+        dwBand.setAttribute('width', Math.max(4, x95 - x5).toFixed(1));
+      }
+
+      const lineT5 = document.getElementById('line-t5');
+      const dotT5 = document.getElementById('dot-t5');
+      const lblT5 = document.getElementById('lbl-t5');
+      if (lineT5) { lineT5.setAttribute('x1', x5); lineT5.setAttribute('x2', x5); lineT5.setAttribute('y1', y5); }
+      if (dotT5) { dotT5.setAttribute('cx', x5); dotT5.setAttribute('cy', y5); }
+      if (lblT5) { lblT5.setAttribute('x', x5); lblT5.setAttribute('y', y5 - 12); lblT5.textContent = `T5 ${activeP.t5.toFixed(1)}°`; }
+
+      const lineT50 = document.getElementById('line-t50');
+      const dotT50 = document.getElementById('dot-t50');
+      const lblT50 = document.getElementById('lbl-t50');
+      if (lineT50) { lineT50.setAttribute('x1', x50); lineT50.setAttribute('x2', x50); lineT50.setAttribute('y1', y50); }
+      if (dotT50) { dotT50.setAttribute('cx', x50); dotT50.setAttribute('cy', y50); }
+      if (lblT50) { lblT50.setAttribute('x', x50); lblT50.setAttribute('y', y50 - 12); lblT50.textContent = `T50 ${activeP.t50.toFixed(1)}°`; }
+
+      const dotT95 = document.getElementById('dot-t95');
+      const lblT95 = document.getElementById('lbl-t95');
+      if (dotT95) { dotT95.setAttribute('cx', x95); dotT95.setAttribute('cy', y95); }
+      if (lblT95) {
+        const anchor = x95 > 505 ? 'end' : 'start';
+        const dx = x95 > 505 ? -8 : 8;
+        lblT95.setAttribute('text-anchor', anchor);
+        lblT95.setAttribute('x', x95 + dx);
+        lblT95.setAttribute('y', y95 - 6);
+        lblT95.textContent = `T95 ${activeP.t95.toFixed(1)}°`;
+      }
+
+      const sampleGroup = document.getElementById('curve-sample-dots');
+      if (sampleGroup) {
+        let circles = ``;
+        ASSAY_TEMPS.forEach(function (t) {
+          const sx = mapCurveX(t).toFixed(1);
+          const sy = mapCurveY(evalLogistic(t, activeP)).toFixed(1);
+          circles += `<circle cx="${sx}" cy="${sy}" r="2.8" fill="var(--background)" stroke="var(--data-1)" stroke-width="1.5" />`;
+        });
+        sampleGroup.innerHTML = circles;
+      }
+
+      const outT5 = document.getElementById('out-t5');
+      const outT50 = document.getElementById('out-t50');
+      const outT95 = document.getElementById('out-t95');
+      if (outT5) outT5.textContent = `${activeP.t5.toFixed(1)} °C`;
+      if (outT50) outT50.textContent = `${activeP.t50.toFixed(1)} °C`;
+      if (outT95) outT95.textContent = `${activeP.t95.toFixed(1)} °C`;
+    }
+
+    function initCurveAxis() {
+      const axisEl = document.getElementById('curve-xaxis');
+      if (!axisEl) return;
+      let html = ``;
+      [25, 35, 40, 45, 50, 55, 60].forEach(function (t) {
+        const x = mapCurveX(t).toFixed(1);
+        html += `<line x1="${x}" y1="260" x2="${x}" y2="265" stroke="var(--on-surface)" stroke-width="1" />`;
+        html += `<text x="${x}" y="280" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">${t}°C</text>`;
+      });
+      html += `<text x="315" y="303" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">ಪರೀಕ್ಷಾ ನೀರಿನ ತಾಪಮಾನ (°C)</text>`;
+      axisEl.innerHTML = html;
+    }
+
+    function syncT5FromSlider(val) {
+      const num = parseFloat(val);
+      if (isNaN(num)) return;
+      currentT5 = Math.min(46, Math.max(32, num));
+      const numInput = document.getElementById('num-t5');
+      if (numInput) numInput.value = currentT5.toFixed(1);
+      clearCurvePresetActive();
+      renderCurve();
+    }
+
+    function syncT5FromNumber(val) {
+      const num = parseFloat(val);
+      if (isNaN(num)) return;
+      currentT5 = Math.min(46, Math.max(32, num));
+      const slider = document.getElementById('slider-t5');
+      if (slider) slider.value = currentT5;
+      clearCurvePresetActive();
+      renderCurve();
+    }
+
+    function syncDWFromSlider(val) {
+      const num = parseFloat(val);
+      if (isNaN(num)) return;
+      currentDW = Math.min(24, Math.max(6, num));
+      const numInput = document.getElementById('num-dw');
+      if (numInput) numInput.value = currentDW.toFixed(1);
+      clearCurvePresetActive();
+      renderCurve();
+    }
+
+    function syncDWFromNumber(val) {
+      const num = parseFloat(val);
+      if (isNaN(num)) return;
+      currentDW = Math.min(24, Math.max(6, num));
+      const slider = document.getElementById('slider-dw');
+      if (slider) slider.value = currentDW;
+      clearCurvePresetActive();
+      renderCurve();
+    }
+
+    function clearCurvePresetActive() {
+      ['preset-wet', 'preset-post', 'preset-prevent', 'preset-repair'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('is-active');
+      });
+    }
+
+    function applyCurvePreset(key) {
+      const presets = {
+        wet: { t5: 40.0, dw: 10.0 },
+        post: { t5: 41.3, dw: 9.2 },
+        prevent: { t5: 43.2, dw: 6.8 },
+        repair: { t5: 36.2, dw: 18.0 }
+      };
+      const p = presets[key];
+      if (!p) return;
+      currentT5 = p.t5;
+      currentDW = p.dw;
+      const sT5 = document.getElementById('slider-t5');
+      const nT5 = document.getElementById('num-t5');
+      const sDW = document.getElementById('slider-dw');
+      const nDW = document.getElementById('num-dw');
+      if (sT5) sT5.value = p.t5;
+      if (nT5) nT5.value = p.t5.toFixed(1);
+      if (sDW) sDW.value = p.dw;
+      if (nDW) nDW.value = p.dw.toFixed(1);
+      clearCurvePresetActive();
+      const activeBtn = document.getElementById(`preset-${key}`);
+      if (activeBtn) activeBtn.classList.add('is-active');
+      renderCurve();
+    }
+
+    // --- SECTION 3: STATS & SPECIES DIRECTORY ---
+    function showStatMetric(metric) {
+      const data = STAT_TABLES[metric];
+      if (!data) return;
+      ['t5', 't50', 'dw'].forEach(function (m) {
+        const btn = document.getElementById(`stat-btn-${m}`);
+        if (btn) btn.classList.toggle('is-active', m === metric);
+      });
+      const tbody = document.getElementById('stat-table-body');
+      const noteEl = document.getElementById('stat-summary-note');
+      if (tbody) {
+        let rowsHtml = ``;
+        data.rows.forEach(function (r) {
+          rowsHtml += `
+            <tr>
+              <td><strong>${r.factor}</strong></td>
+              <td>${r.role}</td>
+              <td class="num-col">${r.stat}</td>
+              <td class="num-col">${r.p}</td>
+              <td>${r.verdict}</td>
+            </tr>
+          `;
+        });
+        tbody.innerHTML = rowsHtml;
+      }
+      if (noteEl) noteEl.innerHTML = data.note;
+    }
+
+    function filterSpecies(mode) {
+      ['all', 'deciduous', 'evergreen', 'highlight'].forEach(function (m) {
+        const btn = document.getElementById(`filter-${m}`);
+        if (btn) btn.classList.toggle('is-active', m === mode);
+      });
+
+      const grid = document.getElementById('species-grid');
+      if (!grid) return;
+
+      const filtered = SPECIES_LIST.filter(function (sp) {
+        if (mode === 'all') return true;
+        if (mode === 'deciduous') return sp.habit === 'deciduous';
+        if (mode === 'evergreen') return sp.habit === 'evergreen';
+        if (mode === 'highlight') return sp.highlight;
+        return true;
+      });
+
+      let html = ``;
+      filtered.forEach(function (sp) {
+        const habitLabel = sp.habit === 'deciduous' ? `ಎಲೆ ಉದುರಿಸುವ` : `ನಿತ್ಯಹರಿದ್ವರ್ಣ`;
+        const badgeClass = sp.habit === 'deciduous' ? `habit-badge is-deciduous` : `habit-badge`;
+        const riskBadge = sp.risk ? `<span class="habit-badge is-risk">ಕಿರಿದಾದ TSM5</span>` : ``;
+        html += `
+          <div class="species-card-wrap">
+            <article class="species-card${sp.risk ? ' is-alert' : ''}">
+              <div class="species-meta-row">
+                <span class="${badgeClass}">${habitLabel}</span>
+                ${riskBadge}
+              </div>
+              <h4 class="sci-name" style="font-size: 1.05rem;">${sp.name}</h4>
+              <p class="species-note">${sp.note}</p>
+            </article>
+          </div>
+        `;
+      });
+      grid.innerHTML = html;
+    }
+
+    // --- SECTION 4: T5-DW MODE TOGGLE ---
+    function setDwMode(mode) {
+      ['both', 'wet', 'post'].forEach(function (m) {
+        const btn = document.getElementById(`dw-btn-${m}`);
+        if (btn) btn.classList.toggle('is-active', m === mode);
+      });
+      const wetLine = document.getElementById('sma-wet');
+      const postLine = document.getElementById('sma-post');
+      const wetLbl = document.getElementById('lbl-sma-wet');
+      const postLbl = document.getElementById('lbl-sma-post');
+      const noteEl = document.getElementById('dw-mode-note');
+
+      if (wetLine) wetLine.setAttribute('opacity', mode === 'post' ? '0.18' : '1');
+      if (wetLbl) wetLbl.setAttribute('opacity', mode === 'post' ? '0.2' : '1');
+      if (postLine) postLine.setAttribute('opacity', mode === 'wet' ? '0.18' : '1');
+      if (postLbl) postLbl.setAttribute('opacity', mode === 'wet' ? '0.2' : '1');
+
+      if (noteEl) {
+        if (mode === 'wet') {
+          noteEl.innerHTML = `<strong>ಮಳೆಗಾಲ (Wet, n = 27):</strong> SMA ಇಳಿಜಾರು = <span class="mono-code">−0.704 (95% CI: −0.936 to −0.530), R² = 0.511, p &lt; 0.001</span>. ಎಲೆ ಉದುರಿಸುವ (<span class="mono-code">R² = 0.498</span>) ಮತ್ತು ನಿತ್ಯಹರಿದ್ವರ್ಣ (<span class="mono-code">R² = 0.566</span>) ಎರಡರಲ್ಲೂ ನಕಾರಾತ್ಮಕ ಸಂಬಂಧವಿದೆ.`;
+        } else if (mode === 'post') {
+          noteEl.innerHTML = `<strong>ಆರ್ದ್ರೋತ್ತರ (Post-wet, n = 27):</strong> SMA ಇಳಿಜಾರು = <span class="mono-code">−0.655 (95% CI: −0.843 to −0.508), R² = 0.614, p &lt; 0.001</span>. ಎಲೆ ಉದುರಿಸುವ (<span class="mono-code">R² = 0.702</span>) ಮತ್ತು ನಿತ್ಯಹರಿದ್ವರ್ಣ (<span class="mono-code">R² = 0.546</span>) ಎರಡರಲ್ಲೂ ಸ್ಥಿರವಾಗಿದೆ.`;
+        } else {
+          noteEl.innerHTML = `ಹೆಚ್ಚಿನ <span class="mono-code">T5</span> ಇರುವ ಪ್ರಭೇದಗಳು ಕಿರಿದಾದ <span class="mono-code">DW</span> ಹೊಂದಿದ್ದವು. ಎರಡೂ ಋತುಗಳಲ್ಲಿ ಇಳಿಜಾರು ಬದಲಾಗಲಿಲ್ಲ (ಬೂಟ್‌ಸ್ಟ್ರ್ಯಾಪ್ ವ್ಯತ್ಯಾಸ = <span class="mono-code">0.049, 95% CI: −0.143 to 0.258</span>). <strong>ಎಚ್ಚರಿಕೆ:</strong> <span class="mono-code">DW = T95 − T5</span> ಆಗಿರುವುದರಿಂದ ಇದರಲ್ಲಿ ಗಣಿತೀಯ ಅವಲಂಬನೆ ಇದೆ.`;
+        }
+      }
+    }
+
+    // --- SECTION 5: THERMAL SAFETY MARGIN EXPLORER ---
+    function setTsmMode(mode) {
+      currentTsmMode = mode;
+      const btn5 = document.getElementById('tsm-btn-t5');
+      const btn50 = document.getElementById('tsm-btn-t50');
+      if (btn5) btn5.classList.toggle('is-active', mode === 't5');
+      if (btn50) btn50.classList.toggle('is-active', mode === 't50');
+      renderTsmChart();
+    }
+
+    function updateLeafOffset(val) {
+      const num = parseFloat(val);
+      if (isNaN(num)) return;
+      currentLeafOffset = num;
+      const valEl = document.getElementById('leaf-offset-val');
+      if (valEl) valEl.textContent = `+${num.toFixed(1)} °C`;
+      renderTsmChart();
+    }
+
+    function renderTsmChart() {
+      const svg = document.getElementById('tsm-svg');
+      const titleEl = document.getElementById('tsm-chart-title');
+      const captionEl = document.getElementById('tsm-viz-caption');
+      const rRel = document.getElementById('tsm-religiosa');
+      const rMic = document.getElementById('tsm-microcarpa');
+      const rCar = document.getElementById('tsm-careya');
+
+      const off = currentLeafOffset;
+      const relMargin = -2.14 - off;
+      const micMargin = 0.66 - off;
+      const carMargin = 7.03 - off;
+
+      if (rRel) {
+        rRel.textContent = `${relMargin >= 0 ? '+' : ''}${relMargin.toFixed(2)} °C`;
+        rRel.className = relMargin <= 0 ? `readout-val is-danger` : `readout-val is-ochre`;
+      }
+      if (rMic) {
+        rMic.textContent = `${micMargin >= 0 ? '+' : ''}${micMargin.toFixed(2)} °C`;
+        rMic.className = micMargin <= 0 ? `readout-val is-danger` : `readout-val is-ochre`;
+      }
+      if (rCar) {
+        rCar.textContent = `${carMargin >= 0 ? '+' : ''}${carMargin.toFixed(2)} °C`;
+        rCar.className = carMargin <= 0 ? `readout-val is-danger` : `readout-val`;
+      }
+
+      if (!svg) return;
+
+      if (currentTsmMode === 't50') {
+        if (titleEl) titleEl.innerHTML = `ಸಮುದಾಯದ <span class="mono-code">TSM50</span> ಸುರಕ್ಷತಾ ಶ್ರೇಣಿ (27 ಪ್ರಭೇದಗಳು)`;
+        if (captionEl) captionEl.innerHTML = `<span class="mono-code">T50</span> ಆಧಾರದಲ್ಲಿ ಎಲ್ಲಾ 27 ಪ್ರಭೇದಗಳೂ ದೊಡ್ಡ ಸುರಕ್ಷತಾ ಅಂಚು ಹೊಂದಿವೆ (ಮಳೆಗಾಲ: <span class="mono-code">11.24–20.38 °C</span>; ಆರ್ದ್ರೋತ್ತರ: <span class="mono-code">9.01–17.18 °C</span>).`;
+
+        const wetLow = 11.24 - off;
+        const wetHigh = 20.38 - off;
+        const postLow = 9.01 - off;
+        const postHigh = 17.18 - off;
+        const xScale = function (v) { return 180 + v * 15; };
+
+        svg.innerHTML = `
+          <rect x="150" y="30" width="380" height="190" fill="var(--background)" rx="8" />
+          <line x1="${xScale(0)}" y1="30" x2="${xScale(0)}" y2="220" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="4 3" />
+          <text x="${xScale(0)}" y="24" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--error)">0°C (ಮಿತಿ)</text>
+          ${[0, 5, 10, 15, 20].map(function (t) {
+            return `<line x1="${xScale(t)}" y1="30" x2="${xScale(t)}" y2="220" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="2 3" />
+                    <text x="${xScale(t)}" y="238" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">+${t}°</text>`;
+          }).join('')}
+
+          <text x="140" y="95" text-anchor="end" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">ಮಳೆಗಾಲ (Wet)</text>
+          <rect x="${xScale(wetLow)}" y="78" width="${Math.max(4, xScale(wetHigh) - xScale(wetLow))}" height="24" rx="6" fill="var(--data-1)" />
+          <text x="${xScale(wetHigh) + 6}" y="94" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-1)">${wetLow.toFixed(1)}–${wetHigh.toFixed(1)}°C</text>
+
+          <text x="140" y="160" text-anchor="end" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">ಆರ್ದ್ರೋತ್ತರ (Post-wet)</text>
+          <rect x="${xScale(postLow)}" y="143" width="${Math.max(4, xScale(postHigh) - xScale(postLow))}" height="24" rx="6" fill="var(--data-2)" />
+          <text x="${xScale(postHigh) + 6}" y="159" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-2)">${postLow.toFixed(1)}–${postHigh.toFixed(1)}°C</text>
+          <text x="340" y="264" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">ಗಾಳಿಯ P90 ಮಾನದಂಡಕ್ಕಿಂತ ಮೇಲಿನ T50 ಅಂತರ (°C)</text>
+        `;
+        return;
+      }
+
+      // TSM5 mode: exact documented species bars
+      if (titleEl) titleEl.innerHTML = `ವರದಿಯಾದ ಪ್ರಮುಖ ಪ್ರಭೇದಗಳ <span class="mono-code">TSM5</span> ಅಂಚುಗಳು`;
+      if (captionEl) captionEl.innerHTML = `<span class="sci-name">Ficus microcarpa</span> (+0.66 °C) ಮತ್ತು <span class="sci-name">F. religiosa</span> (−2.14 °C) ಆರ್ದ್ರೋತ್ತರ ಅವಧಿಯಲ್ಲಿ ಶೂನ್ಯಕ್ಕೆ ತೀರಾ ಹತ್ತಿರವಿದ್ದವು. ಎಲೆ-ಗಾಳಿ ತಾಪಮಾನ ವ್ಯತ್ಯಾಸ +${off.toFixed(1)} °C ಸೇರಿಸಿದಾಗ ಅಂಚುಗಳು ಮತ್ತಷ್ಟು ಕುಸಿಯುತ್ತವೆ.`;
+
+      const items = [
+        { name: `F. religiosa (Post-wet)`, val: -2.14 - off, y: 52 },
+        { name: `F. microcarpa (Post-wet)`, val: 0.66 - off, y: 94 },
+        { name: `F. benghalensis (Wet)`, val: 0.93 - off, y: 136 },
+        { name: `Careya arborea (Wet)`, val: 4.31 - off, y: 178 },
+        { name: `Careya arborea (Post-wet)`, val: 7.03 - off, y: 220 }
+      ];
+
+      // X scale from -9 to +9: zero at x = 350, 1C = 20px
+      const zeroX = 350;
+      const pxPerDeg = 20;
+      let barsHtml = `
+        <rect x="170" y="28" width="365" height="218" fill="var(--background)" rx="8" />
+        ${[-8, -4, 0, 4, 8].map(function (t) {
+          const x = zeroX + t * pxPerDeg;
+          return `<line x1="${x}" y1="28" x2="${x}" y2="246" stroke="${t === 0 ? 'var(--on-surface)' : 'var(--outline-variant)'}" stroke-width="${t === 0 ? '1.6' : '1'}" stroke-dasharray="${t === 0 ? '0' : '3 3'}" />
+                  <text x="${x}" y="264" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">${t > 0 ? '+' + t : t}°C</text>`;
+        }).join('')}
+        <text x="${zeroX}" y="20" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-surface)">ಸುರಕ್ಷತಾ ಗೆರೆ (0°C)</text>
+      `;
+
+      items.forEach(function (it) {
+        const w = Math.abs(it.val) * pxPerDeg;
+        const x = it.val >= 0 ? zeroX : zeroX - w;
+        const color = it.val < 0 ? `var(--error)` : (it.val < 1.5 ? `var(--data-2)` : `var(--data-1)`);
+        const lblX = it.val >= 0 ? x + w + 6 : x - 6;
+        const anchor = it.val >= 0 ? `start` : `end`;
+        barsHtml += `
+          <text x="162" y="${it.y + 15}" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)">${it.name}</text>
+          <rect x="${x.toFixed(1)}" y="${it.y}" width="${Math.max(3, w).toFixed(1)}" height="20" rx="4" fill="${color}" />
+          <text x="${lblX.toFixed(1)}" y="${it.y + 14}" text-anchor="${anchor}" font-family="var(--font-label)" font-size="11" font-weight="700" fill="${color}">${it.val >= 0 ? '+' : ''}${it.val.toFixed(2)}°</text>
+        `;
+      });
+
+      svg.innerHTML = barsHtml;
+    }
+
+    // --- INIT & SCROLL REVEAL ---
+    function initScrollReveals() {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      const io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      els.forEach(function (el) { io.observe(el); });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      initCurveAxis();
+      renderCurve();
+      showStatMetric('t5');
+      filterSpecies('all');
+      renderTsmChart();
+      initScrollReveals();
+    });
+  </script>
+</body>
+</html>
