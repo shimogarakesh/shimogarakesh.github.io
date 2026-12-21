@@ -1,0 +1,2388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="showroom">
+  <title>PSII Thermal Tolerance Fitting &amp; Visualisation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Showroom) */
+      --background: #fbfbfd;
+      --surface-container-low: #f5f5f7;
+      --surface-container: #e8e8ed;
+      --surface-container-high: #dcdce1;
+      --surface-sticky: rgba(251, 251, 253, 0.94);
+
+      /* Ink */
+      --on-surface: #1d1d1f;
+      --on-surface-variant: #6e6e73;
+
+      /* Rules */
+      --outline: #d2d2d7;
+      --outline-variant: #e5e5ea;
+
+      /* Accents */
+      --primary: #006bd6;
+      --primary-hover: #0058b0;
+      --on-primary: #ffffff;
+      --primary-container: #e8f1fd;
+      --on-primary-container: #0058b0;
+      --secondary: #bf4800;
+      --secondary-container: #fdf0e8;
+      --tertiary: #1d1d1f;
+      --error: #d70015;
+      --error-container: #fdebec;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #248a3d;
+      --positive-container: #eaf6ed;
+      --warning: #b25000;
+      --warning-container: #fdf3e7;
+      --focus: #006bd6;
+
+      /* Data series */
+      --data-1: #006bd6;
+      --data-2: #bf4800;
+      --data-3: #248a3d;
+      --data-4: #8944ab;
+      --data-4-container: #f5eef9;
+      --data-context: #aeaeb2;
+      --data-point-fill: rgba(29, 29, 31, 0.72);
+      --data-area: rgba(0, 107, 214, 0.08);
+      --dw-band: rgba(0, 107, 214, 0.06);
+
+      /* Fonts */
+      --font-headline: 'Inter Tight', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Inter', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 9999px;
+      --rounded-md: 0.75rem;
+      --rounded-lg: 1.25rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --headline-tracking: -0.035em;
+      --subhead-tracking: -0.02em;
+      --figure-tracking: -0.03em;
+      --tile-shadow-hover: 0 8px 28px rgba(0, 0, 0, 0.08);
+      --sticky-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      --chevron: " \203A";
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.85rem, 1.4rem + 1.6vw, 2.65rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    .eyebrow {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs);
+    }
+
+    /* 1. Centered headline stack */
+    .headline-stack {
+      text-align: center;
+      padding-block: var(--space-lg) var(--space-sm);
+    }
+    .headline-stack h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: var(--headline-tracking);
+      line-height: 1.06;
+      color: var(--on-surface);
+      margin: 0 auto;
+      max-width: 24ch;
+    }
+    .headline-stack .lede {
+      color: var(--on-surface-variant);
+      max-width: 56ch;
+      margin: var(--space-md) auto 0;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .section-header h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: var(--subhead-tracking);
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-header p {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      max-width: 62ch;
+    }
+
+    /* 2. Borderless rounded tiles */
+    .tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+
+    /* Protocol Timeline */
+    .timeline-track {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .step-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-md);
+      border: 0;
+      border-radius: var(--rounded-md);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .step-pill:hover {
+      background: var(--surface-container);
+    }
+    .step-pill.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--tile-shadow-hover);
+    }
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .step-pill.active .step-num {
+      color: var(--primary-container);
+    }
+    .step-title {
+      font-family: var(--font-headline);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+
+    .protocol-detail {
+      margin-top: var(--space-md);
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    .protocol-detail-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+    .chip.neutral {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .chip.orange {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+    .chip.green {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .chip.purple {
+      background: var(--data-4-container);
+      color: var(--data-4);
+    }
+    .protocol-detail h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin: 0 0 var(--space-xs);
+    }
+    .protocol-detail p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      font-size: 0.9375rem;
+    }
+    .protocol-nav {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Buttons & Segmented Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-lg);
+      border-radius: var(--rounded);
+      border: 0;
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-compact {
+      min-height: 36px;
+      padding: 0 var(--space-md);
+      font-size: 0.8125rem;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .segmented {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      gap: 2px;
+    }
+    .seg-btn {
+      min-height: 38px;
+      padding: 0 var(--space-md);
+      border: 0;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+    .seg-btn:hover {
+      color: var(--on-surface);
+    }
+    .seg-btn.active {
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    /* Simulator Two-Column Workspace */
+    .sim-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+    }
+    .sim-visual-col {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .sim-controls-col {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Chart Tile */
+    .chart-tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .chart-title-wrap h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin: 0;
+    }
+    .chart-subtitle {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 2px 0 0;
+    }
+    .fit-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .stat-pill {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: 0.25rem 0.625rem;
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-pill.warning {
+      background: var(--warning-container);
+      color: var(--warning);
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-sm);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+    }
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: var(--rounded-full);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .legend-line {
+      width: 16px;
+      height: 2.5px;
+      border-radius: var(--rounded-full);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .legend-dot.t5 { background: var(--data-3); }
+    .legend-dot.t50 { background: var(--data-2); }
+    .legend-dot.t95 { background: var(--data-4); }
+    .legend-dot.pts { background: var(--on-surface); opacity: 0.72; }
+    .legend-line.curve { background: var(--data-1); }
+
+    .chart-container {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-sm);
+    }
+    .chart-container svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .chart-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: var(--tertiary);
+      color: var(--background);
+      padding: 0.45rem 0.7rem;
+      border-radius: var(--rounded-md);
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      line-height: 1.4;
+      opacity: 0;
+      transition: opacity var(--dur-micro) var(--ease-out);
+      z-index: 15;
+      white-space: nowrap;
+    }
+    .chart-tooltip.visible { opacity: 1; }
+
+    .limit-banner {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-md);
+      background: var(--warning-container);
+      color: var(--warning);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      display: none;
+    }
+    .limit-banner.visible { display: block; }
+
+    /* KPI Summary Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .kpi-tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      text-align: center;
+    }
+    .kpi-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
+      font-weight: 700;
+      letter-spacing: var(--figure-tracking);
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-sub {
+      margin-top: var(--space-xs);
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Live Parameterized Equations Card (at top of sliders) */
+    .eq-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .eq-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .eq-card-header h3 {
+      font-family: var(--font-headline);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+    .eq-block {
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-sm);
+    }
+    .eq-block:last-of-type { margin-bottom: var(--space-sm); }
+    .eq-caption {
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .eq-math {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+      overflow-x: auto;
+      font-variant-numeric: tabular-nums;
+    }
+    .eq-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      text-align: center;
+      line-height: 1.2;
+    }
+    .eq-num {
+      padding: 0 4px 2px;
+      border-bottom: 1.5px solid var(--on-surface);
+    }
+    .eq-den {
+      padding: 2px 4px 0;
+    }
+    .p-val {
+      font-weight: 600;
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+    .p-a { background: var(--primary-container); color: var(--on-primary-container); }
+    .p-t5 { background: var(--positive-container); color: var(--positive); }
+    .p-dw { background: var(--surface-container); color: var(--on-surface); }
+    .p-d { background: var(--data-4-container); color: var(--data-4); }
+    .p-t50 { background: var(--secondary-container); color: var(--secondary); }
+
+    .derived-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    /* Sliders Panel */
+    .sliders-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .slider-field {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .slider-field.is-disabled {
+      opacity: 0.48;
+      pointer-events: none;
+    }
+    .slider-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .slider-label-wrap label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .slider-hint {
+      display: block;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .num-input-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .num-input {
+      width: 78px;
+      min-height: 36px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .num-input:focus {
+      border-color: var(--primary);
+      outline: 2px solid var(--primary-container);
+    }
+    .unit-tag {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      min-width: 22px;
+    }
+
+    input[type="range"].apple-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 28px;
+      background: transparent;
+      cursor: pointer;
+      margin: 0;
+    }
+    input[type="range"].apple-slider::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: var(--rounded);
+      background: var(--surface-container-high);
+    }
+    input[type="range"].apple-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: var(--rounded-full);
+      background: var(--background);
+      border: 2px solid var(--primary);
+      margin-top: -8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+    input[type="range"].apple-slider:hover::-webkit-slider-thumb {
+      transform: scale(1.08);
+    }
+    input[type="range"].apple-slider::-moz-range-track {
+      height: 6px;
+      border-radius: var(--rounded);
+      background: var(--surface-container-high);
+    }
+    input[type="range"].apple-slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: var(--rounded-full);
+      background: var(--background);
+      border: 2px solid var(--primary);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+    }
+    .range-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .presets-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding-top: var(--space-xs);
+    }
+
+    /* Custom Data Input Drawer / Panel */
+    .data-panel {
+      display: none;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .data-panel.visible {
+      display: grid;
+    }
+    .data-panel-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .data-table-wrap {
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      max-height: 320px;
+      overflow-y: auto;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+    table.data-table th {
+      text-align: left;
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    table.data-table td {
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    table.data-table tr:last-child td { border-bottom: 0; }
+    .cell-input {
+      width: 100%;
+      min-height: 36px;
+      padding: 0 var(--space-sm);
+      border-radius: 8px;
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+    }
+    .csv-box-wrap {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .csv-box-wrap label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    textarea.csv-textarea {
+      width: 100%;
+      min-height: 180px;
+      padding: var(--space-md);
+      border-radius: var(--rounded-md);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    .inline-msg {
+      font-size: 0.8125rem;
+      min-height: 1.25em;
+      color: var(--on-surface-variant);
+    }
+    .inline-msg.error { color: var(--error); }
+    .inline-msg.success { color: var(--positive); }
+
+    /* Reference Cards (Collapsible) */
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: start;
+    }
+    details.ref-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+    details.ref-card:hover {
+      box-shadow: var(--tile-shadow-hover);
+    }
+    details.ref-card summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 44px;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--on-surface);
+    }
+    details.ref-card summary::-webkit-details-marker { display: none; }
+    .summary-chevron {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1rem;
+      transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    details.ref-card[open] .summary-chevron {
+      transform: rotate(90deg);
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .ref-body {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .ref-body p, .ref-body ul {
+      margin: 0;
+    }
+    .ref-body ul {
+      padding-left: 1.2rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .ref-formula {
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--on-surface);
+      overflow-x: auto;
+    }
+
+    footer {
+      text-align: center;
+      padding: var(--space-lg) 0 var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+    }
+
+    /* D3 SVG element styling via CSS tokens */
+    .axis-line { stroke: var(--outline); stroke-width: 1; }
+    .grid-line { stroke: var(--outline-variant); stroke-width: 1; }
+    .axis-text { fill: var(--on-surface-variant); font-family: var(--font-mono); font-size: 11px; }
+    .axis-label { fill: var(--on-surface); font-family: var(--font-label); font-size: 12px; font-weight: 600; }
+    .curve-area { fill: var(--data-area); }
+    .curve-path { fill: none; stroke: var(--data-1); stroke-width: 2.75; stroke-linecap: round; }
+    .dw-band { fill: var(--dw-band); }
+    .marker-drop-t5 { stroke: var(--data-3); stroke-width: 1.5; stroke-dasharray: 4 3; }
+    .marker-drop-t50 { stroke: var(--data-2); stroke-width: 1.5; stroke-dasharray: 4 3; }
+    .marker-drop-t95 { stroke: var(--data-4); stroke-width: 1.5; stroke-dasharray: 4 3; }
+    .marker-dot-t5 { fill: var(--data-3); stroke: var(--background); stroke-width: 2; }
+    .marker-dot-t50 { fill: var(--data-2); stroke: var(--background); stroke-width: 2; }
+    .marker-dot-t95 { fill: var(--data-4); stroke: var(--background); stroke-width: 2; }
+    .disc-point { fill: var(--data-point-fill); stroke: var(--background); stroke-width: 1.5; cursor: pointer; }
+    .disc-point.custom { fill: var(--on-surface); stroke: var(--background); stroke-width: 1.75; }
+    .badge-bg-t5 { fill: var(--data-3); }
+    .badge-bg-t50 { fill: var(--data-2); }
+    .badge-bg-t95 { fill: var(--data-4); }
+    .badge-text { fill: var(--on-primary); font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; }
+    .dw-span-line { stroke: var(--on-surface-variant); stroke-width: 1.25; }
+    .dw-span-label { fill: var(--on-surface); font-family: var(--font-mono); font-size: 11px; font-weight: 600; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive: Tablet & Mobile Sticky Curve while sliding parameters */
+    @media (max-width: 960px) {
+      .timeline-track {
+        grid-template-columns: repeat(5, minmax(150px, 1fr));
+        overflow-x: auto;
+        padding-bottom: var(--space-xs);
+        scroll-snap-type: x proximity;
+      }
+      .step-pill { scroll-snap-align: start; }
+      .protocol-detail { grid-template-columns: 1fr; }
+      .sim-workspace { grid-template-columns: 1fr; }
+      .data-panel-grid { grid-template-columns: 1fr; }
+
+      /* Pin the chart + KPI strip at the top of viewport on mobile so curves remain visible while sliding */
+      .sim-visual-col {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: var(--surface-sticky);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        padding: var(--space-xs) 0 var(--space-sm);
+        border-radius: var(--rounded-lg);
+        box-shadow: var(--sticky-shadow);
+      }
+      .chart-tile {
+        padding: var(--space-md);
+      }
+      .chart-container {
+        min-height: 220px;
+        height: 220px;
+      }
+      .kpi-tile {
+        padding: var(--space-sm) var(--space-xs);
+      }
+      .kpi-value {
+        font-size: 1.15rem;
+      }
+      .kpi-sub {
+        font-size: 0.6875rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm);
+        gap: var(--space-lg);
+      }
+      .tile, .eq-card, .sliders-card {
+        padding: var(--space-md);
+      }
+      .chart-legend {
+        gap: var(--space-xs) var(--space-sm);
+      }
+      .toolbar-row {
+        gap: var(--space-sm);
+      }
+      .seg-btn {
+        padding: 0 var(--space-sm);
+        font-size: 0.75rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Hero Header -->
+    <header class="headline-stack">
+      <p class="eyebrow">Photosystem II Ecophysiology Lab</p>
+      <h1>Thermal tolerance fitting &amp; threshold extraction</h1>
+      <p class="lede">Walk through the in vitro leaf-disc heat assay, then adjust damage onset (T₅) and decline width (DW) or fit your own Fv/Fm measurements in real time.</p>
+    </header>
+
+    <!-- Section 1: In Vitro Lab Protocol Timeline -->
+    <section aria-labelledby="protocol-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="protocol-heading">In vitro heat-treatment protocol</h2>
+          <p>Select any stage to inspect its experimental setup and physiological purpose prior to curve fitting.</p>
+        </div>
+      </div>
+
+      <div class="tile">
+        <div class="timeline-track" role="tablist" aria-label="In vitro PSII heat tolerance protocol steps">
+          <button type="button" class="step-pill active" role="tab" aria-selected="true" id="step-btn-0" onclick="selectProtocolStep(0)">
+            <span class="step-num">Step 01</span>
+            <span class="step-title">Leaf discs &amp; heat batches</span>
+          </button>
+          <button type="button" class="step-pill" role="tab" aria-selected="false" id="step-btn-1" onclick="selectProtocolStep(1)">
+            <span class="step-num">Step 02</span>
+            <span class="step-title">24 h lab incubation</span>
+          </button>
+          <button type="button" class="step-pill" role="tab" aria-selected="false" id="step-btn-2" onclick="selectProtocolStep(2)">
+            <span class="step-num">Step 03</span>
+            <span class="step-title">Dark adaptation</span>
+          </button>
+          <button type="button" class="step-pill" role="tab" aria-selected="false" id="step-btn-3" onclick="selectProtocolStep(3)">
+            <span class="step-num">Step 04</span>
+            <span class="step-title">PAM Fv/Fm assay</span>
+          </button>
+          <button type="button" class="step-pill" role="tab" aria-selected="false" id="step-btn-4" onclick="selectProtocolStep(4)">
+            <span class="step-num">Step 05</span>
+            <span class="step-title">Fitting &amp; thresholds</span>
+          </button>
+        </div>
+
+        <div class="protocol-detail" id="protocol-detail" role="tabpanel" aria-labelledby="step-btn-0">
+          <div>
+            <div class="protocol-detail-meta" id="protocol-meta"></div>
+            <h3 id="protocol-title"></h3>
+            <p id="protocol-desc"></p>
+          </div>
+          <div class="protocol-nav">
+            <button type="button" class="btn btn-secondary btn-compact" id="prev-step-btn" onclick="stepProtocol(-1)">Previous</button>
+            <button type="button" class="btn btn-primary btn-compact" id="next-step-btn" onclick="stepProtocol(1)">Next step</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Thermal Response Curve Simulator -->
+    <section aria-labelledby="simulator-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="simulator-heading">Thermal response curve simulator &amp; fitter</h2>
+          <p>Slide qy,max, T₅, and DW to shift the curve and sample leaf discs, or load custom observations to run nonlinear regression.</p>
+        </div>
+      </div>
+
+      <div class="toolbar-row">
+        <div class="control-group">
+          <div class="segmented" role="group" aria-label="Operating mode">
+            <button type="button" class="seg-btn active" id="mode-sim-btn" onclick="setAppMode('simulator')">Interactive simulator</button>
+            <button type="button" class="seg-btn" id="mode-custom-btn" onclick="setAppMode('custom')">Fit custom data</button>
+          </div>
+          <div class="segmented" role="group" aria-label="Logistic curve model">
+            <button type="button" class="seg-btn active" id="model-3pl-btn" onclick="setCurveModel('3pl')">3-Parameter (d = 0)</button>
+            <button type="button" class="seg-btn" id="model-4pl-btn" onclick="setCurveModel('4pl')">4-Parameter (free d)</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <button type="button" class="btn btn-secondary btn-compact" onclick="applyPreset('reference')">Reference leaf</button>
+          <button type="button" class="btn btn-secondary btn-compact" onclick="applyPreset('tolerant')">Heat-tolerant</button>
+          <button type="button" class="btn btn-secondary btn-compact" onclick="applyPreset('sensitive')">Sensitive onset</button>
+        </div>
+      </div>
+
+      <div class="sim-workspace">
+        <!-- Left (and sticky on mobile): Plot + Live KPI Tiles -->
+        <div class="sim-visual-col">
+          <div class="chart-tile">
+            <div class="chart-header">
+              <div class="chart-title-wrap">
+                <h3>PSII quantum yield (Fv/Fm) vs. temperature</h3>
+                <p class="chart-subtitle" id="chart-mode-caption">Simulated leaf-disc replicates tracking live curve parameters</p>
+              </div>
+              <div class="fit-badges">
+                <span class="stat-pill" id="badge-r2">R² = 0.994</span>
+                <span class="stat-pill" id="badge-rmse">RMSE = 0.015</span>
+              </div>
+            </div>
+
+            <div class="chart-legend" aria-label="Chart legend">
+              <span class="legend-item"><span class="legend-dot pts"></span>Leaf-disc Fv/Fm</span>
+              <span class="legend-item"><span class="legend-line curve"></span>Fitted logistic</span>
+              <span class="legend-item"><span class="legend-dot t5"></span>T₅ onset</span>
+              <span class="legend-item"><span class="legend-dot t50"></span>T₅₀ midpoint</span>
+              <span class="legend-item"><span class="legend-dot t95"></span>T₉₅ limit</span>
+            </div>
+
+            <div class="chart-container" id="chart-container">
+              <div class="chart-tooltip" id="chart-tooltip" role="status" aria-live="polite"></div>
+            </div>
+
+            <div class="limit-banner" id="limit-banner" role="alert"></div>
+          </div>
+
+          <div class="kpi-grid" aria-label="Extracted thermal thresholds">
+            <div class="kpi-tile">
+              <div class="kpi-label"><span class="legend-dot t5"></span>T₅ (Tcrit onset)</div>
+              <div class="kpi-value" id="kpi-t5-temp">41.5 °C</div>
+              <div class="kpi-sub" id="kpi-t5-fv">Fv/Fm = 0.760</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label"><span class="legend-dot t50"></span>T₅₀ (Midpoint)</div>
+              <div class="kpi-value" id="kpi-t50-temp">46.0 °C</div>
+              <div class="kpi-sub" id="kpi-t50-fv">Fv/Fm = 0.400</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label"><span class="legend-dot t95"></span>T₉₅ (95% loss)</div>
+              <div class="kpi-value" id="kpi-t95-temp">50.5 °C</div>
+              <div class="kpi-sub" id="kpi-t95-fv">Fv/Fm = 0.040</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Live Equations (above sliders) + Sliders -->
+        <div class="sim-controls-col">
+          <!-- Live Equation Representation above the sliders -->
+          <div class="eq-card" aria-live="polite">
+            <div class="eq-card-header">
+              <h3 id="eq-card-title">Live 3-parameter logistic equations</h3>
+              <span class="chip neutral" id="eq-model-tag">d fixed at 0.00</span>
+            </div>
+
+            <div class="eq-block">
+              <div class="eq-caption">1. Threshold-parameterized form (driven by qy,max, T₅ &amp; DW)</div>
+              <div class="eq-math" id="eq-threshold-html"></div>
+            </div>
+
+            <div class="eq-block">
+              <div class="eq-caption">2. Standard inflection / Tiwari Eq. (1) form (a, b, T₅₀, ln c)</div>
+              <div class="eq-math" id="eq-standard-html"></div>
+            </div>
+
+            <div class="derived-row">
+              <span class="chip orange" id="chip-t50">T₅₀ = 46.0 °C</span>
+              <span class="chip neutral" id="chip-b">b = 0.654 °C⁻¹</span>
+              <span class="chip neutral" id="chip-lnc">ln c = 30.10</span>
+            </div>
+          </div>
+
+          <!-- Parameter Sliders (qy,max, T5, DW, and d in 4PL — NO T50 slider) -->
+          <div class="sliders-card">
+            <div class="slider-field">
+              <div class="slider-top">
+                <div class="slider-label-wrap">
+                  <label for="slider-qymax">Upper asymptote (qy,max — healthy Fv/Fm)</label>
+                  <span class="slider-hint">Slides down to 0.00 to inspect fit collapse limits</span>
+                </div>
+                <div class="num-input-wrap">
+                  <input type="number" class="num-input" id="input-qymax" min="0" max="0.85" step="0.01" value="0.80" oninput="syncQymaxFromNumber(this.value)" aria-label="Upper asymptote numeric value">
+                  <span class="unit-tag"></span>
+                </div>
+              </div>
+              <input type="range" class="apple-slider" id="slider-qymax" min="0" max="0.85" step="0.01" value="0.80" oninput="syncQymaxFromSlider(this.value)" aria-label="Upper asymptote slider">
+              <div class="range-ticks"><span>0.00</span><span>0.40</span><span>0.80 (healthy)</span><span>0.85</span></div>
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-top">
+                <div class="slider-label-wrap">
+                  <label for="slider-t5">Damage onset temperature (T₅ / Tcrit)</label>
+                  <span class="slider-hint">Temperature at 5% Fv/Fm decline from upper asymptote</span>
+                </div>
+                <div class="num-input-wrap">
+                  <input type="number" class="num-input" id="input-t5" min="30" max="52" step="0.1" value="41.5" oninput="syncT5FromNumber(this.value)" aria-label="T5 onset numeric value">
+                  <span class="unit-tag">°C</span>
+                </div>
+              </div>
+              <input type="range" class="apple-slider" id="slider-t5" min="30" max="52" step="0.1" value="41.5" oninput="syncT5FromSlider(this.value)" aria-label="T5 onset slider">
+              <div class="range-ticks"><span>30 °C</span><span>38 °C</span><span>45 °C</span><span>52 °C</span></div>
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-top">
+                <div class="slider-label-wrap">
+                  <label for="slider-dw">Decline width (DW = T₉₅ − T₅)</label>
+                  <span class="slider-hint">Narrow DW = abrupt failure; wide DW = buffered decline</span>
+                </div>
+                <div class="num-input-wrap">
+                  <input type="number" class="num-input" id="input-dw" min="2" max="22" step="0.1" value="9.0" oninput="syncDWFromNumber(this.value)" aria-label="Decline width numeric value">
+                  <span class="unit-tag">°C</span>
+                </div>
+              </div>
+              <input type="range" class="apple-slider" id="slider-dw" min="2" max="22" step="0.1" value="9.0" oninput="syncDWFromSlider(this.value)" aria-label="Decline width slider">
+              <div class="range-ticks"><span>2 °C (steep)</span><span>9 °C</span><span>15 °C</span><span>22 °C (gradual)</span></div>
+            </div>
+
+            <div class="slider-field is-disabled" id="field-lower-d">
+              <div class="slider-top">
+                <div class="slider-label-wrap">
+                  <label for="slider-d">Lower asymptote (d — residual Fv/Fm floor)</label>
+                  <span class="slider-hint" id="d-hint">Fixed at 0.00 in 3-parameter mode</span>
+                </div>
+                <div class="num-input-wrap">
+                  <input type="number" class="num-input" id="input-d" min="0" max="0.30" step="0.01" value="0.04" oninput="syncDFromNumber(this.value)" aria-label="Lower asymptote numeric value">
+                  <span class="unit-tag"></span>
+                </div>
+              </div>
+              <input type="range" class="apple-slider" id="slider-d" min="0" max="0.30" step="0.01" value="0.04" oninput="syncDFromSlider(this.value)" aria-label="Lower asymptote slider">
+              <div class="range-ticks"><span>0.00</span><span>0.10</span><span>0.20</span><span>0.30</span></div>
+            </div>
+
+            <div class="presets-row" id="custom-refit-row" style="display: none;">
+              <button type="button" class="btn btn-primary btn-compact" onclick="runNonlinearFit()">Re-fit curve to loaded data</button>
+              <button type="button" class="btn btn-secondary btn-compact" onclick="exportFittedCsv()">Export CSV</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Custom Data Input Mode Panel -->
+      <div class="data-panel" id="custom-data-panel">
+        <div class="toolbar-row" style="margin-bottom: 0;">
+          <div>
+            <h3 style="font-family: var(--font-headline); margin: 0; font-size: var(--subhead-size);">Custom leaf-disc data &amp; automated nonlinear fitter</h3>
+            <p style="margin: 2px 0 0; font-size: 0.875rem; color: var(--on-surface-variant);">Edit table rows or paste CSV (Temperature °C, Fv/Fm). Loading data automatically fits the selected 3PL or 4PL model.</p>
+          </div>
+          <div class="control-group">
+            <button type="button" class="btn btn-secondary btn-compact" onclick="loadSampleDataset('tropical')">Sample: Tropical evergreen</button>
+            <button type="button" class="btn btn-secondary btn-compact" onclick="loadSampleDataset('ficus')">Sample: Sensitive Ficus</button>
+            <button type="button" class="btn btn-primary btn-compact" onclick="runNonlinearFit()">Fit curve now</button>
+          </div>
+        </div>
+
+        <div class="data-panel-grid">
+          <div>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Temp (°C)</th>
+                    <th scope="col">Fv/Fm</th>
+                    <th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="custom-table-body"></tbody>
+              </table>
+            </div>
+            <div style="display: flex; gap: var(--space-sm); margin-top: var(--space-sm);">
+              <button type="button" class="btn btn-secondary btn-compact" onclick="addDataRow()">Add row</button>
+              <button type="button" class="btn btn-secondary btn-compact" onclick="clearDataRows(this)">Reset sample rows</button>
+            </div>
+          </div>
+
+          <div class="csv-box-wrap">
+            <label for="csv-paste-input">Paste CSV or whitespace-separated pairs (Temp, Fv/Fm)</label>
+            <textarea id="csv-paste-input" class="csv-textarea" placeholder="25, 0.81&#10;35, 0.80&#10;40, 0.78&#10;44, 0.68&#10;48, 0.31&#10;52, 0.06&#10;60, 0.02"></textarea>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+              <button type="button" class="btn btn-primary btn-compact" onclick="applyCsvAndFit()">Load CSV &amp; fit</button>
+              <span class="inline-msg" id="custom-data-msg" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Collapsible Reference Cards -->
+    <section aria-labelledby="ref-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="ref-heading">Ecophysiological &amp; mathematical reference</h2>
+          <p>Expand each card to review chlorophyll fluorescence baselines, threshold definitions, and curve equations.</p>
+        </div>
+      </div>
+
+      <div class="ref-grid">
+        <details class="ref-card" open>
+          <summary>
+            <span>Why healthy leaves sit near 0.80 Fv/Fm</span>
+            <span class="summary-chevron" aria-hidden="true">&#8250;</span>
+          </summary>
+          <div class="ref-body">
+            <p>In dark-adapted, unstressed vascular plant leaves, the maximum quantum efficiency of Photosystem II (PSII) photochemistry is calculated as <strong>Fv/Fm = (Fm − Fo) / Fm</strong>, where <strong>Fo</strong> is minimal fluorescence (all reaction centres open) and <strong>Fm</strong> is maximal fluorescence under a saturating pulse.</p>
+            <p>Healthy tropical and temperate leaves consistently exhibit an upper asymptote (<strong>qy,max</strong>) around <strong>0.78–0.83</strong> because PSII intrinsic charge-separation efficiency is evolutionarily conserved. Under acute heat stress, thylakoid membranes become fluid, LHCII complexes dissociate from the PSII core (raising Fo), and the oxygen-evolving complex and D1 reaction-centre protein denature (lowering Fm), driving Fv/Fm steeply downward.</p>
+          </div>
+        </details>
+
+        <details class="ref-card">
+          <summary>
+            <span>Definitions of T₅ (Tcrit), T₅₀ &amp; T₉₅</span>
+            <span class="summary-chevron" aria-hidden="true">&#8250;</span>
+          </summary>
+          <div class="ref-body">
+            <ul>
+              <li><strong>T₅ (Tcrit — Damage onset):</strong> Temperature at which Fv/Fm drops by 5% of the fitted decline amplitude below qy,max (0.95 × qy,max in the 3PL model). Marks the threshold where irreversible membrane and reaction-centre disruption begins.</li>
+              <li><strong>T₅₀ (Damage midpoint):</strong> Temperature at which Fv/Fm declines by 50% of the response amplitude (inflection point of the logistic curve; 0.50 × qy,max in 3PL). Widely used to compare species-level PSII thermotolerance.</li>
+              <li><strong>T₉₅ (Near-complete loss):</strong> Temperature at which Fv/Fm has fallen by 95% toward the lower asymptote (0.05 × qy,max in 3PL).</li>
+              <li><strong>DW (Decline width = T₉₅ − T₅):</strong> Temperature span over which Fv/Fm collapses from 95% to 5%. Narrow DW indicates abrupt PSII failure after onset, whereas wide DW indicates a more buffered decline.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="ref-card">
+          <summary>
+            <span>3-Parameter vs. 4-Parameter equations</span>
+            <span class="summary-chevron" aria-hidden="true">&#8250;</span>
+          </summary>
+          <div class="ref-body">
+            <p><strong>3-Parameter Logistic (3PL, lower asymptote d = 0):</strong></p>
+            <div class="ref-formula">f(T) = a / (1 + exp(b · T − ln c)) = a / (1 + exp(b · (T − T₅₀)))</div>
+            <p>Used when 24 h post-heat incubation drives damaged discs completely to zero Fv/Fm. Here <strong>a = qy,max</strong>, <strong>b = 2·ln(19) / DW</strong>, <strong>T₅₀ = T₅ + DW / 2</strong>, and <strong>ln c = b · T₅₀</strong>.</p>
+            <p><strong>4-Parameter Logistic (4PL, free lower asymptote d):</strong></p>
+            <div class="ref-formula">f(T) = d + (a − d) / (1 + exp(b · (T − T₅₀)))</div>
+            <p>Adds a lower asymptote <strong>d</strong> when severely heated discs retain a small non-zero residual fluorescence ratio. Thresholds are evaluated along the fitted span <strong>(a − d)</strong> so T₅, T₅₀ = T₅ + DW/2, and T₉₅ = T₅ + DW remain consistent across both models.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      Grounded in the in vitro chlorophyll a fluorescence protocol and three-parameter logistic framework of Tiwari et al. (2026), Bhadra Reserve Forest, Central Western Ghats.
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const LN19 = Math.log(19);
+    const TWO_LN19 = 2 * LN19;
+
+    const PROTOCOL_STEPS = [
+      {
+        title: `Leaf disc excision & controlled heat batches`,
+        chips: [`20 mm diameter discs`, `25 °C control + 35–60 °C`, `≥ 3 discs per batch`],
+        desc: `Circular 20 mm leaf discs are excised underwater (avoiding the midrib) from sun-exposed mature leaves, wrapped in moist tissue inside 50 × 60 mm plastic bags with a thin water film to prevent anaerobiosis, and immersed in pre-heated thermos flasks monitored with a calibrated K-type thermocouple at 25 °C (control) and 35, 40, 42, 44, 46, 48, 50, 52, and 60 °C.`
+      },
+      {
+        title: `24-hour laboratory recovery incubation`,
+        chips: [`24 h in petri dishes`, `Hydrated tissue paper`, `Latent damage expression`],
+        desc: `After heat exposure, leaf discs are transferred to petri dishes lined with damp tissue paper and water and incubated for 24 h under laboratory conditions. This waiting period separates transient, reversible thermal quenching from irreversible damage to PSII reaction centres and thylakoid membranes.`
+      },
+      {
+        title: `Dark adaptation in aluminium envelopes`,
+        chips: [`Tap-dried discs`, `Aluminium foil envelopes`, `Open PSII reaction centres`],
+        desc: `Following the 24 h incubation, discs are gently tap-dried and enclosed in light-tight aluminium envelopes for dark adaptation. Darkness allows primary quinone acceptors (QA) to re-oxidize completely and non-photochemical quenching to relax so Fo reflects true baseline fluorescence.`
+      },
+      {
+        title: `Chlorophyll a fluorescence (Fv/Fm) via PAM`,
+        chips: [`PAM fluorometer`, `MultispeQ v2.0`, `Fv/Fm = (Fm − Fo) / Fm`],
+        desc: `Dark-adapted discs are measured using a Pulse Amplitude Modulation (PAM) fluorometer (such as MultispeQ v2.0). A weak measuring beam records Fo and a brief saturating light pulse yields Fm, giving maximum PSII quantum yield Fv/Fm — near 0.80 in healthy controls and declining toward 0 as heat damage accumulates.`
+      },
+      {
+        title: `Logistic curve fitting & threshold extraction`,
+        chips: [`3PL or 4PL regression`, `T₅ (Tcrit), T₅₀, T₉₅`, `DW = T₉₅ − T₅`],
+        desc: `A 3-parameter (lower asymptote = 0) or 4-parameter logistic curve is fitted across the Fv/Fm–temperature series. From the fitted curve, researchers extract T₅ (5% decline onset), T₅₀ (50% damage midpoint), T₉₅ (95% loss), and decline width DW = T₉₅ − T₅ to characterise species thermal tolerance.`
+      }
+    ];
+
+    /* 3 replicates across the 10 Tiwari et al. temperature batches (25, 35, 40, 42, 44, 46, 48, 50, 52, 60 °C) */
+    const SIM_BATCH_RESIDUALS = [
+      { t: 25, e: -0.011 }, { t: 25, e: 0.008 }, { t: 25, e: 0.014 },
+      { t: 35, e: 0.012 },  { t: 35, e: -0.009 }, { t: 35, e: 0.004 },
+      { t: 40, e: -0.016 }, { t: 40, e: 0.015 }, { t: 40, e: 0.003 },
+      { t: 42, e: 0.019 },  { t: 42, e: -0.014 }, { t: 42, e: -0.005 },
+      { t: 44, e: -0.022 }, { t: 44, e: 0.018 }, { t: 44, e: 0.007 },
+      { t: 46, e: 0.021 },  { t: 46, e: -0.019 }, { t: 46, e: 0.002 },
+      { t: 48, e: -0.015 }, { t: 48, e: 0.017 }, { t: 48, e: -0.004 },
+      { t: 50, e: 0.012 },  { t: 50, e: -0.011 }, { t: 50, e: 0.003 },
+      { t: 52, e: -0.008 }, { t: 52, e: 0.009 }, { t: 52, e: -0.002 },
+      { t: 60, e: 0.005 },  { t: 60, e: -0.004 }, { t: 60, e: 0.002 }
+    ];
+
+    const SAMPLE_DATASETS = {
+      tropical: [
+        { t: 25, y: 0.81 }, { t: 35, y: 0.80 }, { t: 40, y: 0.78 },
+        { t: 42, y: 0.75 }, { t: 44, y: 0.67 }, { t: 46, y: 0.51 },
+        { t: 48, y: 0.28 }, { t: 50, y: 0.11 }, { t: 52, y: 0.04 },
+        { t: 60, y: 0.01 }
+      ],
+      ficus: [
+        { t: 25, y: 0.79 }, { t: 35, y: 0.74 }, { t: 40, y: 0.58 },
+        { t: 42, y: 0.44 }, { t: 44, y: 0.29 }, { t: 46, y: 0.17 },
+        { t: 48, y: 0.09 }, { t: 50, y: 0.05 }, { t: 52, y: 0.04 },
+        { t: 60, y: 0.03 }
+      ]
+    };
+
+    const PRESETS = {
+      reference: { qymax: 0.80, t5: 41.5, dw: 9.0, d: 0.04 },
+      tolerant:  { qymax: 0.82, t5: 45.2, dw: 7.2, d: 0.03 },
+      sensitive: { qymax: 0.78, t5: 34.5, dw: 14.0, d: 0.05 }
+    };
+
+    const appState = {
+      activeStep: 0,
+      mode: `simulator`,
+      model: `3pl`,
+      qymax: 0.80,
+      t5: 41.5,
+      dw: 9.0,
+      d: 0.04,
+      customData: SAMPLE_DATASETS.tropical.map(pt => ({ t: pt.t, y: pt.y }))
+    };
+
+    function clamp(val, min, max) {
+      return Math.min(max, Math.max(min, val));
+    }
+
+    function evalLogistic(temp, qymax, d, t5, dw, model) {
+      const lower = model === `4pl` ? d : 0;
+      const span = qymax - lower;
+      if (span <= 0) return clamp(qymax, 0, 0.9);
+      const b = TWO_LN19 / Math.max(0.5, dw);
+      const t50 = t5 + dw / 2;
+      const exponent = clamp(b * (temp - t50), -60, 60);
+      return lower + span / (1 + Math.exp(exponent));
+    }
+
+    function getActivePoints() {
+      if (appState.mode === `custom`) {
+        return appState.customData.filter(p => Number.isFinite(p.t) && Number.isFinite(p.y));
+      }
+      const lower = appState.model === `4pl` ? appState.d : 0;
+      const scale = Math.max(0, appState.qymax - lower) / 0.80;
+      return SIM_BATCH_RESIDUALS.map(pt => {
+        const yBase = evalLogistic(pt.t, appState.qymax, lower, appState.t5, appState.dw, appState.model);
+        const yVal = clamp(yBase + pt.e * scale, 0, 0.90);
+        return { t: pt.t, y: yVal };
+      });
+    }
+
+    function computeFitStats(points) {
+      if (!points || points.length === 0) return { r2: null, rmse: null };
+      const ys = points.map(p => p.y);
+      const yMean = ys.reduce((acc, v) => acc + v, 0) / ys.length;
+      let sse = 0;
+      let sst = 0;
+      for (let i = 0; i < points.length; i++) {
+        const pred = evalLogistic(points[i].t, appState.qymax, appState.d, appState.t5, appState.dw, appState.model);
+        const err = points[i].y - pred;
+        sse += err * err;
+        const dev = points[i].y - yMean;
+        sst += dev * dev;
+      }
+      const rmse = Math.sqrt(sse / points.length);
+      const r2 = sst > 1e-9 ? 1 - sse / sst : (sse < 1e-9 ? 1 : 0);
+      return { r2, rmse };
+    }
+
+    /* Solve Ax = b via partial-pivot Gaussian elimination (small 3x3 or 4x4 system) */
+    function solveLinearSystem(A, b) {
+      const n = b.length;
+      const M = A.map((row, idx) => [...row, b[idx]]);
+      for (let col = 0; col < n; col++) {
+        let pivot = col;
+        for (let r = col + 1; r < n; r++) {
+          if (Math.abs(M[r][col]) > Math.abs(M[pivot][col])) pivot = r;
+        }
+        if (Math.abs(M[pivot][col]) < 1e-12) return null;
+        const tmp = M[col];
+        M[col] = M[pivot];
+        M[pivot] = tmp;
+        for (let r = col + 1; r < n; r++) {
+          const factor = M[r][col] / M[col][col];
+          for (let c = col; c <= n; c++) {
+            M[r][c] -= factor * M[col][c];
+          }
+        }
+      }
+      const x = new Array(n).fill(0);
+      for (let r = n - 1; r >= 0; r--) {
+        let sum = M[r][n];
+        for (let c = r + 1; c < n; c++) sum -= M[r][c] * x[c];
+        x[r] = sum / M[r][r];
+      }
+      return x;
+    }
+
+    /* Levenberg-Marquardt nonlinear least-squares curve fitter for 3PL / 4PL */
+    function fitLogisticToData(points, model) {
+      if (!points || points.length < 4) return null;
+      const sorted = [...points].sort((a, b) => a.t - b.t);
+      const n = sorted.length;
+
+      const coolMean = (sorted[0].y + sorted[Math.min(1, n - 1)].y) / 2;
+      const warmMean = (sorted[n - 1].y + sorted[Math.max(0, n - 2)].y) / 2;
+      const aInit = clamp(coolMean, 0.05, 0.85);
+      const dInit = model === `4pl` ? clamp(warmMean, 0, Math.min(0.30, aInit - 0.04)) : 0;
+
+      function calcSSE(params) {
+        const a = params[0];
+        const t5 = params[1];
+        const dw = params[2];
+        const d = model === `4pl` ? params[3] : 0;
+        let sse = 0;
+        for (let i = 0; i < n; i++) {
+          const pred = evalLogistic(sorted[i].t, a, d, t5, dw, model);
+          const diff = sorted[i].y - pred;
+          sse += diff * diff;
+        }
+        return sse;
+      }
+
+      function clampParams(params) {
+        const a = clamp(params[0], 0.01, 0.85);
+        const t5 = clamp(params[1], 20, 56);
+        const dw = clamp(params[2], 1.5, 28);
+        if (model === `4pl`) {
+          const d = clamp(params[3], 0, Math.min(0.30, Math.max(0, a - 0.02)));
+          return [a, t5, dw, d];
+        }
+        return [a, t5, dw];
+      }
+
+      /* Coarse grid search for reliable global starting point */
+      let bestParams = model === `4pl` ? [aInit, 41, 9, dInit] : [aInit, 41, 9];
+      let bestSSE = calcSSE(bestParams);
+      const minT = Math.max(22, sorted[0].t);
+      const maxT = Math.min(54, sorted[n - 1].t);
+
+      for (let t5Try = minT; t5Try <= maxT; t5Try += 2.5) {
+        for (let dwTry = 3; dwTry <= 18; dwTry += 3) {
+          const cand = model === `4pl` ? [aInit, t5Try, dwTry, dInit] : [aInit, t5Try, dwTry];
+          const sse = calcSSE(cand);
+          if (sse < bestSSE) {
+            bestSSE = sse;
+            bestParams = cand;
+          }
+        }
+      }
+
+      let params = clampParams(bestParams);
+      let currentSSE = bestSSE;
+      let lambda = 0.01;
+      const pCount = params.length;
+
+      for (let iter = 0; iter < 85; iter++) {
+        const residuals = new Array(n);
+        const J = Array.from({ length: n }, () => new Array(pCount).fill(0));
+        for (let i = 0; i < n; i++) {
+          const base = evalLogistic(sorted[i].t, params[0], model === `4pl` ? params[3] : 0, params[1], params[2], model);
+          residuals[i] = sorted[i].y - base;
+          for (let j = 0; j < pCount; j++) {
+            const eps = 1e-4;
+            const perturbed = [...params];
+            perturbed[j] += eps;
+            const yPert = evalLogistic(sorted[i].t, perturbed[0], model === `4pl` ? perturbed[3] : 0, perturbed[1], perturbed[2], model);
+            J[i][j] = (yPert - base) / eps;
+          }
+        }
+
+        const JTJ = Array.from({ length: pCount }, () => new Array(pCount).fill(0));
+        const JTr = new Array(pCount).fill(0);
+        for (let r = 0; r < pCount; r++) {
+          for (let i = 0; i < n; i++) {
+            JTr[r] += J[i][r] * residuals[i];
+          }
+          for (let c = 0; c < pCount; c++) {
+            let sum = 0;
+            for (let i = 0; i < n; i++) sum += J[i][r] * J[i][c];
+            JTJ[r][c] = sum + (r === c ? lambda * Math.max(1e-4, sum) : 0);
+          }
+        }
+
+        const delta = solveLinearSystem(JTJ, JTr);
+        if (!delta) {
+          lambda *= 10;
+          continue;
+        }
+
+        const candidate = clampParams(params.map((v, idx) => v + delta[idx]));
+        const candSSE = calcSSE(candidate);
+        if (candSSE < currentSSE) {
+          const improvement = Math.abs(currentSSE - candSSE);
+          params = candidate;
+          currentSSE = candSSE;
+          lambda = Math.max(1e-6, lambda * 0.4);
+          if (improvement < 1e-9) break;
+        } else {
+          lambda *= 4;
+          if (lambda > 1e6) break;
+        }
+      }
+
+      return {
+        qymax: Number(params[0].toFixed(2)),
+        t5: Number(clamp(params[1], 30, 52).toFixed(1)),
+        dw: Number(clamp(params[2], 2, 22).toFixed(1)),
+        d: model === `4pl` ? Number(params[3].toFixed(2)) : appState.d
+      };
+    }
+
+    function selectProtocolStep(index) {
+      appState.activeStep = clamp(index, 0, PROTOCOL_STEPS.length - 1);
+      renderProtocol();
+      persistState();
+    }
+
+    function stepProtocol(delta) {
+      selectProtocolStep(appState.activeStep + delta);
+    }
+
+    function renderProtocol() {
+      const step = PROTOCOL_STEPS[appState.activeStep];
+      for (let i = 0; i < PROTOCOL_STEPS.length; i++) {
+        const btn = document.getElementById(`step-btn-${i}`);
+        if (btn) {
+          const isActive = i === appState.activeStep;
+          btn.classList.toggle(`active`, isActive);
+          btn.setAttribute(`aria-selected`, isActive ? `true` : `false`);
+        }
+      }
+      const metaEl = document.getElementById(`protocol-meta`);
+      const titleEl = document.getElementById(`protocol-title`);
+      const descEl = document.getElementById(`protocol-desc`);
+      const detailEl = document.getElementById(`protocol-detail`);
+      const prevBtn = document.getElementById(`prev-step-btn`);
+      const nextBtn = document.getElementById(`next-step-btn`);
+
+      if (metaEl) {
+        metaEl.innerHTML = step.chips.map((c, idx) => `<span class="chip ${idx === 0 ? `` : `neutral`}">${c}</span>`).join(``);
+      }
+      if (titleEl) titleEl.textContent = step.title;
+      if (descEl) descEl.textContent = step.desc;
+      if (detailEl) detailEl.setAttribute(`aria-labelledby`, `step-btn-${appState.activeStep}`);
+      if (prevBtn) prevBtn.disabled = appState.activeStep === 0;
+      if (nextBtn) nextBtn.disabled = appState.activeStep === PROTOCOL_STEPS.length - 1;
+    }
+
+    function setAppMode(mode) {
+      appState.mode = mode === `custom` ? `custom` : `simulator`;
+      const simBtn = document.getElementById(`mode-sim-btn`);
+      const custBtn = document.getElementById(`mode-custom-btn`);
+      const panel = document.getElementById(`custom-data-panel`);
+      const refitRow = document.getElementById(`custom-refit-row`);
+      const caption = document.getElementById(`chart-mode-caption`);
+
+      if (simBtn) simBtn.classList.toggle(`active`, appState.mode === `simulator`);
+      if (custBtn) custBtn.classList.toggle(`active`, appState.mode === `custom`);
+      if (panel) panel.classList.toggle(`visible`, appState.mode === `custom`);
+      if (refitRow) refitRow.style.display = appState.mode === `custom` ? `flex` : `none`;
+      if (caption) {
+        caption.textContent = appState.mode === `custom`
+          ? `User observations plotted with nonlinear least-squares logistic fit`
+          : `Simulated leaf-disc replicates tracking live curve parameters`;
+      }
+
+      if (appState.mode === `custom`) {
+        renderCustomDataTable();
+        syncCsvTextareaFromData();
+        runNonlinearFit(true);
+      } else {
+        updateAllVisuals();
+      }
+      persistState();
+    }
+
+    function setCurveModel(model) {
+      appState.model = model === `4pl` ? `4pl` : `3pl`;
+      const btn3 = document.getElementById(`model-3pl-btn`);
+      const btn4 = document.getElementById(`model-4pl-btn`);
+      const fieldD = document.getElementById(`field-lower-d`);
+      const hintD = document.getElementById(`d-hint`);
+
+      if (btn3) btn3.classList.toggle(`active`, appState.model === `3pl`);
+      if (btn4) btn4.classList.toggle(`active`, appState.model === `4pl`);
+      if (fieldD) fieldD.classList.toggle(`is-disabled`, appState.model === `3pl`);
+      if (hintD) {
+        hintD.textContent = appState.model === `4pl`
+          ? `Residual fluorescence floor above zero`
+          : `Fixed at 0.00 in 3-parameter mode`;
+      }
+
+      if (appState.mode === `custom`) {
+        runNonlinearFit(true);
+      } else {
+        updateAllVisuals();
+      }
+      persistState();
+    }
+
+    function applyPreset(name) {
+      const p = PRESETS[name];
+      if (!p) return;
+      appState.qymax = p.qymax;
+      appState.t5 = p.t5;
+      appState.dw = p.dw;
+      appState.d = p.d;
+      if (appState.mode === `custom`) {
+        setAppMode(`simulator`);
+      } else {
+        syncControlsToState();
+        updateAllVisuals();
+        persistState();
+      }
+    }
+
+    /* Dedicated dual-input slider/number sync handlers */
+    function syncQymaxFromSlider(val) {
+      const v = clamp(parseFloat(val) || 0, 0, 0.85);
+      appState.qymax = v;
+      const num = document.getElementById(`input-qymax`);
+      if (num) num.value = v.toFixed(2);
+      updateAllVisuals();
+      persistState();
+    }
+    function syncQymaxFromNumber(val) {
+      if (val === ``) return;
+      const v = clamp(parseFloat(val) || 0, 0, 0.85);
+      appState.qymax = v;
+      const sld = document.getElementById(`slider-qymax`);
+      if (sld) sld.value = v;
+      updateAllVisuals();
+      persistState();
+    }
+
+    function syncT5FromSlider(val) {
+      const v = clamp(parseFloat(val) || 30, 30, 52);
+      appState.t5 = v;
+      const num = document.getElementById(`input-t5`);
+      if (num) num.value = v.toFixed(1);
+      updateAllVisuals();
+      persistState();
+    }
+    function syncT5FromNumber(val) {
+      if (val === ``) return;
+      const v = clamp(parseFloat(val) || 30, 30, 52);
+      appState.t5 = v;
+      const sld = document.getElementById(`slider-t5`);
+      if (sld) sld.value = v;
+      updateAllVisuals();
+      persistState();
+    }
+
+    function syncDWFromSlider(val) {
+      const v = clamp(parseFloat(val) || 2, 2, 22);
+      appState.dw = v;
+      const num = document.getElementById(`input-dw`);
+      if (num) num.value = v.toFixed(1);
+      updateAllVisuals();
+      persistState();
+    }
+    function syncDWFromNumber(val) {
+      if (val === ``) return;
+      const v = clamp(parseFloat(val) || 2, 2, 22);
+      appState.dw = v;
+      const sld = document.getElementById(`slider-dw`);
+      if (sld) sld.value = v;
+      updateAllVisuals();
+      persistState();
+    }
+
+    function syncDFromSlider(val) {
+      const v = clamp(parseFloat(val) || 0, 0, 0.30);
+      appState.d = v;
+      const num = document.getElementById(`input-d`);
+      if (num) num.value = v.toFixed(2);
+      updateAllVisuals();
+      persistState();
+    }
+    function syncDFromNumber(val) {
+      if (val === ``) return;
+      const v = clamp(parseFloat(val) || 0, 0, 0.30);
+      appState.d = v;
+      const sld = document.getElementById(`slider-d`);
+      if (sld) sld.value = v;
+      updateAllVisuals();
+      persistState();
+    }
+
+    function syncControlsToState() {
+      const pairs = [
+        [`slider-qymax`, `input-qymax`, appState.qymax, 2],
+        [`slider-t5`, `input-t5`, appState.t5, 1],
+        [`slider-dw`, `input-dw`, appState.dw, 1],
+        [`slider-d`, `input-d`, appState.d, 2]
+      ];
+      pairs.forEach(([sId, nId, val, dec]) => {
+        const sEl = document.getElementById(sId);
+        const nEl = document.getElementById(nId);
+        if (sEl) sEl.value = val;
+        if (nEl) nEl.value = Number(val).toFixed(dec);
+      });
+    }
+
+    function updateEquationsAndKPIs() {
+      const is4PL = appState.model === `4pl`;
+      const a = appState.qymax;
+      const d = is4PL ? appState.d : 0;
+      const span = a - d;
+      const t5 = appState.t5;
+      const dw = appState.dw;
+      const t50 = t5 + dw / 2;
+      const t95 = t5 + dw;
+      const b = TWO_LN19 / dw;
+      const lnC = b * t50;
+      const validSpan = span > 0.005;
+
+      const eqTitle = document.getElementById(`eq-card-title`);
+      const eqTag = document.getElementById(`eq-model-tag`);
+      const eqThresh = document.getElementById(`eq-threshold-html`);
+      const eqStd = document.getElementById(`eq-standard-html`);
+      const chipT50 = document.getElementById(`chip-t50`);
+      const chipB = document.getElementById(`chip-b`);
+      const chipLnc = document.getElementById(`chip-lnc`);
+
+      if (eqTitle) eqTitle.textContent = is4PL ? `Live 4-parameter logistic equations` : `Live 3-parameter logistic equations`;
+      if (eqTag) eqTag.textContent = is4PL ? `free d = ${d.toFixed(2)}` : `d fixed at 0.00`;
+
+      const aStr = `<span class="p-val p-a">${a.toFixed(2)}</span>`;
+      const dStr = `<span class="p-val p-d">${d.toFixed(2)}</span>`;
+      const t5Str = `<span class="p-val p-t5">${t5.toFixed(1)}</span>`;
+      const dwStr = `<span class="p-val p-dw">${dw.toFixed(1)}</span>`;
+      const bStr = `<span class="p-val p-dw">${b.toFixed(3)}</span>`;
+      const t50Str = `<span class="p-val p-t50">${t50.toFixed(1)}</span>`;
+      const lncStr = `<span class="p-val p-t50">${lnC.toFixed(2)}</span>`;
+
+      if (eqThresh) {
+        if (is4PL) {
+          eqThresh.innerHTML = `Fv/Fm(T) = ${dStr} + <span class="eq-frac"><span class="eq-num">${aStr} − ${dStr}</span><span class="eq-den">1 + exp((2·ln 19 / ${dwStr})·(T − (${t5Str} + ${dwStr}/2)))</span></span>`;
+        } else {
+          eqThresh.innerHTML = `Fv/Fm(T) = <span class="eq-frac"><span class="eq-num">${aStr}</span><span class="eq-den">1 + exp((2·ln 19 / ${dwStr})·(T − (${t5Str} + ${dwStr}/2)))</span></span>`;
+        }
+      }
+
+      if (eqStd) {
+        if (is4PL) {
+          eqStd.innerHTML = `Fv/Fm(T) = ${dStr} + <span class="eq-frac"><span class="eq-num">${aStr} − ${dStr}</span><span class="eq-den">1 + exp(${bStr}·(T − ${t50Str}))</span></span>`;
+        } else {
+          eqStd.innerHTML = `Fv/Fm(T) = <span class="eq-frac"><span class="eq-num">${aStr}</span><span class="eq-den">1 + exp(${bStr}·T − ${lncStr})</span></span> = <span class="eq-frac"><span class="eq-num">${aStr}</span><span class="eq-den">1 + exp(${bStr}·(T − ${t50Str}))</span></span>`;
+        }
+      }
+
+      if (chipT50) chipT50.textContent = `T₅₀ = ${t50.toFixed(1)} °C`;
+      if (chipB) chipB.textContent = `b = ${b.toFixed(3)} °C⁻¹`;
+      if (chipLnc) {
+        chipLnc.style.display = is4PL ? `none` : `inline-flex`;
+        chipLnc.textContent = `ln c = ${lnC.toFixed(2)}`;
+      }
+
+      /* KPI Summary Cards */
+      const kpiT5Temp = document.getElementById(`kpi-t5-temp`);
+      const kpiT5Fv = document.getElementById(`kpi-t5-fv`);
+      const kpiT50Temp = document.getElementById(`kpi-t50-temp`);
+      const kpiT50Fv = document.getElementById(`kpi-t50-fv`);
+      const kpiT95Temp = document.getElementById(`kpi-t95-temp`);
+      const kpiT95Fv = document.getElementById(`kpi-t95-fv`);
+      const limitBanner = document.getElementById(`limit-banner`);
+
+      if (!validSpan) {
+        if (kpiT5Temp) kpiT5Temp.textContent = `—`;
+        if (kpiT50Temp) kpiT50Temp.textContent = `—`;
+        if (kpiT95Temp) kpiT95Temp.textContent = `—`;
+        const flatVal = Math.max(0, a).toFixed(3);
+        if (kpiT5Fv) kpiT5Fv.textContent = `Flat at ${flatVal}`;
+        if (kpiT50Fv) kpiT50Fv.textContent = `Flat at ${flatVal}`;
+        if (kpiT95Fv) kpiT95Fv.textContent = `Flat at ${flatVal}`;
+        if (limitBanner) {
+          limitBanner.classList.add(`visible`);
+          limitBanner.textContent = is4PL
+            ? `Limit of fit: qy,max (${a.toFixed(2)}) is at or below lower asymptote d (${d.toFixed(2)}). Increase qy,max or lower d to resolve T₅, T₅₀, and T₉₅.`
+            : `Limit of fit: qy,max = 0.00 collapses the logistic curve to a zero baseline — PSII fluorescence is absent and decline thresholds are undefined.`;
+        }
+      } else {
+        const fvT5 = d + 0.95 * span;
+        const fvT50 = d + 0.50 * span;
+        const fvT95 = d + 0.05 * span;
+        if (kpiT5Temp) kpiT5Temp.textContent = `${t5.toFixed(1)} °C`;
+        if (kpiT5Fv) kpiT5Fv.textContent = `Fv/Fm = ${fvT5.toFixed(3)}`;
+        if (kpiT50Temp) kpiT50Temp.textContent = `${t50.toFixed(1)} °C`;
+        if (kpiT50Fv) kpiT50Fv.textContent = `Fv/Fm = ${fvT50.toFixed(3)}`;
+        if (kpiT95Temp) kpiT95Temp.textContent = `${t95.toFixed(1)} °C`;
+        if (kpiT95Fv) kpiT95Fv.textContent = `Fv/Fm = ${fvT95.toFixed(3)}`;
+        if (limitBanner) {
+          limitBanner.classList.remove(`visible`);
+          limitBanner.textContent = ``;
+        }
+      }
+    }
+
+    function renderChart() {
+      const container = document.getElementById(`chart-container`);
+      if (!container || typeof d3 === `undefined`) return;
+
+      const tooltip = document.getElementById(`chart-tooltip`);
+      /* Remove previous SVG only, keeping tooltip */
+      const prevSvg = container.querySelector(`svg`);
+      if (prevSvg) prevSvg.remove();
+
+      const width = Math.max(280, container.clientWidth - 16);
+      const height = Math.max(210, container.clientHeight - 16);
+      const isNarrow = width < 480;
+      const margin = {
+        top: 22,
+        right: isNarrow ? 16 : 24,
+        bottom: 38,
+        left: isNarrow ? 40 : 48
+      };
+      const innerW = Math.max(120, width - margin.left - margin.right);
+      const innerH = Math.max(120, height - margin.top - margin.bottom);
+
+      const svg = d3.select(container)
+        .insert(`svg`, `#chart-tooltip`)
+        .attr(`viewBox`, `0 0 ${width} ${height}`)
+        .attr(`role`, `img`)
+        .attr(`aria-label`, `PSII Fv/Fm versus temperature thermal response curve`);
+
+      const g = svg.append(`g`)
+        .attr(`transform`, `translate(${margin.left},${margin.top})`);
+
+      const is4PL = appState.model === `4pl`;
+      const dVal = is4PL ? appState.d : 0;
+      const span = appState.qymax - dVal;
+      const validSpan = span > 0.005;
+      const t5 = appState.t5;
+      const dw = appState.dw;
+      const t50 = t5 + dw / 2;
+      const t95 = t5 + dw;
+      const points = getActivePoints();
+      const maxPointT = points.length ? Math.max(...points.map(p => p.t)) : 65;
+      const minPointT = points.length ? Math.min(...points.map(p => p.t)) : 20;
+      const xMin = Math.min(20, Math.floor(minPointT / 5) * 5);
+      const xMax = Math.max(65, validSpan ? Math.ceil((t95 + 2) / 5) * 5 : 65, Math.ceil(maxPointT / 5) * 5);
+
+      const xScale = d3.scaleLinear().domain([xMin, xMax]).range([0, innerW]);
+      const yScale = d3.scaleLinear().domain([0.0, 0.9]).range([innerH, 0]);
+
+      /* Horizontal gridlines only (Showroom) */
+      const yTicks = [0.0, 0.2, 0.4, 0.6, 0.8, 0.9];
+      g.selectAll(`.grid-line`)
+        .data(yTicks)
+        .enter()
+        .append(`line`)
+        .attr(`class`, `grid-line`)
+        .attr(`x1`, 0)
+        .attr(`x2`, innerW)
+        .attr(`y1`, d => yScale(d))
+        .attr(`y2`, d => yScale(d));
+
+      /* Axes */
+      const xTicks = d3.ticks(xMin, xMax, isNarrow ? 5 : 9);
+      g.append(`line`)
+        .attr(`class`, `axis-line`)
+        .attr(`x1`, 0).attr(`x2`, innerW)
+        .attr(`y1`, innerH).attr(`y2`, innerH);
+
+      g.selectAll(`.x-tick`)
+        .data(xTicks)
+        .enter()
+        .append(`text`)
+        .attr(`class`, `axis-text`)
+        .attr(`x`, d => xScale(d))
+        .attr(`y`, innerH + 17)
+        .attr(`text-anchor`, `middle`)
+        .text(d => `${d}`);
+
+      g.selectAll(`.y-tick`)
+        .data(yTicks)
+        .enter()
+        .append(`text`)
+        .attr(`class`, `axis-text`)
+        .attr(`x`, -8)
+        .attr(`y`, d => yScale(d) + 3.5)
+        .attr(`text-anchor`, `end`)
+        .text(d => d.toFixed(1));
+
+      g.append(`text`)
+        .attr(`class`, `axis-label`)
+        .attr(`x`, innerW / 2)
+        .attr(`y`, innerH + 33)
+        .attr(`text-anchor`, `middle`)
+        .text(`Treatment temperature (°C)`);
+
+      g.append(`text`)
+        .attr(`class`, `axis-label`)
+        .attr(`transform`, `rotate(-90)`)
+        .attr(`x`, -innerH / 2)
+        .attr(`y`, isNarrow ? -29 : -35)
+        .attr(`text-anchor`, `middle`)
+        .text(`Fv/Fm`);
+
+      /* Shaded DW Band */
+      if (validSpan) {
+        const xLeft = clamp(xScale(t5), 0, innerW);
+        const xRight = clamp(xScale(t95), 0, innerW);
+        if (xRight > xLeft) {
+          g.append(`rect`)
+            .attr(`class`, `dw-band`)
+            .attr(`x`, xLeft)
+            .attr(`y`, 0)
+            .attr(`width`, xRight - xLeft)
+            .attr(`height`, innerH);
+
+          if (!isNarrow && (xRight - xLeft) > 42) {
+            g.append(`line`)
+              .attr(`class`, `dw-span-line`)
+              .attr(`x1`, xLeft + 3).attr(`x2`, xRight - 3)
+              .attr(`y1`, 12).attr(`y2`, 12);
+            g.append(`text`)
+              .attr(`class`, `dw-span-label`)
+              .attr(`x`, (xLeft + xRight) / 2)
+              .attr(`y`, 8)
+              .attr(`text-anchor`, `middle`)
+              .text(`DW ${dw.toFixed(1)}°`);
+          }
+        }
+      }
+
+      /* Sampled curve points across xMin..xMax */
+      const curveData = [];
+      for (let temp = xMin; temp <= xMax; temp += 0.25) {
+        const yVal = evalLogistic(temp, appState.qymax, dVal, t5, dw, appState.model);
+        curveData.push({ t: temp, y: clamp(yVal, 0, 0.9) });
+      }
+
+      const areaGen = d3.area()
+        .x(pt => xScale(pt.t))
+        .y0(innerH)
+        .y1(pt => yScale(pt.y));
+
+      const lineGen = d3.line()
+        .x(pt => xScale(pt.t))
+        .y(pt => yScale(pt.y));
+
+      g.append(`path`)
+        .datum(curveData)
+        .attr(`class`, `curve-area`)
+        .attr(`d`, areaGen);
+
+      g.append(`path`)
+        .datum(curveData)
+        .attr(`class`, `curve-path`)
+        .attr(`d`, lineGen);
+
+      /* Empirical or Simulated Leaf-Disc Data Points */
+      const stats = computeFitStats(points);
+      const r2El = document.getElementById(`badge-r2`);
+      const rmseEl = document.getElementById(`badge-rmse`);
+      if (r2El) {
+        r2El.textContent = stats.r2 !== null ? `R² = ${stats.r2.toFixed(3)}` : `R² = —`;
+        r2El.classList.toggle(`warning`, stats.r2 !== null && stats.r2 < 0.75);
+      }
+      if (rmseEl) {
+        rmseEl.textContent = stats.rmse !== null ? `RMSE = ${stats.rmse.toFixed(3)}` : `RMSE = —`;
+      }
+
+      g.selectAll(`.disc-point`)
+        .data(points)
+        .enter()
+        .append(`circle`)
+        .attr(`class`, appState.mode === `custom` ? `disc-point custom` : `disc-point`)
+        .attr(`cx`, pt => xScale(clamp(pt.t, xMin, xMax)))
+        .attr(`cy`, pt => yScale(clamp(pt.y, 0, 0.9)))
+        .attr(`r`, isNarrow ? 3.5 : 4.2)
+        .on(`mouseenter touchstart`, function(event, pt) {
+          if (!tooltip) return;
+          const pred = evalLogistic(pt.t, appState.qymax, dVal, t5, dw, appState.model);
+          tooltip.textContent = `T = ${pt.t.toFixed(1)} °C · Fv/Fm = ${pt.y.toFixed(3)} (fit ${pred.toFixed(3)})`;
+          const px = xScale(clamp(pt.t, xMin, xMax)) + margin.left;
+          const py = yScale(clamp(pt.y, 0, 0.9)) + margin.top;
+          tooltip.style.left = `${clamp(px - 60, 8, Math.max(8, width - 220))}px`;
+          tooltip.style.top = `${Math.max(6, py - 34)}px`;
+          tooltip.classList.add(`visible`);
+        })
+        .on(`mouseleave touchend`, function() {
+          if (tooltip) tooltip.classList.remove(`visible`);
+        });
+
+      /* Direct T5, T50, T95 markers and drop lines */
+      if (validSpan) {
+        const markers = [
+          { key: `t5`,  label: `T₅ ${t5.toFixed(1)}°`,  t: t5,  y: dVal + 0.95 * span, dx: -22, dy: -18 },
+          { key: `t50`, label: `T₅₀ ${t50.toFixed(1)}°`, t: t50, y: dVal + 0.50 * span, dx: 24,  dy: -10 },
+          { key: `t95`, label: `T₉₅ ${t95.toFixed(1)}°`, t: t95, y: dVal + 0.05 * span, dx: 22,  dy: -20 }
+        ];
+
+        markers.forEach(m => {
+          if (m.t < xMin || m.t > xMax) return;
+          const cx = xScale(m.t);
+          const cy = yScale(clamp(m.y, 0, 0.9));
+
+          g.append(`line`)
+            .attr(`class`, `marker-drop-${m.key}`)
+            .attr(`x1`, cx).attr(`x2`, cx)
+            .attr(`y1`, cy).attr(`y2`, innerH);
+
+          g.append(`circle`)
+            .attr(`class`, `marker-dot-${m.key}`)
+            .attr(`cx`, cx)
+            .attr(`cy`, cy)
+            .attr(`r`, isNarrow ? 5 : 6);
+
+          const bw = isNarrow ? 56 : 64;
+          const bh = 18;
+          const bx = clamp(cx + m.dx - bw / 2, 2, innerW - bw - 2);
+          const by = clamp(cy + m.dy - bh / 2, 2, innerH - bh - 2);
+
+          g.append(`rect`)
+            .attr(`class`, `badge-bg-${m.key}`)
+            .attr(`x`, bx)
+            .attr(`y`, by)
+            .attr(`width`, bw)
+            .attr(`height`, bh)
+            .attr(`rx`, 9);
+
+          g.append(`text`)
+            .attr(`class`, `badge-text`)
+            .attr(`x`, bx + bw / 2)
+            .attr(`y`, by + 12.5)
+            .attr(`text-anchor`, `middle`)
+            .text(m.label);
+        });
+      }
+    }
+
+    function updateAllVisuals() {
+      updateEquationsAndKPIs();
+      renderChart();
+    }
+
+    /* Custom Data Table & CSV Mode */
+    function renderCustomDataTable() {
+      const tbody = document.getElementById(`custom-table-body`);
+      if (!tbody) return;
+      tbody.innerHTML = appState.customData.map((row, idx) => `
+        <tr>
+          <td><input type="number" class="cell-input" step="0.5" min="0" max="80" value="${row.t}" onchange="updateDataCell(${idx}, 't', this.value)" aria-label="Temperature row ${idx + 1}"></td>
+          <td><input type="number" class="cell-input" step="0.01" min="0" max="0.9" value="${row.y}" onchange="updateDataCell(${idx}, 'y', this.value)" aria-label="Fv/Fm row ${idx + 1}"></td>
+          <td><button type="button" class="btn btn-secondary btn-compact" onclick="removeDataRow(${idx})" aria-label="Remove row ${idx + 1}">Remove</button></td>
+        </tr>
+      `).join(``);
+    }
+
+    function syncCsvTextareaFromData() {
+      const ta = document.getElementById(`csv-paste-input`);
+      if (!ta) return;
+      ta.value = appState.customData.map(r => `${r.t}, ${r.y}`).join(`\n`);
+    }
+
+    function updateDataCell(index, field, val) {
+      const num = parseFloat(val);
+      if (!Number.isFinite(num)) return;
+      if (field === `t`) appState.customData[index].t = clamp(num, 0, 80);
+      if (field === `y`) appState.customData[index].y = clamp(num, 0, 0.9);
+      syncCsvTextareaFromData();
+      runNonlinearFit(true);
+      persistState();
+    }
+
+    function addDataRow() {
+      const lastT = appState.customData.length > 0 ? appState.customData[appState.customData.length - 1].t : 25;
+      appState.customData.push({ t: Math.min(65, lastT + 2), y: 0.10 });
+      renderCustomDataTable();
+      syncCsvTextareaFromData();
+      runNonlinearFit(true);
+      persistState();
+    }
+
+    function removeDataRow(index) {
+      if (appState.customData.length <= 4) {
+        setCustomMessage(`Keep at least 4 data points to fit the logistic curve.`, `error`);
+        return;
+      }
+      appState.customData.splice(index, 1);
+      renderCustomDataTable();
+      syncCsvTextareaFromData();
+      runNonlinearFit(true);
+      persistState();
+    }
+
+    function clearDataRows(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to reset`;
+        setTimeout(() => {
+          if (btn) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reset sample rows`;
+          }
+        }, 3000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reset sample rows`;
+      }
+      loadSampleDataset(`tropical`);
+    }
+
+    function loadSampleDataset(key) {
+      const src = SAMPLE_DATASETS[key] || SAMPLE_DATASETS.tropical;
+      appState.customData = src.map(pt => ({ t: pt.t, y: pt.y }));
+      renderCustomDataTable();
+      syncCsvTextareaFromData();
+      runNonlinearFit(true);
+      setCustomMessage(`Loaded ${key === `ficus` ? `sensitive Ficus` : `tropical evergreen`} dataset and fitted ${appState.model.toUpperCase()} curve.`, `success`);
+      persistState();
+    }
+
+    function applyCsvAndFit() {
+      const ta = document.getElementById(`csv-paste-input`);
+      if (!ta) return;
+      const lines = ta.value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const parsed = [];
+      for (let i = 0; i < lines.length; i++) {
+        const parts = lines[i].split(/[,\t;\s]+/).filter(Boolean);
+        if (parts.length < 2) continue;
+        const t = parseFloat(parts[0]);
+        const y = parseFloat(parts[1]);
+        if (Number.isFinite(t) && Number.isFinite(y)) {
+          parsed.push({ t: clamp(t, 0, 80), y: clamp(y, 0, 0.9) });
+        }
+      }
+      if (parsed.length < 4) {
+        setCustomMessage(`Provide at least 4 valid numeric pairs (Temperature, Fv/Fm).`, `error`);
+        return;
+      }
+      appState.customData = parsed;
+      renderCustomDataTable();
+      runNonlinearFit(true);
+      persistState();
+    }
+
+    function runNonlinearFit(silent) {
+      const valid = appState.customData.filter(p => Number.isFinite(p.t) && Number.isFinite(p.y));
+      if (valid.length < 4) {
+        setCustomMessage(`Need at least 4 valid points to run nonlinear curve fitting.`, `error`);
+        return;
+      }
+      const fit = fitLogisticToData(valid, appState.model);
+      if (!fit) {
+        setCustomMessage(`Could not converge on a logistic fit — check temperature spread.`, `error`);
+        return;
+      }
+      appState.qymax = fit.qymax;
+      appState.t5 = fit.t5;
+      appState.dw = fit.dw;
+      if (appState.model === `4pl`) appState.d = fit.d;
+      syncControlsToState();
+      updateAllVisuals();
+      if (!silent) {
+        setCustomMessage(`Fitted ${appState.model.toUpperCase()}: qy,max = ${fit.qymax.toFixed(2)}, T₅ = ${fit.t5.toFixed(1)} °C, DW = ${fit.dw.toFixed(1)} °C.`, `success`);
+      } else {
+        setCustomMessage(`Auto-fitted ${appState.model.toUpperCase()} curve (${valid.length} points).`, `success`);
+      }
+      persistState();
+    }
+
+    function setCustomMessage(text, kind) {
+      const msg = document.getElementById(`custom-data-msg`);
+      if (!msg) return;
+      msg.textContent = text;
+      msg.className = `inline-msg ${kind || ``}`;
+    }
+
+    function exportFittedCsv() {
+      const t50 = appState.t5 + appState.dw / 2;
+      const t95 = appState.t5 + appState.dw;
+      const header = `# Model: ${appState.model.toUpperCase()}, qymax=${appState.qymax.toFixed(2)}, T5=${appState.t5.toFixed(1)}, T50=${t50.toFixed(1)}, T95=${t95.toFixed(1)}, DW=${appState.dw.toFixed(1)}\nTemperature_C,Fv_Fm_Observed,Fv_Fm_Fitted\n`;
+      const pts = getActivePoints();
+      const lower = appState.model === `4pl` ? appState.d : 0;
+      const rows = pts.map(p => {
+        const pred = evalLogistic(p.t, appState.qymax, lower, appState.t5, appState.dw, appState.model);
+        return `${p.t},${p.y.toFixed(4)},${pred.toFixed(4)}`;
+      }).join(`\n`);
+      const content = header + rows;
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `psii_thermal_fit.csv`
+        });
+      } else {
+        const blob = new Blob([content], { type: `text/csv;charset=utf-8;` });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement(`a`);
+        link.href = url;
+        link.download = `psii_thermal_fit.csv`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            activeStep: appState.activeStep,
+            mode: appState.mode,
+            model: appState.model,
+            qymax: appState.qymax,
+            t5: appState.t5,
+            dw: appState.dw,
+            d: appState.d,
+            customData: appState.customData
+          });
+        } catch (err) {
+          /* Ignore transient storage errors */
+        }
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.activeStep === `number`) appState.activeStep = clamp(saved.activeStep, 0, PROTOCOL_STEPS.length - 1);
+            if (saved.mode === `simulator` || saved.mode === `custom`) appState.mode = saved.mode;
+            if (saved.model === `3pl` || saved.model === `4pl`) appState.model = saved.model;
+            if (typeof saved.qymax === `number`) appState.qymax = clamp(saved.qymax, 0, 0.85);
+            if (typeof saved.t5 === `number`) appState.t5 = clamp(saved.t5, 30, 52);
+            if (typeof saved.dw === `number`) appState.dw = clamp(saved.dw, 2, 22);
+            if (typeof saved.d === `number`) appState.d = clamp(saved.d, 0, 0.30);
+            if (Array.isArray(saved.customData) && saved.customData.length >= 4) {
+              appState.customData = saved.customData.map(r => ({
+                t: clamp(Number(r.t) || 25, 0, 80),
+                y: clamp(Number(r.y) || 0, 0, 0.9)
+              }));
+            }
+          }
+        } catch (err) {
+          /* Use defaults on state read failure */
+        }
+      }
+
+      renderProtocol();
+      syncControlsToState();
+      setCurveModel(appState.model);
+      setAppMode(appState.mode);
+
+      window.addEventListener(`resize`, function() {
+        renderChart();
+      });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
